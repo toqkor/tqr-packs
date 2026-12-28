@@ -1,0 +1,16 @@
+pack_protocol = "harness-pack/v1.1"
+name = "commands"
+version = "2.5.0"
+tier = "public"
+core_api_range = ">=2.0.0,<3.0.0"
+entry_module = "tqr_domain_commands.plugin:CommandsPackPlugin"
+plugin_class = "CommandsPackPlugin"
+private_quarantined = false
+allow_public_release = true
+max_hook_chars = 8000
+ccm_router = "ccm/README.md"
+factory_spec = "factory.yaml"
+skills_dir = "skills"
+rules_dir = "rules"
+workflows_dir = "workflows"
+description = "Curated deterministic CLI and MCP command atlas, prefix-matchable command checker, and 17-pattern Gate-0 shell quarantine rules."

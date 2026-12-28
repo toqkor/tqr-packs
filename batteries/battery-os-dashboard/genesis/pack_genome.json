@@ -1,0 +1,735 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-os-dashboard.md",
+      "rules/modern-frontend-and-xss-hygiene.md"
+    ],
+    "skills": [
+      "skills/agent-ready-cloudflare/SKILL.md",
+      "skills/battery-os-dashboard/SKILL.md",
+      "skills/modern-frontend/SKILL.md",
+      "skills/visual-ui-review/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-os-dashboard",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains",
+    "register_workbench_assets",
+    "register_workbench_views"
+  ],
+  "module_count": 5,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Starter battery for white-labeled OS dashboard telemetry widgets and FastAPI routes.",
+      "exports": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "DEFAULT_STAGE_WIP_LIMITS",
+        "PACK_PROTOCOL",
+        "VIEW_ENDPOINT",
+        "VIEW_ID",
+        "VIEW_ROUTE",
+        "OsDashboardBatteryPlugin",
+        "ProcessEntry",
+        "ProcessRegistry",
+        "build_dashboard_status",
+        "build_flows_summary",
+        "build_interactive_controls",
+        "build_kanban_summary",
+        "build_telemetry_widgets",
+        "collect_live_os_telemetry",
+        "sanitize_control_text",
+        "sanitize_display_name"
+      ],
+      "functions": [],
+      "module": "tqr_battery_os_dashboard",
+      "rel_path": "src/tqr_battery_os_dashboard/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "AGY_BUDGET_TOKENS",
+        "MAX_ASSET_CHARS",
+        "MAX_HOOK_CHARS",
+        "RUST_KERNEL_EXPORTS"
+      ],
+      "docstring": "Live OS Ecosystem Studio backend: introspection, catalog, jailed reader, and MCP playground.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "request",
+              "type": "Any"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build full OS ecosystem telemetry snapshot from live app.state or config fallback.",
+          "is_async": false,
+          "name": "build_ecosystem_snapshot",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "request",
+              "type": "Any"
+            },
+            {
+              "name": "kind",
+              "type": "str"
+            },
+            {
+              "name": "query",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return skills, agents, rules, skill_chains, and workflows filtered by kind and query.",
+          "is_async": false,
+          "name": "build_catalog_snapshot",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "request",
+              "type": "Any"
+            },
+            {
+              "name": "kind",
+              "type": "str"
+            },
+            {
+              "name": "asset_id",
+              "type": "str"
+            },
+            {
+              "name": "pack",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Path-jailed read-only Markdown reader (<= 32,000 chars) for skill|rule|agent|exp.",
+          "is_async": false,
+          "name": "read_catalog_asset",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "request",
+              "type": "Any"
+            }
+          ],
+          "decorators": [],
+          "docstring": "List all live MCP tools with their inputSchema.",
+          "is_async": false,
+          "name": "list_mcp_tools_snapshot",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "request",
+              "type": "Any"
+            },
+            {
+              "name": "payload",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Execute a loopback MCP tools/call via mcp_server.handle_jsonrpc.",
+          "is_async": true,
+          "name": "execute_mcp_tool_call",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_os_dashboard.ecosystem_studio",
+      "rel_path": "src/tqr_battery_os_dashboard/ecosystem_studio.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Registered OS background or conveyor process.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_safe_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ProcessEntry"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Thread-safe in-memory process registry for the OS operations panel.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "process_id",
+                  "type": "str"
+                },
+                {
+                  "name": "name",
+                  "type": "str"
+                },
+                {
+                  "name": "kind",
+                  "type": "str"
+                },
+                {
+                  "name": "stage",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                },
+                {
+                  "name": "owner",
+                  "type": "str"
+                },
+                {
+                  "name": "metadata",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "register_process",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "process_id",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str | None"
+                },
+                {
+                  "name": "stage",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "update_process_state",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "process_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_process",
+              "returns": "dict[str, Any] | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "status",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_processes",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "ProcessRegistry"
+        }
+      ],
+      "constants": [
+        "DEFAULT_STAGE_WIP_LIMITS",
+        "FACTORY_STAGES",
+        "__all__"
+      ],
+      "docstring": "Unified OS Operations Panel: Process Registry, Kanban Lane Summary, and XSS-Safe Controls.",
+      "exports": [
+        "DEFAULT_STAGE_WIP_LIMITS",
+        "FACTORY_STAGES",
+        "ProcessEntry",
+        "ProcessRegistry",
+        "build_flows_summary",
+        "build_interactive_controls",
+        "build_kanban_summary",
+        "sanitize_control_text"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "raw",
+              "type": "str | None"
+            },
+            {
+              "name": "max_len",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Escape untrusted strings for XSS-safe HTML/UI rendering.",
+          "is_async": false,
+          "name": "sanitize_control_text",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "base_prefix",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return XSS-safe interactive control descriptors for the :8010/os dashboard.",
+          "is_async": false,
+          "name": "build_interactive_controls",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "registry",
+              "type": "ProcessRegistry | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build unified 7-stage Kanban lane summary across active OS processes.",
+          "is_async": false,
+          "name": "build_kanban_summary",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "registry",
+              "type": "ProcessRegistry | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build unified OS flows summary with interactive controls.",
+          "is_async": false,
+          "name": "build_flows_summary",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_os_dashboard.operations_panel",
+      "rel_path": "src/tqr_battery_os_dashboard/operations_panel.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 starter battery extending the OS Workbench and FastAPI router.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "display_name",
+                  "type": "str"
+                },
+                {
+                  "name": "config_dir",
+                  "type": "Path | None"
+                },
+                {
+                  "name": "state_dir",
+                  "type": "Path | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Enqueue OS 2027 design tokens CSS and studio ES6 module dynamically.",
+              "is_async": false,
+              "name": "register_workbench_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register OS telemetry, Forge Conveyor v2.3, and Kanban views inside the Workbench shell.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose FastAPI telemetry endpoints mounted under /api/v1/packs/battery-os-dashboard.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_os_dashboard_status over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 2 OS dashboard UI and telemetry skill chains (1 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose host skill and conditional rule files bounded under 8000 characters.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-os-dashboard Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "OsDashboardBatteryPlugin"
+        }
+      ],
+      "constants": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "VIEW_ENDPOINT",
+        "VIEW_ID",
+        "VIEW_ROUTE"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for live read-only OS dashboard telemetry.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "asset_path",
+              "type": "str"
+            },
+            {
+              "name": "static_dir",
+              "type": "Path | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Load a path-jailed read-only static asset strictly inside static/.",
+          "is_async": false,
+          "name": "load_static_asset",
+          "returns": "tuple[int, bytes, str, dict[str, str]]"
+        },
+        {
+          "args": [
+            {
+              "name": "raw_name",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Normalize and escape a white-label OS display name for safe rendering.",
+          "is_async": false,
+          "name": "sanitize_display_name",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "config_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "state_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "packs_search_paths",
+              "type": "Sequence[Path] | None"
+            },
+            {
+              "name": "slug",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Aggregate live read-only XDG config, generations/WAL, packs, and kernel telemetry.",
+          "is_async": false,
+          "name": "collect_live_os_telemetry",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "display_name",
+              "type": "str"
+            },
+            {
+              "name": "profile",
+              "type": "str"
+            },
+            {
+              "name": "kernel_backend",
+              "type": "str"
+            },
+            {
+              "name": "packs_count",
+              "type": "int"
+            },
+            {
+              "name": "hook_ceiling_chars",
+              "type": "int"
+            },
+            {
+              "name": "live_telemetry",
+              "type": "Mapping[str, Any] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build white-labeled OS telemetry widget cards backed by live or supplied metrics.",
+          "is_async": false,
+          "name": "build_telemetry_widgets",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "display_name",
+              "type": "str | None"
+            },
+            {
+              "name": "profile",
+              "type": "str | None"
+            },
+            {
+              "name": "kernel_backend",
+              "type": "str | None"
+            },
+            {
+              "name": "packs_count",
+              "type": "int | None"
+            },
+            {
+              "name": "config_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "state_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "packs_search_paths",
+              "type": "Sequence[Path] | None"
+            },
+            {
+              "name": "slug",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Assemble live read-only white-labeled OS dashboard status and telemetry widgets.",
+          "is_async": false,
+          "name": "build_dashboard_status",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_os_dashboard.plugin",
+      "rel_path": "src/tqr_battery_os_dashboard/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [],
+      "docstring": "Browser ES-module OS 2027 studio renderer served at GET /ui/os-studio.js.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return the 100% ASCII ES-module OS 2027 studio bundle for /ui/os-studio.js.",
+          "is_async": false,
+          "name": "get_os_studio_js",
+          "returns": "str"
+        }
+      ],
+      "module": "tqr_battery_os_dashboard.studio_js",
+      "rel_path": "src/tqr_battery_os_dashboard/studio_js.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "White-labeled OS telemetry widget descriptors, Workbench view adapter, and FastAPI status router.",
+    "entry_module": "tqr_battery_os_dashboard.plugin:OsDashboardBatteryPlugin",
+    "manifest_sha256": "026b0c8676ed4a5aa414994276c4f03f93c7a1d58d5a244bf2fdfdf7b341c964",
+    "max_hook_chars": 8000,
+    "name": "battery-os-dashboard",
+    "plugin_class": "OsDashboardBatteryPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-os-dashboard": "tqr_battery_os_dashboard.plugin:OsDashboardBatteryPlugin"
+      }
+    },
+    "name": "tqr-battery-os-dashboard",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

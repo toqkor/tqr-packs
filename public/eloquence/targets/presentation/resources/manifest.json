@@ -1,0 +1,39 @@
+{
+  "target": "presentation",
+  "resources": [
+    {
+      "filename": "alley_eye_tracking_presentations_2013.pdf",
+      "title": "The Craft of Engineering Presentations (Eye-Tracking Study)",
+      "author": "Michael P. Alley et al.",
+      "year": 2013,
+      "source_url": "https://writing.engr.psu.edu/eye_presenting.pdf",
+      "pages": 9,
+      "bytes": 1648454,
+      "sha256": "dabf19db3c5d9b49217606b9d2bbbb3b838f3956e7a49ac7c464382779ebd296",
+      "notes": "Penn State eye-tracking study comparing assertion-evidence slides vs bulleted lists."
+    },
+    {
+      "filename": "alley_garner_assertion_evidence_comprehension_2013.pdf",
+      "title": "How the Design of Presentation Slides Affects Audience Comprehension: A Case for the Assertion-Evidence Approach",
+      "author": "Joanna K. Garner & Michael P. Alley",
+      "year": 2013,
+      "source_url": "https://writing.engr.psu.edu/ae_comprehension.pdf",
+      "pages": 16,
+      "bytes": 2973414,
+      "sha256": "d68b517c11861cf9342d0f69d9b252cbd36a55720c952784302b7eff026ffacd",
+      "notes": "Empirical Penn State study on sentence-assertion headlines + visual evidence reducing cognitive load."
+    },
+    {
+      "filename": "winston_patrick_how_to_speak_mit_ocw.pdf",
+      "title": "How to Speak (MIT Lecture Transcript)",
+      "author": "Patrick Henry Winston",
+      "year": 2018,
+      "source_url": "https://ocw.mit.edu/courses/15-371-innovation-teams-fall-2024/Unzc731iCUY_transcript.pdf",
+      "pages": 16,
+      "bytes": 86620,
+      "sha256": "d00b5f87c074c0d29ccf4153ea3cc7335f69f1ea431c8c86520f6356222d59b8",
+      "notes": "MIT IAP lecture on empowering oral presentations, framing, time/place, and board/slide craft."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:02Z"
+}

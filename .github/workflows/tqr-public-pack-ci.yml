@@ -1,0 +1,183 @@
+name: TQR Public Pack and Starter Battery CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      pack_path:
+        description: Relative path to a public pack or starter battery repository
+        required: true
+        type: string
+      pack_tier:
+        description: Visibility tier for manifest verification (battery or public)
+        required: false
+        type: string
+        default: "public"
+  workflow_call:
+    inputs:
+      pack_path:
+        description: Relative path to a public pack or starter battery repository
+        required: false
+        type: string
+        default: "."
+      pack_tier:
+        description: Visibility tier for manifest verification (battery or public)
+        required: false
+        type: string
+        default: "public"
+      python_version:
+        description: Python version for test, lint, typing, and firewall jobs
+        required: false
+        type: string
+        default: "3.12"
+      core_path:
+        description: Optional path to sibling tqr-core checkout
+        required: false
+        type: string
+        default: "../../../tqr-core"
+      ci_dir:
+        description: Optional path to umbrella ci directory containing run_ci_drift_gate.py
+        required: false
+        type: string
+        default: "../../../ci"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tqr-public-pack-${{ inputs.pack_path || github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  pack-code-lint-and-typing:
+    name: Pack Pytest, Ruff, Mypy, and Smoke Example
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ inputs.python_version || '3.12' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version || '3.12' }}
+
+      - name: Install core microkernel and target pack
+        env:
+          PACK_PATH: ${{ inputs.pack_path || '.' }}
+          CORE_PATH: ${{ inputs.core_path || '../../../tqr-core' }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "${CORE_PATH}/pyproject.toml" ]; then
+            python -m pip install -e "${CORE_PATH}[all]"
+          fi
+          python -m pip install -e "${PACK_PATH}[dev]"
+
+      - name: Run Ruff static lint
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: ruff check .
+
+      - name: Run Mypy strict type check
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: mypy --config-file pyproject.toml src
+
+      - name: Run Pytest suite
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: pytest --import-mode=importlib -q
+
+      - name: Run pack example fixture in read-only mode
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: |
+          for example in examples/*.py; do
+            [ -f "${example}" ] && python "${example}"
+          done
+
+  ofs-manifest-and-firewall:
+    name: OFS Factory Validation and 5-Layer Publish Firewall
+    runs-on: ubuntu-latest
+    needs:
+      - pack-code-lint-and-typing
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ inputs.python_version || '3.12' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version || '3.12' }}
+
+      - name: Install core runtime
+        env:
+          CORE_PATH: ${{ inputs.core_path || '../../../tqr-core' }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "${CORE_PATH}/pyproject.toml" ]; then
+            python -m pip install -e "${CORE_PATH}[all]"
+          fi
+
+      - name: Verify mandatory pack.toml, factory.yaml, and PUBLISH_ALLOWLIST.toml files
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: |
+          test -f pack.toml
+          test -f factory.yaml
+          test -f PUBLISH_ALLOWLIST.toml
+          grep -Eq 'pack_protocol = "harness-pack/v1(\.1)?"' pack.toml
+          grep -q 'private_quarantined = false' pack.toml
+          grep -q 'allow_public_release = true' pack.toml
+          grep -q 'apiVersion: ofs/v1' factory.yaml
+          grep -q 'kind: SoftwareFactory' factory.yaml
+          grep -q 'private_quarantined: false' factory.yaml
+          grep -q 'allow_public_release: true' factory.yaml
+
+      - name: Run external ofs-validate CLI when configured
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: |
+          if [ -n "${OFS_VALIDATOR_CLI:-}" ] && [ -x "${OFS_VALIDATOR_CLI}" ]; then
+            "${OFS_VALIDATOR_CLI}" factory ofs-validate --file factory.yaml --json
+          fi
+
+      - name: Run 5-layer publish-audit --strict with mandatory allowlist
+        working-directory: ${{ inputs.pack_path || '.' }}
+        env:
+          CI_DIR: ${{ inputs.ci_dir || '../../../ci' }}
+        run: |
+          tqr publish-audit --strict . --json
+          if [ -f "${CI_DIR}/run_ci_drift_gate.py" ]; then
+            python "${CI_DIR}/run_ci_drift_gate.py" --check-pack . --json
+          fi
+
+  pack-doc-publication-flow:
+    name: Pack Documentation Publication Flow (Eloquence and Gate-0)
+    runs-on: ubuntu-latest
+    needs:
+      - ofs-manifest-and-firewall
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ inputs.python_version || '3.12' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version || '3.12' }}
+
+      - name: Run strict Gate-0 scan across pack documentation and code
+        working-directory: ${{ inputs.pack_path || '.' }}
+        env:
+          CORE_PATH: ${{ inputs.core_path || '../../../tqr-core' }}
+        run: |
+          if [ -f "${CORE_PATH}/pyproject.toml" ]; then
+            python -m pip install -e "${CORE_PATH}"
+            tqr gate0 . --json
+          fi
+
+      - name: Run pack_doc_publication_flow Eloquence audit when configured
+        working-directory: ${{ inputs.pack_path || '.' }}
+        run: |
+          if [ -n "${ELOQUENCE_CLI:-}" ] && [ -x "${ELOQUENCE_CLI}" ]; then
+            for doc in README.md SKILL.md docs/*.md; do
+              [ -f "${doc}" ] || continue
+              "${ELOQUENCE_CLI}" eloquence audit --file "${doc}" --language en --json
+            done
+          fi

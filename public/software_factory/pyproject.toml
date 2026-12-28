@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tqr-domain-software-factory"
+version = "2.5.0"
+description = "Public harness-pack/v1 domain pack providing a domain-agnostic 7-stage ofs/v1 conveyor, fail-closed 4-surface egress gate, Forge staging validator, Orbit drift analyzer, Portfolio scorer, Prototype router, and Elastic Pod DAG coordinator."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "TQR Contributors" },
+]
+keywords = [
+  "conveyor",
+  "egress-gate",
+  "forge",
+  "harness-pack",
+  "ofs-v1",
+  "orbit",
+  "portfolio",
+  "software-factory",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Build Tools",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.entry-points."harness.packs.v1"]
+software_factory = "tqr_domain_software_factory.plugin:SoftwareFactoryPackPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tqr_domain_software_factory", "tqr_domain_software_factory.*"]
+exclude = ["tests", "tests.*"]
+
+[tool.setuptools.package-data]
+tqr_domain_software_factory = ["py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+  ".eggs",
+  ".git",
+  ".mypy_cache",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".venv",
+  "build",
+  "dist",
+]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PIE", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/**" = ["B011"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+exclude = ["tests/"]

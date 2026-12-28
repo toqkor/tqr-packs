@@ -1,0 +1,39 @@
+{
+  "target": "docs_runbook",
+  "resources": [
+    {
+      "filename": "nasa_se_handbook_2016.pdf",
+      "title": "NASA Systems Engineering Handbook (NASA/SP-2016-6105 Rev2)",
+      "author": "National Aeronautics and Space Administration",
+      "year": 2016,
+      "source_url": "https://ntrs.nasa.gov/api/citations/20170001761/downloads/20170001761.pdf",
+      "pages": 356,
+      "bytes": 4122125,
+      "sha256": "3153ae2e53e29452d5997efafe280a5f05cd21b43a047e988a17e1dd5207a38e",
+      "notes": "Pre-AI systems engineering lifecycle, operational procedures, verification, and technical documentation handbook."
+    },
+    {
+      "filename": "nist_sp800_34r1.pdf",
+      "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+      "author": "Marianne Swanson, Pauline Bowen, Amy Wohl Phillips, Dean Gallup, David Lynes",
+      "year": 2010,
+      "source_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905266",
+      "pages": 149,
+      "bytes": 952921,
+      "sha256": "476f04d4c60b0770c1ac8b2720551972074ce78e936a3e7a535048416111d0df",
+      "notes": "Operational contingency plans, recovery procedures, and runbook appendices."
+    },
+    {
+      "filename": "nist_sp800_61r2.pdf",
+      "title": "NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide",
+      "author": "Paul Cichonski, Tom Millar, Tim Grance, Karen Scarfone",
+      "year": 2012,
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf",
+      "pages": 80,
+      "bytes": 1744473,
+      "sha256": "b1c5ead0632dcfb979c59d8c462b094ad2465ddaf62d5c246289d6d9b4419df1",
+      "notes": "Canonical operational incident response runbook, triage checklists, and escalation procedures."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:10Z"
+}

@@ -1,0 +1,40 @@
+apiVersion: harness-pack/v1
+kind: PackWorkflow
+id: quality_flow
+pack: quality
+version: "2.0.0"
+description: Deterministic quality verification pipeline covering edition checks, SPC/FMEA/MSA/CoQ/flow metrics, and release gating.
+stages:
+  - id: intake
+    order: 1
+    action: validate_inputs
+    description: Verify specification limits, FMEA ratings, gage variation inputs, and target citations.
+  - id: edition_guard
+    order: 2
+    action: quality_edition_check
+    fail_closed: true
+    description: Enforce ISO 9001:2015+Amd 1:2024 and reject repealed pre-2015/pre-2018 editions.
+  - id: compute_metrics
+    order: 3
+    action: quality_compute
+    metrics:
+      - spc
+      - fmea
+      - msa
+      - coq
+      - flow
+    description: Run deterministic pure-Python calculators with zero host mutations.
+  - id: gate_evaluation
+    order: 4
+    action: evaluate_quality_thresholds
+    thresholds:
+      min_cpk: 1.33
+      max_grr_pct: 10.0
+      min_ndc: 5
+      max_rho: 0.85
+      block_on_fmea_ap: H
+    description: Block promotion if capability, metrology, risk, or saturation bounds fail.
+  - id: evidence_seal
+    order: 5
+    action: emit_json_receipt
+    description: Emit deterministic JSON verification evidence for independent review.

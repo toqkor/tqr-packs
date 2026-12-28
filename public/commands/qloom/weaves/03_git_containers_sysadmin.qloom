@@ -1,0 +1,47 @@
+~= QLOOM/2.0 id="commands.weave.git_containers" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="git_containers_sysadmin"
+
+@charter {
+  goal: "Check local Git status, container runtime profiles, and loopback service health safely."
+  lock NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate SAFE_ARGV: must "Keep workspace repositories clean without force resets or remote pushes."
+}
+
+@lattice {
+  relation inputs(id:id, tier:tier, path:str) ^count=2 {
+    art_git | T0 | "/workspace/repo/.gitignore"
+    art_ctr | T0 | "/workspace/infrastructure/compose.yaml"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=1 {
+    c_main | verified | T0 | "Local Git trees stay clean on main and container profiles report healthy status." | ->art_git | _
+  }
+}
+
+@weave mode=share {
+  node t_git spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/repo/.gitignore"} W={} -> done
+  node t_ctr spin=S face=R weight=medium state=MUTATION_PREPARE deps=[t_git] R={"/workspace/infrastructure/compose.yaml"} W={"/workspace/repo/state/container_status.json"} -> active
+  node t_srv spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_ctr] R={"/workspace/infrastructure/service.toml"} W={"/workspace/repo/state/service_health.json"} -> pending
+}
+
+@contracts {
+  clause C_VERIFY {
+    requires: [->c_main, ->t_ctr]
+    ensures: "Confirm deterministic pass with zero quarantine violations."
+    witness_argv: ["tqr", "container", "status", "--json"]
+    timeout_s: 120
+    rollback_argv: ["git", "status", "--porcelain"]
+  }
+}
+
+@vault {
+  blob v_log_sample tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=128 origin="local_probe" uri="vault://commands/git_containers_sysadmin" wrap="probe_excerpt"
+}
+
+@pulse {
+  focus: ->t_ctr
+  filament: "[QLOOM::FILAMENT] [-1:t_git] ==> @[0:t_ctr|MUTATION_PREPARE] ==> [+1:t_srv] | save=89.0% | check=OK"
+  next: ["Inspect local Git working tree cleanliness.", "Query container and loopback service health status."]
+  blockers: []
+}
+
+=~ knot="qloom-f9f861017c51" sha256="f9f861017c517259630d1d680495988dd61fb3aef8c9bf87b757cf9c8b119e56" reconciled=true

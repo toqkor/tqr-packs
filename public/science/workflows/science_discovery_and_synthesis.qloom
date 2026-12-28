@@ -1,0 +1,48 @@
+~= QLOOM/2.0 id="science.discovery.synthesis.v2" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="science_synthesis"
+
+@charter {
+  goal: "Execute falsifiable scientific synthesis with FAIR4RS provenance and edition guards."
+  lock FALSIFIABILITY: forbid "unfalsifiable_claim_promotion"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate RIGOR: must "Verify active standard editions and compute causal sensitivity bounds."
+}
+
+@lattice {
+  relation sources(id:id, tier:tier, path:str) ^count=2 {
+    reg_canons | T0 | "/workspace/science/registries/science_corpus_provenance.quipu"
+    std_manual | T0 | "/workspace/science/methodologies/agent_instructions_science.md"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=2 {
+    c_popper | verified | T0 | "Every promoted scientific claim states a concrete falsification test." | ->reg_canons | _
+    c_ed | verified | T0 | "Active editions enforce PRISMA 2020, CONSORT 2025, ICD-11, and DSM-5-TR." | ->std_manual | _
+  }
+}
+
+@weave mode=share {
+  node t_triage spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/science/registries/science_corpus_provenance.quipu"} W={} -> done
+  node t_eval spin=S face=R weight=medium state=MUTATION_PREPARE deps=[t_triage] R={"/workspace/science/methodologies/agent_instructions_science.md"} W={"/workspace/science/state/evidence_matrix.json"} -> active
+  node t_attest spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_eval] R={"/workspace/science/state/evidence_matrix.json"} W={"/workspace/science/state/fair4rs_receipt.json"} -> pending
+}
+
+@contracts {
+  clause C_SCIENCE_CHECK {
+    requires: [->c_popper, ->c_ed, ->t_eval]
+    ensures: "Confirm falsifiability, E-value sensitivity, and active edition checks pass."
+    witness_argv: ["pytest", "-q", "tests"]
+    timeout_s: 120
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_preprint tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=512 origin="external_literature" uri="vault://science/preprint_extract" wrap="untrusted_preprint"
+}
+
+@pulse {
+  focus: ->t_eval
+  filament: "[QLOOM::FILAMENT] [-1:t_triage] ==> @[0:t_eval|MUTATION_PREPARE] ==> [+1:t_attest] | save=89.0% | check=OK"
+  next: ["Compute E-value and TOST bounds.", "Seal FAIR4RS evidence receipt."]
+  blockers: []
+}
+
+=~ knot="qloom-c48afbfe1465" sha256="c48afbfe14652fb59ba6e3f01f80fc873951120419c42a7bcfccdc7d47fa5a7e" reconciled=true

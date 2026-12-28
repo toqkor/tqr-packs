@@ -1,0 +1,28 @@
+{
+  "target": "encyclopedic_article",
+  "resources": [
+    {
+      "filename": "orwell_politics_and_the_english_language_1946.pdf",
+      "title": "Politics and the English Language",
+      "author": "George Orwell",
+      "year": 1946,
+      "source_url": "${TQR_PACKS_ROOT}/eloquence/targets/article/resources/orwell_politics_and_the_english_language_1946.pdf",
+      "pages": 14,
+      "bytes": 423444,
+      "sha256": "ab9dc085f1dbb0a64e8cfc7a0864ae9a3a99155d01cfb523974a8938a56121ac",
+      "notes": "Classic 1946 essay against stale diction, meaningless words, and passive evasion."
+    },
+    {
+      "filename": "weinberger_evans_allesina_empirical_rules_writing_science_2015.pdf",
+      "title": "Ten Simple (Empirical) Rules for Writing Science",
+      "author": "Cody J. Weinberger, James A. Evans, Stefano Allesina",
+      "year": 2015,
+      "source_url": "${TQR_PACKS_ROOT}/eloquence/targets/article/resources/weinberger_evans_allesina_empirical_rules_writing_science_2015.pdf",
+      "pages": 6,
+      "bytes": 297165,
+      "sha256": "3cad32ae3872f923d098d66a5f4fc7a37f52af02cac14fa5c4e2a964484eef02",
+      "notes": "Empirical analysis of concision and readability across 1M+ scholarly texts."
+    }
+  ],
+  "updated_at": "2026-12-01T14:06:20Z"
+}

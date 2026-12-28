@@ -1,0 +1,114 @@
+name: TQR Public Packs Monorepo CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tqr-packs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  packs-lint-typecheck-and-pytest:
+    name: Packs Lint, Strict Typing, and Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tqr-packs
+        uses: actions/checkout@v4
+        with:
+          path: tqr-packs
+
+      - name: Checkout public tqr-core alongside tqr-packs
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ format('{0}/tqr-core', github.repository_owner) }}
+          ref: main
+          path: tqr-core
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tqr-core with dev and runtime extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "tqr-core[dev,all]"
+
+      - name: Verify manifests, Ruff, Mypy, and Pytest across all 24 public packs
+        run: |
+          for pack in tqr-packs/batteries/battery-* tqr-packs/public/*; do
+            [ -d "$pack" ] || continue
+            echo "=== Checking $pack ==="
+            test -f "$pack/pack.toml"
+            test -f "$pack/factory.yaml"
+            test -f "$pack/PUBLISH_ALLOWLIST.toml"
+            grep -q 'private_quarantined = false' "$pack/pack.toml"
+            grep -q 'allow_public_release = true' "$pack/pack.toml"
+            ruff check --no-cache "$pack"
+            mypy --config-file "$pack/pyproject.toml" "$pack/src"
+            PYTHONPATH="$PWD/$pack/src:$PWD/tqr-core/src" pytest -p no:cacheprovider --import-mode=importlib -q "$pack/tests"
+          done
+
+  packs-firewall-and-gate0:
+    name: Packs Publish Firewall and Gate-0
+    runs-on: ubuntu-latest
+    needs:
+      - packs-lint-typecheck-and-pytest
+    steps:
+      - name: Checkout tqr-packs
+        uses: actions/checkout@v4
+        with:
+          path: tqr-packs
+
+      - name: Checkout public tqr-core alongside tqr-packs
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ format('{0}/tqr-core', github.repository_owner) }}
+          ref: main
+          path: tqr-core
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tqr-core runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "tqr-core[all]"
+
+      - name: Verify zero private packs and run 5-layer publish-audit plus Gate-0
+        run: |
+          test ! -e tqr-packs/private
+          test ! -e tqr-packs/packs-private-fleet.factory.yaml
+          for pack in tqr-packs/batteries/battery-* tqr-packs/public/*; do
+            [ -d "$pack" ] || continue
+            tqr ofs-validate "$pack/factory.yaml" --json >/dev/null
+            tqr publish-audit --strict --require-allowlist "$pack" --json >/dev/null
+          done
+          python - <<'PY'
+          from pathlib import Path
+          from tqr.lifecycle import run_publish_audit
+
+          report = run_publish_audit(
+              Path("tqr-packs"),
+              strict=True,
+              require_allowlist=True,
+              check_clean_room=False,
+          )
+          assert report.passed and not report.findings, [f.to_dict() for f in report.findings]
+          print(f"Monorepo root audit passed: {report.files_scanned} files")
+          PY

@@ -1,0 +1,2501 @@
+{
+  "assets": {
+    "docs": [
+      "docs/FLEET_AND_FORMULA_ORCHESTRATION.md",
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-factory-flows.md",
+      "rules/loopback-first-and-atomic-generations.md"
+    ],
+    "skills": [
+      "skills/battery-factory-flows/SKILL.md",
+      "skills/forge-portfolio-conveyor/SKILL.md",
+      "skills/forge-portfolio-conveyor/references/privacy_and_release_gates.md",
+      "skills/forge-portfolio-conveyor/references/prompt_templates.md",
+      "skills/forge-release-conveyor/SKILL.md",
+      "skills/forge-release-conveyor/references/skill_chains_and_fsm.md",
+      "skills/forge-release-conveyor/scripts/initiate_forge_release.py",
+      "skills/forge-release-conveyor/tests/test_initiate_forge_release.py",
+      "skills/git-cortex/SKILL.md",
+      "skills/oss-portfolio-upgrader/SKILL.md",
+      "skills/oss-portfolio-upgrader/scripts/portfolio_upgrader.py",
+      "skills/symphony-board/SKILL.md",
+      "skills/wf-oss-release/SKILL.md"
+    ],
+    "workflows": [
+      "workflows/harness_pack_conveyor.yaml"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-factory-flows",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 6,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Starter battery for Open Factory Spec validation and MEOW/QLOOM conveyor flows.",
+      "exports": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "CONVEYOR_STAGES",
+        "DEFAULT_MEOW_DB_PATH",
+        "LINE_NAME",
+        "WORKFLOW_ID",
+        "AutonomyDecision",
+        "BackpressureGate",
+        "BinaryRubricCheck",
+        "ChangeRiskClass",
+        "ConvergencePolicy",
+        "EarnedAutonomyPolicy",
+        "EvidenceBundle",
+        "FactoryFlowsBatteryPlugin",
+        "FinOpsMetrics",
+        "FormulaStepSpec",
+        "HoldoutOracleGuard",
+        "IlluminationLevel",
+        "LivingMemoryEntry",
+        "LivingMemoryLedger",
+        "LoopDebrief",
+        "LoopDebriefResult",
+        "LoopDoctor",
+        "LoopDoctorReport",
+        "MEOWStore",
+        "MatterState",
+        "MistakeRatchetRung",
+        "MoleculeInstance",
+        "MoleculeStepCheckpoint",
+        "OrderSpec",
+        "OrderTriggerKind",
+        "ProtomoleculeRecord",
+        "RubricTier",
+        "SlopEntropyGuard",
+        "SlopEntropyVerdict",
+        "TestGamingViolation",
+        "TestLockManifest",
+        "TieredRubricFunnel",
+        "WorkflowBranchRule",
+        "WorkflowInvariant",
+        "WorkflowLoopSpec",
+        "WorkflowSpec",
+        "WorkflowStageSpec",
+        "advance_molecule",
+        "build_factory_line_descriptor",
+        "burn_wisp",
+        "check_worker_write_sets",
+        "compare_ratchet_rungs",
+        "compile_formula_v2_graph",
+        "evaluate_convergence_step",
+        "evaluate_earned_autonomy",
+        "evaluate_order_dispatch",
+        "freeze_protomolecule",
+        "gc_wisps",
+        "get_molecule",
+        "get_workflow",
+        "list_molecules",
+        "parse_and_validate_workflow_md",
+        "pour_molecule",
+        "register_workflow",
+        "validate_board_authority_envelope",
+        "validate_ofs_manifest",
+        "validate_workflow",
+        "verify_formula_fsm_statefuzz"
+      ],
+      "functions": [],
+      "module": "tqr_battery_factory_flows",
+      "rel_path": "src/tqr_battery_factory_flows/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [],
+      "docstring": "Declarative WORKFLOW.md validator and issue-board authority-envelope guard.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Parse and validate a repository WORKFLOW.md contract (YAML frontmatter + prompt template).",
+          "is_async": false,
+          "name": "parse_and_validate_workflow_md",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "envelope",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate Ticket!=Session!=PR decoupling, host-brokered creds, and stage authority.",
+          "is_async": false,
+          "name": "validate_board_authority_envelope",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_factory_flows.board_workflow",
+      "rel_path": "src/tqr_battery_factory_flows/board_workflow.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Declarative step specification for a Formula v2 execution graph.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "raw",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "Build a FormulaStepSpec from a mapping payload.",
+              "is_async": false,
+              "name": "from_mapping",
+              "returns": "FormulaStepSpec"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize the step specification to a JSON-compatible dictionary.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "FormulaStepSpec"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Trigger kinds supported by Automation Orders.",
+          "methods": [],
+          "name": "OrderTriggerKind"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Declarative Automation Order binding a Formula v2 to a trigger and door policy.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "raw",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "Build an OrderSpec from a mapping payload.",
+              "is_async": false,
+              "name": "from_mapping",
+              "returns": "OrderSpec"
+            }
+          ],
+          "name": "OrderSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Bounded convergence policy with stall and circuit-breaker limits.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "raw",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "Build a ConvergencePolicy from a mapping payload.",
+              "is_async": false,
+              "name": "from_mapping",
+              "returns": "ConvergencePolicy"
+            }
+          ],
+          "name": "ConvergencePolicy"
+        }
+      ],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Formula v2 DAG compiler, Automation Orders, and Bounded Convergence primitives.",
+      "exports": [
+        "ConvergencePolicy",
+        "FormulaStepSpec",
+        "OrderSpec",
+        "OrderTriggerKind",
+        "compile_formula_v2_graph",
+        "evaluate_convergence_step",
+        "evaluate_order_dispatch",
+        "verify_formula_fsm_statefuzz"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "states",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "transitions",
+              "type": "Sequence[Sequence[str]]"
+            },
+            {
+              "name": "initial_state",
+              "type": "str"
+            },
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify Formula v2 transition graph via bridge_statefuzz_verify with stdlib BFS fallback.",
+          "is_async": false,
+          "name": "verify_formula_fsm_statefuzz",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "formula_id",
+              "type": "str"
+            },
+            {
+              "name": "steps",
+              "type": "Sequence[Mapping[str, Any] | FormulaStepSpec]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Topologically sort Formula v2 steps into waves, check Bernstein disjointness, and emit Work+Control nodes.",
+          "is_async": false,
+          "name": "compile_formula_v2_graph",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "order",
+              "type": "OrderSpec | Mapping[str, Any]"
+            },
+            {
+              "name": "now_ts",
+              "type": "float"
+            },
+            {
+              "name": "last_fired_at",
+              "type": "float | None"
+            },
+            {
+              "name": "event_type",
+              "type": "str"
+            },
+            {
+              "name": "context",
+              "type": "Mapping[str, Any] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate whether an Automation Order may dispatch now.",
+          "is_async": false,
+          "name": "evaluate_order_dispatch",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "policy",
+              "type": "ConvergencePolicy | Mapping[str, Any]"
+            },
+            {
+              "name": "iteration",
+              "type": "int"
+            },
+            {
+              "name": "gate_passed",
+              "type": "bool"
+            },
+            {
+              "name": "progress_delta",
+              "type": "float"
+            },
+            {
+              "name": "consecutive_failures",
+              "type": "int"
+            },
+            {
+              "name": "stall_turns",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate a single bounded convergence iteration and return a deterministic verdict.",
+          "is_async": false,
+          "name": "evaluate_convergence_step",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_factory_flows.formula_orders",
+      "rel_path": "src/tqr_battery_factory_flows/formula_orders.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Compact structured iteration record stored in LIVING_MEMORY.md.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "word_count",
+              "returns": "int"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "LivingMemoryEntry"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Parses and appends compact LIVING_MEMORY.md iteration records.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "path",
+                  "type": "Path | str"
+                },
+                {
+                  "name": "max_summary_words",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "text",
+                  "type": "str"
+                },
+                {
+                  "name": "max_words",
+                  "type": "int"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "validate_summary_discipline",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "entry",
+                  "type": "LivingMemoryEntry"
+                },
+                {
+                  "name": "strict_word_cap",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Append entry to LIVING_MEMORY.md, enforcing the <=250-word output cap.",
+              "is_async": false,
+              "name": "append",
+              "returns": "Path"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Parse all LivingMemoryEntry blocks from LIVING_MEMORY.md.",
+              "is_async": false,
+              "name": "read_entries",
+              "returns": "list[LivingMemoryEntry]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Return deduplicated do_not_repeat items across all recorded turns.",
+              "is_async": false,
+              "name": "do_not_repeat_rules",
+              "returns": "list[str]"
+            }
+          ],
+          "name": "LivingMemoryLedger"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Three-tier evaluation funnel ordered cheapest/deterministic first.",
+          "methods": [],
+          "name": "RubricTier"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Strict binary pass/fail rubric criterion (no Likert scales, no partial credit).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Execute check and coerce strictly to bool.",
+              "is_async": false,
+              "name": "run",
+              "returns": "bool"
+            }
+          ],
+          "name": "BinaryRubricCheck"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Cheapest-first binary rubric funnel with short-circuiting and circuit breakers.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "checks",
+                  "type": "Sequence[BinaryRubricCheck]"
+                },
+                {
+                  "name": "required_consecutive_passes",
+                  "type": "int"
+                },
+                {
+                  "name": "is_nondeterministic_target",
+                  "type": "bool"
+                },
+                {
+                  "name": "max_iterations",
+                  "type": "int"
+                },
+                {
+                  "name": "max_stall_turns",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "reset",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Run one loop iteration with short-circuiting and circuit breaking.",
+              "is_async": false,
+              "name": "evaluate",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TieredRubricFunnel"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "4-rung defense hierarchy: sensors beat guides.",
+          "methods": [],
+          "name": "MistakeRatchetRung"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Result of LoopDoctor.audit(repo_dir).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "LoopDoctorReport"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Audits loop readiness and Guide-vs-Sensor hygiene in a repository.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_agents_lines",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "repo_dir",
+                  "type": "Path | str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "audit",
+              "returns": "LoopDoctorReport"
+            }
+          ],
+          "name": "LoopDoctor"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Post-loop root-cause attribution: loop_bug vs harness_bug.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "LoopDebriefResult"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Classifies failures as loop_bug vs harness_bug and recommends a ratchet rung.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "signals",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "root_cause",
+                  "type": "str"
+                },
+                {
+                  "name": "current_rung",
+                  "type": "MistakeRatchetRung"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "classify",
+              "returns": "LoopDebriefResult"
+            }
+          ],
+          "name": "LoopDebrief"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Factory autonomy tier along the Light -> Dim -> Dark spectrum.",
+          "methods": [],
+          "name": "IlluminationLevel"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Risk classification for factory changes.",
+          "methods": [],
+          "name": "ChangeRiskClass"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Thresholds governing promotion and demotion across illumination levels.",
+          "methods": [],
+          "name": "EarnedAutonomyPolicy"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Result of evaluating earned autonomy for a candidate change.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "AutonomyDecision"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "CONWIP review-queue controller blocking new LIGHT/DIM PR emissions when saturated.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_pending_reviews",
+                  "type": "int"
+                },
+                {
+                  "name": "wip_active",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "is_saturated",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "level",
+                  "type": "IlluminationLevel | str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "can_emit",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "level",
+                  "type": "IlluminationLevel | str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "acquire",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "count",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "release",
+              "returns": "int"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "status",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "BackpressureGate"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Decimal-clean FinOps telemetry for a single factory change or wave.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "total_cost_usd",
+              "returns": "Decimal"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "cost_per_accepted_change_usd",
+              "returns": "Decimal"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "verification_share_pct",
+              "returns": "Decimal"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "FinOpsMetrics"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Release-gating evidence bundle with fail-closed readiness and SHA-256 digest.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "is_releasable",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "bundle_digest",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "EvidenceBundle"
+        },
+        {
+          "bases": [
+            "RuntimeError"
+          ],
+          "decorators": [],
+          "docstring": "Raised when HoldoutOracleGuard detects locked test tampering or assertion erosion.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "reason",
+                  "type": "str"
+                },
+                {
+                  "name": "details",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            }
+          ],
+          "name": "TestGamingViolation"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "SHA-256 manifest pinning protected test and oracle files.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "root",
+                  "type": "Path"
+                },
+                {
+                  "name": "paths",
+                  "type": "Sequence[Path | str]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_paths",
+              "returns": "TestLockManifest"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "root",
+                  "type": "Path"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "verify",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, str]"
+            }
+          ],
+          "name": "TestLockManifest"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Enforces TestLockManifest integrity and inspects unified diffs for test gaming.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "airgapped_holdout_roots",
+                  "type": "tuple[str, ...]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "root",
+                  "type": "Path"
+                },
+                {
+                  "name": "manifest",
+                  "type": "TestLockManifest"
+                },
+                {
+                  "name": "raise_on_violation",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "check_manifest",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "diff_text",
+                  "type": "str"
+                },
+                {
+                  "name": "locked_paths",
+                  "type": "set[str] | frozenset[str]"
+                },
+                {
+                  "name": "raise_on_violation",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "inspect_diff",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "HoldoutOracleGuard"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Result of SlopEntropyGuard evaluation.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SlopEntropyVerdict"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Detects iterative code slop/entropy drift and caps repair loops.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_repair_iterations",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "loc_added",
+                  "type": "int"
+                },
+                {
+                  "name": "loc_deleted",
+                  "type": "int"
+                },
+                {
+                  "name": "ears_criteria_count",
+                  "type": "int"
+                },
+                {
+                  "name": "assertion_count",
+                  "type": "int"
+                },
+                {
+                  "name": "duplicate_blocks",
+                  "type": "int"
+                },
+                {
+                  "name": "repair_iteration",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "evaluate",
+              "returns": "SlopEntropyVerdict"
+            }
+          ],
+          "name": "SlopEntropyGuard"
+        }
+      ],
+      "constants": [
+        "MAX_AGENTS_MD_LINES",
+        "MAX_SUMMARY_WORDS",
+        "RUNG_STRENGTH",
+        "__all__"
+      ],
+      "docstring": "Loop Engineering, Earned Autonomy, Holdout Oracles, and Slop Entropy Guards.",
+      "exports": [
+        "MAX_AGENTS_MD_LINES",
+        "MAX_SUMMARY_WORDS",
+        "RUNG_STRENGTH",
+        "AutonomyDecision",
+        "BackpressureGate",
+        "BinaryRubricCheck",
+        "ChangeRiskClass",
+        "EarnedAutonomyPolicy",
+        "EvidenceBundle",
+        "FinOpsMetrics",
+        "HoldoutOracleGuard",
+        "IlluminationLevel",
+        "LivingMemoryEntry",
+        "LivingMemoryLedger",
+        "LoopDebrief",
+        "LoopDebriefResult",
+        "LoopDoctor",
+        "LoopDoctorReport",
+        "MistakeRatchetRung",
+        "RubricTier",
+        "SlopEntropyGuard",
+        "SlopEntropyVerdict",
+        "TestGamingViolation",
+        "TestLockManifest",
+        "TieredRubricFunnel",
+        "compare_ratchet_rungs",
+        "evaluate_earned_autonomy"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "a",
+              "type": "MistakeRatchetRung"
+            },
+            {
+              "name": "b",
+              "type": "MistakeRatchetRung"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return >0 if rung a is stronger than b, 0 if equal, <0 if weaker.",
+          "is_async": false,
+          "name": "compare_ratchet_rungs",
+          "returns": "int"
+        },
+        {
+          "args": [
+            {
+              "name": "risk_class",
+              "type": "ChangeRiskClass | str"
+            },
+            {
+              "name": "clean_runs",
+              "type": "int"
+            },
+            {
+              "name": "recent_incidents",
+              "type": "int"
+            },
+            {
+              "name": "loc_changed",
+              "type": "int"
+            },
+            {
+              "name": "is_one_way_door",
+              "type": "bool"
+            },
+            {
+              "name": "holdout_passed",
+              "type": "bool | None"
+            },
+            {
+              "name": "policy",
+              "type": "EarnedAutonomyPolicy | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate the permitted IlluminationLevel for a change under Earned Autonomy.",
+          "is_async": false,
+          "name": "evaluate_earned_autonomy",
+          "returns": "AutonomyDecision"
+        },
+        {
+          "args": [
+            {
+              "name": "verdict",
+              "type": "dict[str, Any] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Strip oracle internals so only opaque failed scenario names are exposed.",
+          "is_async": false,
+          "name": "sanitize_holdout_verdict",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_factory_flows.loop_and_autonomy",
+      "rel_path": "src/tqr_battery_factory_flows/loop_and_autonomy.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Four states of work matter in MEOW.",
+          "methods": [],
+          "name": "MatterState"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Conditional transition rule inside a branch stage.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "WorkflowBranchRule"
+            }
+          ],
+          "name": "WorkflowBranchRule"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Bounded loop specification with circuit-breaker strikes.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "WorkflowLoopSpec"
+            }
+          ],
+          "name": "WorkflowLoopSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Entry or exit invariant expression with fail-closed status.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "WorkflowInvariant"
+            }
+          ],
+          "name": "WorkflowInvariant"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Single FSM stage inside a WorkflowSpec.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "WorkflowStageSpec"
+            }
+          ],
+          "name": "WorkflowStageSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Declarative workflow formula specification.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "WorkflowSpec"
+            }
+          ],
+          "name": "WorkflowSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Frozen, content-addressed workflow template with bound inputs.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ProtomoleculeRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Non-Destructive Idempotence (NDI) checkpoint recorded after a single FSM state.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MoleculeStepCheckpoint"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Persisted runtime instance of a molecule or ephemeral wisp.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MoleculeInstance"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "SQLite WAL persistence store for MEOW protomolecules, molecules, and wisps.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "db_path",
+                  "type": "Path | str | None"
+                },
+                {
+                  "name": "read_only",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "proto_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Fetch a frozen protomolecule record by ID.",
+              "is_async": false,
+              "name": "get_protomolecule",
+              "returns": "ProtomoleculeRecord | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "workflow_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "List frozen protomolecules, optionally filtered by workflow_id.",
+              "is_async": false,
+              "name": "list_protomolecules",
+              "returns": "list[ProtomoleculeRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "workflow_id",
+                  "type": "str"
+                },
+                {
+                  "name": "bound_inputs",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Validate a workflow formula, hash spec + bound_inputs, and persist an immutable protomolecule.",
+              "is_async": false,
+              "name": "freeze_protomolecule",
+              "returns": "ProtomoleculeRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target_id",
+                  "type": "str"
+                },
+                {
+                  "name": "context",
+                  "type": "dict[str, Any] | None"
+                },
+                {
+                  "name": "rig_id",
+                  "type": "str"
+                },
+                {
+                  "name": "convoy_id",
+                  "type": "str"
+                },
+                {
+                  "name": "assigned_agent",
+                  "type": "str"
+                },
+                {
+                  "name": "ephemeral",
+                  "type": "bool"
+                },
+                {
+                  "name": "ttl_seconds",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Instantiate a protomolecule or workflow formula into a persistent molecule or ephemeral wisp.",
+              "is_async": false,
+              "name": "pour_molecule",
+              "returns": "MoleculeInstance"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "instance_id",
+                  "type": "str"
+                },
+                {
+                  "name": "max_steps",
+                  "type": "int"
+                },
+                {
+                  "name": "stop_after_steps",
+                  "type": "int | None"
+                },
+                {
+                  "name": "fail_at_step",
+                  "type": "int | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Advance a molecule deterministically with per-state NDI checkpoints and resume support.",
+              "is_async": false,
+              "name": "advance_molecule",
+              "returns": "MoleculeInstance"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "workflow_id",
+                  "type": "str"
+                },
+                {
+                  "name": "context",
+                  "type": "dict[str, Any] | None"
+                },
+                {
+                  "name": "rig_id",
+                  "type": "str"
+                },
+                {
+                  "name": "ttl_seconds",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Pour an ephemeral wisp and advance it to completion in one call.",
+              "is_async": false,
+              "name": "burn_wisp",
+              "returns": "MoleculeInstance"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "now_ts",
+                  "type": "float | None"
+                },
+                {
+                  "name": "purge_completed",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Purge expired or completed ephemeral wisps and their checkpoints.",
+              "is_async": false,
+              "name": "gc_wisps",
+              "returns": "dict[str, int]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "instance_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Fetch a single molecule or wisp instance along with its NDI checkpoints.",
+              "is_async": false,
+              "name": "get_molecule",
+              "returns": "MoleculeInstance | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "matter_state",
+                  "type": "str | None"
+                },
+                {
+                  "name": "rig_id",
+                  "type": "str | None"
+                },
+                {
+                  "name": "include_wisps",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "List persisted molecules and optionally wisps filtered by matter_state and rig_id.",
+              "is_async": false,
+              "name": "list_molecules",
+              "returns": "list[MoleculeInstance]"
+            }
+          ],
+          "name": "MEOWStore"
+        }
+      ],
+      "constants": [
+        "DEFAULT_MEOW_DB_PATH",
+        "__all__"
+      ],
+      "docstring": "MEOW (Molecular Expression of Work -- 4 States of Matter) SQLite WAL engine.",
+      "exports": [
+        "DEFAULT_MEOW_DB_PATH",
+        "MEOWStore",
+        "MatterState",
+        "MoleculeInstance",
+        "MoleculeStepCheckpoint",
+        "ProtomoleculeRecord",
+        "WorkflowBranchRule",
+        "WorkflowInvariant",
+        "WorkflowLoopSpec",
+        "WorkflowSpec",
+        "WorkflowStageSpec",
+        "advance_molecule",
+        "burn_wisp",
+        "evaluate_condition",
+        "freeze_protomolecule",
+        "gc_wisps",
+        "get_molecule",
+        "get_workflow",
+        "list_molecules",
+        "pour_molecule",
+        "register_workflow",
+        "validate_workflow"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "expr",
+              "type": "str"
+            },
+            {
+              "name": "ctx",
+              "type": "dict[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate a safe declarative predicate expression against a molecule context.",
+          "is_async": false,
+          "name": "evaluate_condition",
+          "returns": "bool"
+        },
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "WorkflowSpec"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate structural integrity of a WorkflowSpec.",
+          "is_async": false,
+          "name": "validate_workflow",
+          "returns": "list[str]"
+        },
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "WorkflowSpec"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Register a custom WorkflowSpec formula in the in-memory formula catalog.",
+          "is_async": false,
+          "name": "register_workflow",
+          "returns": "None"
+        },
+        {
+          "args": [
+            {
+              "name": "workflow_id",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Retrieve a registered WorkflowSpec formula by ID.",
+          "is_async": false,
+          "name": "get_workflow",
+          "returns": "WorkflowSpec"
+        },
+        {
+          "args": [
+            {
+              "name": "workflow_id",
+              "type": "str"
+            },
+            {
+              "name": "bound_inputs",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Freeze a workflow formula into an immutable protomolecule record.",
+          "is_async": false,
+          "name": "freeze_protomolecule",
+          "returns": "ProtomoleculeRecord"
+        },
+        {
+          "args": [
+            {
+              "name": "target_id",
+              "type": "str"
+            },
+            {
+              "name": "context",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "name": "rig_id",
+              "type": "str"
+            },
+            {
+              "name": "convoy_id",
+              "type": "str"
+            },
+            {
+              "name": "assigned_agent",
+              "type": "str"
+            },
+            {
+              "name": "ephemeral",
+              "type": "bool"
+            },
+            {
+              "name": "ttl_seconds",
+              "type": "int"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Instantiate a protomolecule or workflow formula into a molecule or ephemeral wisp.",
+          "is_async": false,
+          "name": "pour_molecule",
+          "returns": "MoleculeInstance"
+        },
+        {
+          "args": [
+            {
+              "name": "instance_id",
+              "type": "str"
+            },
+            {
+              "name": "max_steps",
+              "type": "int"
+            },
+            {
+              "name": "stop_after_steps",
+              "type": "int | None"
+            },
+            {
+              "name": "fail_at_step",
+              "type": "int | None"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Advance a persisted molecule or wisp with per-state NDI checkpoints.",
+          "is_async": false,
+          "name": "advance_molecule",
+          "returns": "MoleculeInstance"
+        },
+        {
+          "args": [
+            {
+              "name": "workflow_id",
+              "type": "str"
+            },
+            {
+              "name": "context",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "name": "rig_id",
+              "type": "str"
+            },
+            {
+              "name": "ttl_seconds",
+              "type": "int"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Pour an ephemeral wisp and execute it to completion in one call.",
+          "is_async": false,
+          "name": "burn_wisp",
+          "returns": "MoleculeInstance"
+        },
+        {
+          "args": [
+            {
+              "name": "now_ts",
+              "type": "float | None"
+            },
+            {
+              "name": "purge_completed",
+              "type": "bool"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Garbage-collect expired or completed ephemeral wisps.",
+          "is_async": false,
+          "name": "gc_wisps",
+          "returns": "dict[str, int]"
+        },
+        {
+          "args": [
+            {
+              "name": "matter_state",
+              "type": "str | None"
+            },
+            {
+              "name": "rig_id",
+              "type": "str | None"
+            },
+            {
+              "name": "include_wisps",
+              "type": "bool"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "List persisted molecules and wisps without creating a missing database.",
+          "is_async": false,
+          "name": "list_molecules",
+          "returns": "list[MoleculeInstance]"
+        },
+        {
+          "args": [
+            {
+              "name": "instance_id",
+              "type": "str"
+            },
+            {
+              "name": "db_path",
+              "type": "Path | str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Get a single molecule or wisp instance without creating a missing database.",
+          "is_async": false,
+          "name": "get_molecule",
+          "returns": "MoleculeInstance | None"
+        }
+      ],
+      "module": "tqr_battery_factory_flows.meow_engine",
+      "rel_path": "src/tqr_battery_factory_flows/meow_engine.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 starter battery for OFS validation and MEOW/QLOOM conveyor flows.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register 7-Stage Software Factory, Forge Conveyor v2.3, and Kanban OS views.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Mount /api/v1/packs/battery-factory-flows/{status,stages,conveyor,kanban,work-orders,ofs-validate}.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register meow and loop-doctor CLI subcommands.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the domain-agnostic harness-pack conveyor production line.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the declarative MEOW/QLOOM battery_factory_conveyor workflow.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_factory_ofs_check and factory_meow over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 2 Software Factory conveyor and release-notes skill chains.",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose host skill, conditional rules, and conveyor workflow paths under 8000 chars.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "FactoryFlowsBatteryPlugin"
+        }
+      ],
+      "constants": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "CONVEYOR_STAGES",
+        "CONVEYOR_VERSION",
+        "FORGE_CONVEYOR_ACTIONS",
+        "LINE_NAME",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "VIEW_ENDPOINT",
+        "VIEW_ID",
+        "VIEW_ROUTE",
+        "WORKFLOW_ID"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for Open Factory Spec validation and conveyors.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "workers",
+              "type": "Iterable[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify Bernstein write-set disjointness across OFS worker definitions.",
+          "is_async": false,
+          "name": "check_worker_write_sets",
+          "returns": "list[dict[str, str]]"
+        },
+        {
+          "args": [
+            {
+              "name": "spec_or_yaml",
+              "type": "Mapping[str, Any] | str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate an Open Factory Spec (ofs/v1) mapping or YAML text deterministically.",
+          "is_async": false,
+          "name": "validate_ofs_manifest",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "repos",
+              "type": "Iterable[str]"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            },
+            {
+              "name": "archetype",
+              "type": "str"
+            },
+            {
+              "name": "private_quarantined",
+              "type": "bool"
+            },
+            {
+              "name": "allow_public_release",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build a normalized domain-agnostic OFS production line descriptor.",
+          "is_async": false,
+          "name": "build_factory_line_descriptor",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return the deterministic 7-Stage Software Factory and Forge Release Conveyor v2.3 blueprint.",
+          "is_async": false,
+          "name": "build_conveyor_v23_blueprint",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return deterministic 7-stage Kanban columns and sample work-order cards.",
+          "is_async": false,
+          "name": "build_kanban_work_orders_snapshot",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_factory_flows.plugin",
+      "rel_path": "src/tqr_battery_factory_flows/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Domain-agnostic Open Factory Spec validator, line builder, and MEOW/QLOOM harness_pack_conveyor flow.",
+    "entry_module": "tqr_battery_factory_flows.plugin:FactoryFlowsBatteryPlugin",
+    "manifest_sha256": "3fa61aa46ba8155dc5e010a09f47e60e044b1df07892c00d45a2eeb6c9274a0e",
+    "max_hook_chars": 8000,
+    "name": "battery-factory-flows",
+    "plugin_class": "FactoryFlowsBatteryPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-factory-flows": "tqr_battery_factory_flows.plugin:FactoryFlowsBatteryPlugin"
+      }
+    },
+    "name": "tqr-battery-factory-flows",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

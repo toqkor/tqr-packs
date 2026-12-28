@@ -1,0 +1,28 @@
+{
+  "target": "github_readme",
+  "resources": [
+    {
+      "filename": "fogel_producing_oss.pdf",
+      "title": "Producing Open Source Software (2nd Edition)",
+      "author": "Karl Fogel",
+      "year": 2017,
+      "source_url": "https://producingoss.com/en/producingoss-letter.pdf",
+      "pages": 233,
+      "bytes": 1171593,
+      "sha256": "55c912bfb9412ec87f9af05e827865ebaa6adb6f20d928685eda559269568403",
+      "notes": "Canonical open-source documentation, README, onboarding, and contributor governance guide."
+    },
+    {
+      "filename": "gnu_coding_standards.pdf",
+      "title": "GNU Coding Standards",
+      "author": "Richard Stallman and GNU Project",
+      "year": 2021,
+      "source_url": "https://www.gnu.org/prep/standards/standards.pdf",
+      "pages": 89,
+      "bytes": 451181,
+      "sha256": "2902589c2a9054d43f22a479319f9b9ac7ddcae927b9c1ae8ffedcac0a360013",
+      "notes": "Pre-AI open-source project structure, build/install conventions, and documentation standards."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:38Z"
+}

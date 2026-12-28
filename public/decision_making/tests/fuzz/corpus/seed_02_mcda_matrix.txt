@@ -1,0 +1,4 @@
+reliability:0.6:benefit|cost:0.4:cost|latency:0.2:cost
+9,3,120
+7,5,80
+6,2,200

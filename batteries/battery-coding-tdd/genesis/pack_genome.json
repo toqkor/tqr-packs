@@ -1,0 +1,273 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-coding-tdd.md",
+      "rules/defensive-python-and-typing.md",
+      "rules/python-refactoring-invariants.md"
+    ],
+    "skills": [
+      "skills/battery-coding-tdd/SKILL.md",
+      "skills/classic-tdd/SKILL.md",
+      "skills/code-review-graph/SKILL.md",
+      "skills/code-review/SKILL.md",
+      "skills/code-review/agents/openai.yaml",
+      "skills/codebase-design/DEEPENING.md",
+      "skills/codebase-design/DESIGN-IT-TWICE.md",
+      "skills/codebase-design/SKILL.md",
+      "skills/codebase-design/agents/openai.yaml",
+      "skills/improve-codebase-architecture/HTML-REPORT.md",
+      "skills/improve-codebase-architecture/SKILL.md",
+      "skills/improve-codebase-architecture/agents/openai.yaml",
+      "skills/nasa-power-of-ten/SKILL.md",
+      "skills/polyglot-script-and-cli-craft/SKILL.md",
+      "skills/posix-bash-craft/SKILL.md",
+      "skills/pr-merge-danger/SKILL.md",
+      "skills/pr-review-toolkit/SKILL.md",
+      "skills/python-project-scaffolding/SKILL.md",
+      "skills/python-release-workflow/SKILL.md",
+      "skills/python-release-workflow/references/ci-cd.md",
+      "skills/python-release-workflow/references/github-management.md",
+      "skills/python-release-workflow/references/release-flow.md",
+      "skills/python-release-workflow/references/scaffolding.md",
+      "skills/rest-api-testing/SKILL.md",
+      "skills/rust-systems-craft/SKILL.md",
+      "skills/software-architecture-craft/SKILL.md",
+      "skills/system-design-blueprint/SKILL.md",
+      "skills/tdd/SKILL.md",
+      "skills/tdd/agents/openai.yaml",
+      "skills/tdd/mocking.md",
+      "skills/tdd/tests.md",
+      "skills/ub-mode/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-coding-tdd",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_factory_lines",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 2,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public API for the battery-coding-tdd harness-pack/v1 starter battery.",
+      "exports": [
+        "DEFAULT_MAX_CYCLOMATIC",
+        "DEFAULT_MAX_FUNCTION_LINES",
+        "BatteryCodingTddPlugin",
+        "analyze_python_ast_metrics",
+        "audit_minimal_diff_and_ui_slop",
+        "check_rust_defensive_rules",
+        "validate_tdd_ledger"
+      ],
+      "functions": [],
+      "module": "tqr_battery_coding_tdd",
+      "rel_path": "src/tqr_battery_coding_tdd/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin enforcing Classic TDD, Python AST metrics, and Rust safety.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_tdd_check to composable MCP servers.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 Classic TDD and polyglot engineering skill chains (2 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host skill and conditional rule assets (<= 8000 chars each).",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-coding-tdd Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "BatteryCodingTddPlugin"
+        }
+      ],
+      "constants": [
+        "DEFAULT_MAX_CYCLOMATIC",
+        "DEFAULT_MAX_FUNCTION_LINES",
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "VALID_TDD_PHASES"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for Classic TDD, Python AST metrics, and Rust rules.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "diff_text",
+              "type": "str"
+            },
+            {
+              "name": "check_ui",
+              "type": "bool"
+            },
+            {
+              "name": "max_added_helpers",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit a unified diff for surgical minimal-diff hygiene and optional UI anti-slop.",
+          "is_async": false,
+          "name": "audit_minimal_diff_and_ui_slop",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "entries",
+              "type": "Sequence[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate chronological Plan-Gated Classic TDD (Red -> Green -> Refactor) entries.",
+          "is_async": false,
+          "name": "validate_tdd_ledger",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "source",
+              "type": "str"
+            },
+            {
+              "name": "max_cyclomatic",
+              "type": "int"
+            },
+            {
+              "name": "max_function_lines",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Analyze Python function complexity, line length, and defensive invariants via AST.",
+          "is_async": false,
+          "name": "analyze_python_ast_metrics",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "source",
+              "type": "str"
+            },
+            {
+              "name": "require_forbid_unsafe",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit Rust source text for #![forbid(unsafe_code)], unsafe blocks, and production panics.",
+          "is_async": false,
+          "name": "check_rust_defensive_rules",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_coding_tdd.plugin",
+      "rel_path": "src/tqr_battery_coding_tdd/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Plan-gated Classic TDD, AST quality checks, and defensive Python/Rust craft",
+    "entry_module": "tqr_battery_coding_tdd.plugin:BatteryCodingTddPlugin",
+    "manifest_sha256": "5824f32bc5a1ade03afe3b8a9d785cfb20141b55828885c0c7ee3e85a64858d6",
+    "max_hook_chars": 8000,
+    "name": "battery-coding-tdd",
+    "plugin_class": "BatteryCodingTddPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-coding-tdd": "tqr_battery_coding_tdd.plugin:BatteryCodingTddPlugin"
+      }
+    },
+    "name": "tqr-battery-coding-tdd",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

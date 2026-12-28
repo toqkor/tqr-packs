@@ -1,0 +1,28 @@
+{
+  "target": "speech",
+  "resources": [
+    {
+      "filename": "anderson_chris_ted_talks_uk_2017.pdf",
+      "title": "Uspishni vystupy na TED. Retsepty naykrashchykh spikeriv (TED Talks)",
+      "author": "Chris Anderson",
+      "year": 2017,
+      "source_url": "${TQR_PACKS_ROOT}/eloquence/references/resources/anderson_chris_uspishni_vystupy_na_ted_2017.pdf",
+      "pages": 258,
+      "bytes": 1001580,
+      "sha256": "92a62d5468f2f8205a900fc7057fd1f91c6d5c5abe461cc9ba203f87311ca304",
+      "notes": "Official TED Talks guide to public speaking in Ukrainian translation."
+    },
+    {
+      "filename": "stand_up_speak_out_public_speaking_2011.pdf",
+      "title": "Stand Up, Speak Out: The Practice and Ethics of Public Speaking",
+      "author": "University of Minnesota Libraries Publishing",
+      "year": 2011,
+      "source_url": "https://resources.saylor.org/wwwresources/archived/site/wp-content/uploads/2013/07/Stand-Up-Speak-Out-The-Practice-and-Ethics-of-Public-Speaking.pdf",
+      "pages": 622,
+      "bytes": 4164797,
+      "sha256": "688f87e98ce2b84e19e553f1fce3c51ae3a85bfef82c92923f75e7b240629564",
+      "notes": "Open-access peer-reviewed textbook on speech preparation, delivery, ethics, and audience-centered persuasion."
+    }
+  ],
+  "updated_at": "2026-11-29T20:20:44Z"
+}

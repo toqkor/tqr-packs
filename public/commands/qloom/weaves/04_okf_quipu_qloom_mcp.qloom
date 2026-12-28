@@ -1,0 +1,54 @@
+~= QLOOM/2.0 id="commands.weave.okf_quipu_qloom_mcp" tier=L2 state=SANDBOX_COMPUTE parent="qloom-000000000000" epoch=1 admin=working tag="weave-04-okf-mcp" hub="tqr-commands"
+
+@charter {
+  goal: "Validate OKF knowledge files, QUIPU atlases, QLOOM weaves, and ExpeL DB."
+  lock G0_NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock G0_WIRE_CEILING: budget tokens<=1875 chars<=7500 retries<=3 tol_pct<=5.0
+  mandate M_CONCISE_CLARITY: must "Use concise active English and verify outputs with deterministic checks."
+  mandate M_DOMAIN_RULE: must "Run verify_quipu, verify_qloom, and expel_db sync after every edit."
+}
+
+@lattice {
+  relation canonical_cmds(id:id, tier:tier, category:str, cmd:str, bypass:bool) ^count=4 {
+    c_quipu_v | T0 | "C05_TQR_HARNESS_AGENTS" | "gemini-env-python -m quipu verify <TARGET>" | true
+    c_qloom_v | T0 | "C05_TQR_HARNESS_AGENTS" | "gemini-env-python -m qloom verify <TARGET>" | true
+    c_okf_lint | T0 | "C01_ENV_RUNTIME" | "gemini-env-python okf_ccm_lint.py" | true
+    c_expel | T0 | "C01_ENV_RUNTIME" | "gemini-env-python expel_db.py" | true
+  }
+  relation blocked_patterns(id:id, tier:tier, blob:ref, pattern_id:str, replacement:ref) ^count=2 {
+    q_ceiling | T2 | ->v_commands_quarantine | "QLOOM_OVER_8000B_CEILING" | ->c_qloom_v
+    q_pypath | T2 | ->v_commands_quarantine | "MISSING_MODULE_OR_PYTHONPATH" | ->c_quipu_v
+  }
+}
+
+@weave mode=share {
+  node n_lint_okf spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={".ai/okf/"} W={} -> done
+  node n_verify_quipu spin=Z face=R weight=fine state=CRITIQUE_GATE deps=[n_lint_okf] R={"quipu/commands_atlas.quipu"} W={} -> active
+  node n_verify_qloom spin=Z face=R weight=fine state=CRITIQUE_GATE deps=[n_verify_quipu] R={"qloom/commands_router.qloom"} W={} -> pending
+  node n_sync_expel spin=S face=R weight=medium state=SYNTHESIS deps=[n_verify_qloom] R={".ai/okf/experiences/"} W={".ai/okf/experiences/experiences.db"} -> pending
+  node n_skip_oversize spin=Z face=V weight=fine state=CRITIQUE_GATE deps=[n_lint_okf] R={"quipu/commands_quarantine.quipu"} W={} -> skipped
+}
+
+@contracts {
+  clause C_OKF_SEAL {
+    requires: [->c_quipu_v, ->c_qloom_v, ->c_expel, ->n_sync_expel]
+    ensures: "Keep QUIPU seals, QLOOM wire limits, and ExpeL FTS5 synchronized."
+    witness_argv: ["python3", "~/src/tqr/okf/experiences/expel_db.py", "list", "--json"]
+    timeout_s: 60
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_commands_atlas tier=T2 sha256="5bfa48977e2fbab3b755adf2ce28686490930c700feeee29f4a3ffbe8174deb6" bytes=318180 origin="commands_atlas.quipu" uri="quipu://commands/commands_atlas.quipu" wrap="quipu_atlas"
+  blob v_commands_quarantine tier=T2 sha256="e27983cde43fc244c2ab376723360fa27003a154a2bfff5471a4408d0f4f4dc7" bytes=16996 origin="commands_quarantine.quipu" uri="quipu://commands/commands_quarantine.quipu" wrap="quipu_quarantine"
+}
+
+@pulse {
+  focus: ->n_lint_okf
+  filament: "[QLOOM::WEAVE] commands.weave.okf_quipu_qloom_mcp | focus=n_lint_okf | mode=share"
+  next: ["Verify sealed QUIPU files against QLAW_01..10.", "Sync new EXP cards into experiences.db."]
+  blockers: []
+}
+
+=~ knot="qloom-bb18b376e8ce" sha256="bb18b376e8ce965152ad86e1f9ab3aa3b5e103de50873251fa2aeff31f940800" reconciled=true

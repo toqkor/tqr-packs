@@ -1,0 +1,27 @@
+~= QUIPU/2.0 id="commands.quarantine.v2" mode=sealed
+
+pack: "commands"
+protocol: "harness-pack/v1.1"
+rule_count: 17
+default_pretool_scope: "run_command"
+quarantine_rules: @table(rule_id:str, severity:str, scope:str, cwe:str, remediation:str) ^count=17 {
+  "CMD_Q01_BARE_SYSTEM_PYTHON" | "MEDIUM" | "run_command" | "ENV-01" | "Invoke the active virtual environment Python interpreter directly."
+  "CMD_Q02_INLINE_PYTHON_MULTILINE" | "HIGH" | "run_command" | "CWE-94" | "Write a dedicated script file in scratch storage instead of multiline inline code."
+  "CMD_Q03_SUBPROCESS_SHELL_MODE" | "CRITICAL" | "run_command" | "CWE-78" | "Pass explicit argv lists to subprocess calls with shell execution disabled."
+  "CMD_Q04_OS_SHELL_EXEC" | "CRITICAL" | "run_command" | "CWE-78" | "Replace raw OS shell invocation with structured subprocess argument vectors."
+  "CMD_Q05_REMOTE_CURL_PIPE_SH" | "CRITICAL" | "run_command" | "CWE-829" | "Download artifacts, inspect checksums, and execute verified local scripts."
+  "CMD_Q06_DESTRUCTIVE_RM_RF" | "CRITICAL" | "run_command" | "CWE-73" | "Block recursive forced deletion targeting root, home, or wildcard paths."
+  "CMD_Q07_DESTRUCTIVE_GIT_RESET" | "HIGH" | "run_command" | "VCS-01" | "Create a backup branch or stash before resetting repository state."
+  "CMD_Q08_REMOTE_PRIVILEGED_MUTATION" | "CRITICAL" | "run_command" | "CWE-250" | "Use declarative APIs instead of privileged remote host daemon mutations."
+  "CMD_Q09_WORLD_WRITABLE_CHMOD" | "HIGH" | "run_command" | "CWE-732" | "Apply least-privilege permissions (0600 for secrets, 0755 for executables)."
+  "CMD_Q10_INSECURE_TLS_BYPASS" | "HIGH" | "run_command" | "CWE-295" | "Keep strict TLS certificate verification enabled on all network clients."
+  "CMD_Q11_UNBOUNDED_SHELL_POLLING" | "MEDIUM" | "run_command" | "CWE-400" | "Replace long sleeps and infinite polling loops with bounded event hooks."
+  "CMD_Q12_HEREDOC_SHELL_INJECTION" | "MEDIUM" | "run_command" | "CWE-78" | "Write explicit verified files rather than piping brittle stdin heredocs."
+  "CMD_Q13_CROSS_OS_MOUNT_ARCHIVE" | "MEDIUM" | "run_command" | "FS-01" | "Keep active SQLite databases and build archives on native POSIX volumes."
+  "CMD_Q14_UNPINNED_SYSTEM_PIP" | "HIGH" | "run_command" | "CWE-494" | "Install pinned dependencies inside isolated virtual environments with TLS."
+  "CMD_Q15_RAW_OFFICE_ZIP_MUTATION" | "MEDIUM" | "run_command" | "DOC-01" | "Edit office documents through high-level document libraries rather than raw zip surgery."
+  "CMD_Q16_DYNAMIC_CODE_EVAL" | "HIGH" | "run_command" | "CWE-94" | "Parse untrusted payloads with strict JSON, TOML, or AST literal parsers."
+  "CMD_Q17_UNBOUNDED_LOG_HOOK_DUMP" | "MEDIUM" | "run_command" | "CWE-400" | "Bound command output and keep every lifecycle hook response at or below 8000 chars."
+}
+
+=~ knot="quipu-6a97e6bcbd72" sha256="6a97e6bcbd72105fdbfa66c14f9077572d826959f44a5131d15d88b654f13c63" reconciled=true

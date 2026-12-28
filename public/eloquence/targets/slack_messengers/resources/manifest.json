@@ -1,0 +1,39 @@
+{
+  "target": "slack_messengers",
+  "resources": [
+    {
+      "filename": "nec_netiquette_guidelines_2018.pdf",
+      "title": "Netiquette Guidelines",
+      "author": "New England College",
+      "year": 2018,
+      "source_url": "https://www.nec.edu/wp-content/uploads/IT-network-etiquette-guidelines-2.pdf",
+      "pages": 2,
+      "bytes": 370819,
+      "sha256": "4cbc600c44d433322c2ec773b2afa7656212bae60c878df4e08703786a824872",
+      "notes": "Institutional standards for chat, instant messaging, tone clarity, and avoiding formatting noise."
+    },
+    {
+      "filename": "slack_etiquette_guide_2022.pdf",
+      "title": "Slack Etiquette Guide",
+      "author": "Slack Technologies",
+      "year": 2022,
+      "source_url": "https://d34u8crftukxnk.cloudfront.net/slackpress/prod/sites/6/2022-Slack-Etiquette-Guide.pdf",
+      "pages": 11,
+      "bytes": 252191,
+      "sha256": "3242bf816763e65b1db366c97dbcba9daaa207ed8c54a7da134ef69a465b55d9",
+      "notes": "Official Slack guide to channel hygiene, threading, status signals, and async courtesy."
+    },
+    {
+      "filename": "uw_team_communication_sbar_2017.pdf",
+      "title": "Teamwork Terms and Concepts (SBAR & Handoffs)",
+      "author": "University of Washington Center for Health Sciences Interprofessional Education",
+      "year": 2017,
+      "source_url": "https://collaborate.uw.edu/wp-content/uploads/2020/08/TeamworkTermsAndConcepts_2017_02_22_LB.pdf",
+      "pages": 2,
+      "bytes": 319598,
+      "sha256": "e9152c2cc28da44a7c6ab8a2511c3ad761ee3c612b998b22ce0956203d66149d",
+      "notes": "Structured async handoff and SBAR (Situation-Background-Assessment-Recommendation) communication framework."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:49Z"
+}

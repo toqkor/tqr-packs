@@ -1,0 +1,50 @@
+~= QLOOM/2.0 id="software_factory.pipeline.v2_0_0" tier=L4 state=SANDBOX_COMPUTE parent="qloom-000000000000" epoch=2 admin=working tag="software_factory"
+
+@charter {
+  goal: "Execute Design Bureau + Industrial Conveyor across 145 repositories (6 archetypes) and 15 TQR domains."
+  lock G0_DISJOINT_W: forbid "concurrent_write_overlap_between_swarm_workers"
+  lock G0_PRIVACY: forbid "public_release_of_editorial_corpus_or_editorial_corpus_citeguard"
+  lock G0_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate CONVEYOR_GATES: must "Enforce DesignBureau validate, Safe Rust factory_dag, NNFC speculative gate, DurableLogbook, and Orbit drift==0."
+}
+
+@lattice {
+  relation factory_departments(dept_id:str, stage:int, write_access:str) {
+    "dept:portfolio-intake" | 1 | "true"
+    "dept:ideation_core-writing_studio-invention" | 2 | "true"
+    "dept:rationale-mcda-rostra" | 3 | "false"
+    "dept:design-bureau-aidlc-sff" | 4 | "true"
+    "dept:taxis-roster-qloom-dag" | 5 | "true"
+    "dept:conveyor-qa-andon" | 6 | "false"
+    "dept:orbit-multi-repo-release" | 7 | "true"
+  }
+}
+
+@weave mode=share {
+  node stage1_portfolio spin=S face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"domains/enterprise/ccm/README.md"} W={"artifacts/factory/portfolio_charter.yaml"} -> pending
+  node stage2_ideation_core_writing_studio spin=S face=R weight=medium state=SANDBOX_COMPUTE deps=[stage1_portfolio] R={"domains/ideation/ccm/README.md"} W={"artifacts/factory/ideation_core_concept.md"} -> pending
+  node stage3_rostra_mcda spin=Z face=V weight=medium state=CRITIQUE_GATE deps=[stage2_ideation_core_writing_studio] R={"domains/decision_making/ccm/README.md", "artifacts/factory/ideation_core_concept.md"} W={} -> pending
+  node stage4_bureau_sdd spin=S face=R weight=medium state=MUTATION_PREPARE deps=[stage3_rostra_mcda] R={"okf/standards/aidlc/core-workflow.md", "domains/software_factory/registries/factory_lines.quipu"} W={"artifacts/factory/spec.md"} -> pending
+  node stage5_dag_waves spin=S face=R weight=thick state=MUTATION_PREPARE deps=[stage4_bureau_sdd] R={"artifacts/factory/spec.md"} W={"artifacts/factory/implementation.patch"} -> pending
+  node stage6_conveyor_gate spin=Z face=V weight=medium state=CRITIQUE_GATE deps=[stage5_dag_waves] R={"artifacts/factory/implementation.patch"} W={} -> pending
+  node stage7_orbit_release spin=S face=R weight=fine state=MUTATION_PREPARE deps=[stage6_conveyor_gate] R={"artifacts/factory/implementation.patch"} W={"artifacts/factory/release_receipt.json"} -> pending
+}
+
+@contracts {
+  clause C_FACTORY_RELEASE {
+    requires: [->stage6_conveyor_gate, ->stage7_orbit_release]
+    ensures: "DesignBureau valid, targeted pytest --lf + cargo test -j 2 pass, Andon quarantine clean, and tqr orbit status drift_count == 0."
+    witness_argv: ["tqr", "orbit", "status", "--json"]
+    timeout_s: 120
+    rollback_argv: ["git", "status"]
+  }
+}
+
+@pulse {
+  focus: ->stage4_bureau_sdd
+  filament: "[convergence_engine::FILAMENT] START ==> @[4:stage4_bureau_sdd|MUTATION_PREPARE] ==> [+1:stage5_dag_waves] | save=90.0% | gate=OK"
+  next: ["Seal factory_lines.quipu and software_factory_pipeline.qloom."]
+  blockers: []
+}
+
+=~ knot="qloom-728d56a57004" sha256="728d56a5700491ec5304478949ce024276e913d63554381ae36e50992f0f3085" reconciled=true

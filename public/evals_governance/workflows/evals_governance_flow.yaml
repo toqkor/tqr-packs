@@ -1,0 +1,28 @@
+id: evals_governance_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: evals_governance
+description: >-
+  Evaluation governance workflow sealing holdout datasets with SHA-256 Merkle
+  roots, tracking canary z-score drift, and gating releases against Goodhart
+  proxy gaming and author != verifier violations.
+stages:
+  - id: seal_holdout
+    kind: intake
+    next: canary_check
+    description: Verify holdout suite SHA-256 digest and binary Merkle root integrity.
+  - id: canary_check
+    kind: deterministic
+    next: goodhart_and_risk
+    description: Evaluate canary z-score and absolute threshold drift against baseline stats.
+  - id: goodhart_and_risk
+    kind: deterministic
+    next: release_verdict
+    description: Enforce author != verifier, proxy-holdout gap ceiling, and AI risk-tier rubric.
+  - id: release_verdict
+    kind: exit
+    description: Emit deterministic governance receipt and release pass/fail status.
+invariants:
+  - author_id != verifier_id
+  - holdout_integrity_verified == true
+  - risk_tier != "unacceptable"

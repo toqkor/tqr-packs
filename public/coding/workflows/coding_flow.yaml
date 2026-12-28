@@ -1,0 +1,25 @@
+name: coding_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: coding
+description: Analyze Python and Rust AST complexity, verify refactoring safety, and report CRAP risk diagnostics.
+stages:
+  - id: analyze
+    order: 1
+    action: coding_ast_metrics
+    outputs:
+      - max_complexity
+      - max_crap_score
+      - functions
+  - id: verify-refactor
+    order: 2
+    action: check_refactoring_safety
+    gates:
+      - zero_removed_public_symbols
+      - zero_signature_changes
+      - non_increasing_complexity
+  - id: report
+    order: 3
+    action: coding_cs_lexicon
+    outputs:
+      - diagnostics_summary

@@ -1,0 +1,50 @@
+~= QUIPU/2.1 id="parliament.medium35.votes" mode=sealed schema="https://quipu-format.org/schemas/quipu/2.1" dialect="https://json-schema.org/draft/2020-12/schema"
+
+parliament_act: "Medium 35-Article Storytelling & Visual Sync Act (2026-12-21)"
+schema_version: "2.1"
+risk_door: "TWO_WAY_DOOR"
+motion_m1: "PASSED_3_0_UNANIMOUS"
+motion_m2: "PASSED_3_0_UNANIMOUS"
+motion_m3: "PASSED_3_0_UNANIMOUS"
+total_articles: 35
+s3_visual_sync_count: 18
+s2_prose_only_count: 17
+votes: @table(article_id:str, author_owner:str, artist_owner:str, winning_scenario:str, visual_sync:bool, burstiness_baseline:float, vote_gov:str, vote_opp:str, vote_cross:str, mini_act:str, needs_verified_fm:bool, needs_when_not_to_use:bool, overclaim_hits:int) ^count=35 ^sum(overclaim_hits)=16 {
+  "medium_03" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.1328 | "AYE" | "AYE" | "AYE" | "Act IX: Proof & Craft Foundations" | true | true | 0
+  "medium_04" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.1321 | "AYE" | "AYE" | "AYE" | "Act IX: Proof & Craft Foundations" | false | false | 0
+  "medium_05" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.1235 | "AYE" | "AYE" | "AYE" | "Act IX: Proof & Craft Foundations" | false | false | 0
+  "medium_06" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.0762 | "AYE" | "AYE" | "AYE" | "Act IX: Proof & Craft Foundations" | false | true | 2
+  "medium_07" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.0991 | "AYE" | "AYE" | "AYE" | "Act IX: Proof & Craft Foundations" | false | false | 0
+  "medium_08" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1231 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_09" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1365 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | true | true | 0
+  "medium_10" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.0663 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_11" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1492 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_12" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1193 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_13" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.0873 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | false | 0
+  "medium_14" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.2762 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_15" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1928 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_16" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1736 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | false | 0
+  "medium_17" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1358 | "AYE" | "AYE" | "AYE" | "Act X: Memory, Search & Honest Metrics" | false | true | 0
+  "medium_18" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1828 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | true | 0
+  "medium_19" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.094 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | true | true | 0
+  "medium_20" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.0817 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | true | true | 0
+  "medium_21" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.035 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | true | true | 0
+  "medium_22" | "fix-b" | "art-studio" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1851 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | true | 0
+  "medium_23" | "fix-a" | "none" | "S2_agudeza_craft_parable" | false | -0.1143 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | false | 2
+  "medium_24" | "fix-b" | "none" | "S2_agudeza_craft_parable" | false | -0.1004 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | false | 0
+  "medium_25" | "oss-new" | "art-flag-1" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1041 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | true | 0
+  "medium_26" | "flag-d" | "art-flag-1" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.0509 | "AYE" | "AYE" | "AYE" | "Act XI: Safety, Boundaries & Choreography" | false | false | 0
+  "medium_27" | "oss-new" | "art-flag-1" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1487 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+  "medium_28" | "oss-new" | "art-flag-1" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.0604 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+  "medium_29" | "oss-new" | "art-flag-1" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.145 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+  "medium_30" | "oss-new" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1345 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 3
+  "medium_31" | "flag-d" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1513 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | false | 0
+  "medium_32" | "flag-d" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1881 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | false | 5
+  "medium_33" | "flag-d" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1207 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | false | 2
+  "medium_34" | "flag-d" | "none" | "S2_agudeza_craft_parable" | false | -0.0636 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 2
+  "medium_35" | "flag-e" | "none" | "S2_agudeza_craft_parable" | false | -0.0549 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+  "medium_36" | "flag-e" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.0475 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+  "medium_37" | "flag-e" | "art-flag-2" | "S3_mckee_gap_inversion_plus_visual_sync" | true | -0.1348 | "AYE" | "AYE" | "AYE" | "Act XII: Release Gates, Formal Proofs & Language Craft" | false | true | 0
+}
+
+=~ knot="quipu-4838e353c55e" sha256="4838e353c55eeb9da6aafa7f1f7c01399d70d319967aea32381a99f1e1830c0c" reconciled=true

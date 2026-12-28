@@ -1,0 +1,544 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/quality-governance.md"
+    ],
+    "skills": [
+      "skills/flow-delivery-coach/SKILL.md",
+      "skills/iso-certification-auditor/SKILL.md",
+      "skills/lean-quality-coach/SKILL.md",
+      "skills/quality-economics-and-excellence/SKILL.md",
+      "skills/quality-economics-and-excellence/references/coq-efqm-baldrige-rubrics.md",
+      "skills/quality-economics-and-excellence/references/quality-economics-and-excellence-deep-reference.md",
+      "skills/quality-management-architect/SKILL.md",
+      "skills/quality/SKILL.md",
+      "skills/robust-design-qfd-taguchi/SKILL.md",
+      "skills/robust-design-qfd-taguchi/references/qfd-kano-taguchi-formulas.md"
+    ],
+    "workflows": [
+      "workflows/8d-capa-root-cause-pipeline.md",
+      "workflows/README.md",
+      "workflows/it-release-quality-gate-pipeline.md",
+      "workflows/lean-vsm-kaizen-pipeline.md",
+      "workflows/qms-certification-pipeline.md",
+      "workflows/quality_flow.yaml"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "quality",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_data_vaults",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 2,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1 domain pack for deterministic quality engineering.",
+      "exports": [
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "QualityPackPlugin",
+        "StandardEditionGuard",
+        "check_standard_edition",
+        "compute_coq_paf",
+        "compute_flow_metrics",
+        "compute_fmea_ap",
+        "compute_msa",
+        "compute_spc",
+        "compute_spc_with_bridge",
+        "create_plugin",
+        "probe_quality_bridge",
+        "query_quality_vault"
+      ],
+      "functions": [],
+      "module": "tqr_domain_quality",
+      "rel_path": "src/tqr_domain_quality/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single active or repealed management system standard edition rule.",
+          "methods": [],
+          "name": "EditionRule"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Fail-closed guard enforcing ISO 9001:2015+Amd 1:2024 and active 2015-2024+ editions.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Inspect text or standard identifier for active vs repealed ISO editions.",
+              "is_async": false,
+              "name": "check",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "StandardEditionGuard"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin exposing quality CLI, MCP tools, HTTP routes, and assets.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the `quality` CLI subcommand tree onto the root microkernel parser.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose deterministic quality_compute and quality_edition_check MCP tools.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Return FastAPI router mounted under /api/v1/packs/quality/*.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the Quality Engineering Workbench tab.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare read-only FTS5 data vault for quality_library_fts.",
+              "is_async": false,
+              "name": "register_data_vaults",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the dynamic Quality wing and canonical 8-field public Palace tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare pack host skills, rules, and workflows within the 8000-char ceiling.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare Open Factory Spec line metadata for the quality pack.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare the quality_flow verification pipeline.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "QualityPackPlugin"
+        }
+      ],
+      "constants": [
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION"
+      ],
+      "docstring": "Self-contained harness-pack/v1 plugin for deterministic quality engineering.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        },
+        {
+          "args": [
+            {
+              "name": "usl",
+              "type": "float"
+            },
+            {
+              "name": "lsl",
+              "type": "float"
+            },
+            {
+              "name": "mean",
+              "type": "float"
+            },
+            {
+              "name": "std",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute process capability indices Cp, Cpu, Cpl, and Cpk deterministically.",
+          "is_async": false,
+          "name": "compute_spc",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "severity",
+              "type": "int"
+            },
+            {
+              "name": "occurrence",
+              "type": "int"
+            },
+            {
+              "name": "detection",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute AIAG-VDA 2019 FMEA Action Priority (H, M, or L) and legacy RPN.",
+          "is_async": false,
+          "name": "compute_fmea_ap",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "sigma_repeatability",
+              "type": "float"
+            },
+            {
+              "name": "sigma_reproducibility",
+              "type": "float"
+            },
+            {
+              "name": "sigma_part",
+              "type": "float"
+            },
+            {
+              "name": "tolerance",
+              "type": "float | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute AIAG Measurement System Analysis %GRR and number of distinct categories (ndc).",
+          "is_async": false,
+          "name": "compute_msa",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "prevention",
+              "type": "float"
+            },
+            {
+              "name": "appraisal",
+              "type": "float"
+            },
+            {
+              "name": "internal_failure",
+              "type": "float"
+            },
+            {
+              "name": "external_failure",
+              "type": "float"
+            },
+            {
+              "name": "revenue",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute Prevention-Appraisal-Failure Cost of Quality (CoQ% and COPQ%).",
+          "is_async": false,
+          "name": "compute_coq_paf",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "arrival_rate",
+              "type": "float"
+            },
+            {
+              "name": "service_rate",
+              "type": "float"
+            },
+            {
+              "name": "wip",
+              "type": "float"
+            },
+            {
+              "name": "cv_arrival",
+              "type": "float"
+            },
+            {
+              "name": "cv_service",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute Kingman VUT queue delay, utilization rho, and Little's Law lead time.",
+          "is_async": false,
+          "name": "compute_flow_metrics",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run StandardEditionGuard on a standard name or document excerpt.",
+          "is_async": false,
+          "name": "check_standard_edition",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            },
+            {
+              "name": "legacy_root",
+              "type": "Path | None"
+            },
+            {
+              "name": "indexes_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "config",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query the read-only quality_library_fts index via VaultMountService with safe fallback.",
+          "is_async": false,
+          "name": "query_quality_vault",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Probe optional qualitas sibling package via tqr.bridges.siblings or importlib.",
+          "is_async": false,
+          "name": "probe_quality_bridge",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "usl",
+              "type": "float"
+            },
+            {
+              "name": "lsl",
+              "type": "float"
+            },
+            {
+              "name": "mean",
+              "type": "float"
+            },
+            {
+              "name": "std",
+              "type": "float"
+            },
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute SPC metrics, delegating optionally to qualitas bridge with stdlib fallback.",
+          "is_async": false,
+          "name": "compute_spc_with_bridge",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return a fresh QualityPackPlugin instance.",
+          "is_async": false,
+          "name": "create_plugin",
+          "returns": "QualityPackPlugin"
+        }
+      ],
+      "module": "tqr_domain_quality.plugin",
+      "rel_path": "src/tqr_domain_quality/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Public quality engineering pack delivering deterministic SPC, FMEA Action Priority, AIAG MSA, CoQ PAF, Kingman flow metrics, and ISO 9001:2015+Amd 1:2024 edition guards.",
+    "entry_module": "tqr_domain_quality.plugin:QualityPackPlugin",
+    "manifest_sha256": "441541110345be65a9c25cdc57322903c517420bded97723c9fc16d6d7ebb71f",
+    "max_hook_chars": 8000,
+    "name": "quality",
+    "plugin_class": "QualityPackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.3.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "quality": "tqr_domain_quality.plugin:QualityPackPlugin"
+      }
+    },
+    "name": "tqr-domain-quality",
+    "requires_python": ">=3.11",
+    "version": "2.3.0"
+  },
+  "schema_version": "2.3.0"
+}

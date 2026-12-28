@@ -1,0 +1,1640 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-enterprise-hub.md",
+      "rules/enterprise-swarm-approval-and-doors.md",
+      "rules/outcome-job-catalog-and-playbooks.md"
+    ],
+    "skills": [
+      "skills/battery-enterprise-hub/SKILL.md",
+      "skills/corp-boardroom/SKILL.md",
+      "skills/corp-squad-dispatch/SKILL.md",
+      "skills/job-catalog-architect/SKILL.md",
+      "skills/parliamentary-debate/SKILL.md",
+      "skills/proposal-rationale-generic/SKILL.md",
+      "skills/proposal-rationale-software-engineering/SKILL.md",
+      "skills/proposal-rationale/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-enterprise-hub",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_agents",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_org_topology",
+    "register_skill_chains",
+    "register_workbench_views"
+  ],
+  "module_count": 6,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Starter battery for optional enterprise board governance views and FastAPI endpoints.",
+      "exports": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "CORPORATE_ROLES",
+        "ENTERPRISE_APPROVAL_ROLES",
+        "HORIZONTAL_GUILDS",
+        "MAX_CYCLE_VISITS",
+        "MAX_SPAN_OF_CONTROL",
+        "MAX_TRAJECTORY_STEPS",
+        "MAX_WORKFORCE_CAPACITY",
+        "ORG_FSM_ENTRY",
+        "ORG_FSM_EXITS",
+        "ORG_FSM_TRANSITIONS",
+        "VALID_DECISIONS",
+        "VALID_DOOR_TYPES",
+        "VIEW_ENDPOINT",
+        "VIEW_ID",
+        "VIEW_ROUTE",
+        "BoundaryJustification",
+        "CommunicationRule",
+        "CorporateRoleSpec",
+        "EnterpriseApprovalReceipt",
+        "EnterpriseHubBatteryPlugin",
+        "GovernanceStore",
+        "JobAutomationTier",
+        "JobSpec",
+        "JobWorkHorizon",
+        "OperatingModel",
+        "OrgEchelon",
+        "OrgFSMState",
+        "PlaybookSpec",
+        "RiskRegime",
+        "ScaleMode",
+        "SipocContract",
+        "SquadPodSpec",
+        "audit_job_catalog",
+        "audit_job_catalog_inefficiencies",
+        "build_enterprise_hub_status",
+        "compile_job_automation_plan",
+        "compose_enterprise_topology",
+        "default_governance_snapshot",
+        "default_job_catalog_snapshot",
+        "evaluate_approval_request",
+        "get_org_chart",
+        "get_role",
+        "is_prefix_matchable_command",
+        "list_roles",
+        "resolve_job_execution_mode",
+        "to_org_mermaid",
+        "validate_council_signoff",
+        "validate_playbook_spec",
+        "verify_7_org_fsm_laws",
+        "verify_org_fsm_resilience"
+      ],
+      "functions": [],
+      "module": "tqr_battery_enterprise_hub",
+      "rel_path": "src/tqr_battery_enterprise_hub/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "ENTERPRISE_AGENTS",
+        "ENTERPRISE_AGENT_PATHS",
+        "GENERATED_AT",
+        "PACK_NAME",
+        "STALE_AFTER"
+      ],
+      "docstring": "Declarative catalog of 68 public-safe enterprise subagent personas for battery-enterprise-hub.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "dict[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render a compact OKF-valid YAML-frontmatter Markdown persona (<= 8000 chars).",
+          "is_async": false,
+          "name": "render_enterprise_agent_markdown",
+          "returns": "str"
+        }
+      ],
+      "module": "tqr_battery_enterprise_hub.agents_catalog",
+      "rel_path": "src/tqr_battery_enterprise_hub/agents_catalog.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "SQLite WAL persistence for enterprise governance boards, councils, inbox, processes, OKRs, and Decimal ledger.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "db_path",
+                  "type": "Path | str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "board_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "cadence",
+                  "type": "str"
+                },
+                {
+                  "name": "door_policy",
+                  "type": "str"
+                },
+                {
+                  "name": "quorum",
+                  "type": "int"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_board",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_boards",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "board_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "delete_board",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "council_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "veto_authority",
+                  "type": "bool"
+                },
+                {
+                  "name": "author_verifier_strict",
+                  "type": "bool"
+                },
+                {
+                  "name": "active_reviews",
+                  "type": "int"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_council",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_councils",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "item_id",
+                  "type": "str | None"
+                },
+                {
+                  "name": "council_id",
+                  "type": "str"
+                },
+                {
+                  "name": "door_type",
+                  "type": "str"
+                },
+                {
+                  "name": "author",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "create_inbox_item",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "item_id",
+                  "type": "str"
+                },
+                {
+                  "name": "verifier",
+                  "type": "str"
+                },
+                {
+                  "name": "decision",
+                  "type": "str"
+                },
+                {
+                  "name": "human_approved",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "resolve_inbox_item",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "state",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_inbox_items",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "process_id",
+                  "type": "str"
+                },
+                {
+                  "name": "name",
+                  "type": "str"
+                },
+                {
+                  "name": "owner_role",
+                  "type": "str"
+                },
+                {
+                  "name": "stage",
+                  "type": "str"
+                },
+                {
+                  "name": "cadence",
+                  "type": "str"
+                },
+                {
+                  "name": "sla_hours",
+                  "type": "int"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_process",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_processes",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "okr_id",
+                  "type": "str"
+                },
+                {
+                  "name": "objective",
+                  "type": "str"
+                },
+                {
+                  "name": "owner_role",
+                  "type": "str"
+                },
+                {
+                  "name": "quarter",
+                  "type": "str"
+                },
+                {
+                  "name": "progress_pct",
+                  "type": "int"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                },
+                {
+                  "name": "key_results",
+                  "type": "list[str] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_okr",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_okrs",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "account",
+                  "type": "str"
+                },
+                {
+                  "name": "entry_type",
+                  "type": "str"
+                },
+                {
+                  "name": "amount",
+                  "type": "Decimal | int | float | str"
+                },
+                {
+                  "name": "currency",
+                  "type": "str"
+                },
+                {
+                  "name": "description",
+                  "type": "str"
+                },
+                {
+                  "name": "actor",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "record_ledger_entry",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "account",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_treasury_summary",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "job_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "outcome",
+                  "type": "str"
+                },
+                {
+                  "name": "automation_tier",
+                  "type": "str"
+                },
+                {
+                  "name": "work_horizon",
+                  "type": "str"
+                },
+                {
+                  "name": "playbook_id",
+                  "type": "str"
+                },
+                {
+                  "name": "depends_on",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "boundary_justifications",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "proposed_role_chain",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "door_type",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_job",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "job_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_job",
+              "returns": "dict[str, Any] | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "automation_tier",
+                  "type": "str | None"
+                },
+                {
+                  "name": "work_horizon",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_jobs",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "job_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "delete_job",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "playbook_id",
+                  "type": "str"
+                },
+                {
+                  "name": "job_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "outcome",
+                  "type": "str"
+                },
+                {
+                  "name": "success_criteria",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "sipoc",
+                  "type": "dict[str, Any] | SipocContract | None"
+                },
+                {
+                  "name": "required_skills",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "permitted_tools",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "decision_rules",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "exception_handling",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "permission_boundary_role",
+                  "type": "str"
+                },
+                {
+                  "name": "required_approvals",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "escalation_conditions",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "output_format",
+                  "type": "str"
+                },
+                {
+                  "name": "validation_tests",
+                  "type": "list[str] | None"
+                },
+                {
+                  "name": "accountable_owner",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "upsert_playbook",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "playbook_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_playbook",
+              "returns": "dict[str, Any] | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "job_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_playbooks",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "playbook_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "delete_playbook",
+              "returns": "bool"
+            }
+          ],
+          "name": "GovernanceStore"
+        }
+      ],
+      "constants": [
+        "VALID_DECISIONS",
+        "VALID_DOOR_TYPES",
+        "__all__"
+      ],
+      "docstring": "SQLite WAL Governance Store for Boards, Councils, Door-Type Inbox, Processes, OKRs, and Decimal Treasury.",
+      "exports": [
+        "VALID_DECISIONS",
+        "VALID_DOOR_TYPES",
+        "GovernanceStore"
+      ],
+      "functions": [],
+      "module": "tqr_battery_enterprise_hub.governance_store",
+      "rel_path": "src/tqr_battery_enterprise_hub/governance_store.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Four-tier automation classification for outcome-first agent jobs.",
+          "methods": [],
+          "name": "JobAutomationTier"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Prioritization horizon distinguishing established work from long-tail deferral.",
+          "methods": [],
+          "name": "JobWorkHorizon"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Architectural justifications permitting multi-agent role boundaries.",
+          "methods": [],
+          "name": "BoundaryJustification"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Suppliers-Inputs-Process-Outputs-Customers contract for an agent playbook.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, list[str]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "SipocContract"
+            }
+          ],
+          "name": "SipocContract"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Self-contained operational playbook bound to one outcome-first job.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "PlaybookSpec"
+            }
+          ],
+          "name": "PlaybookSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Outcome-first job specification with automation tier and boundary justifications.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "JobSpec"
+            }
+          ],
+          "name": "JobSpec"
+        }
+      ],
+      "constants": [
+        "VALID_DOOR_TYPES",
+        "__all__"
+      ],
+      "docstring": "Outcome-First Agent Job Catalog, 4-Tier Automation Triage, and SIPOC Playbooks.",
+      "exports": [
+        "VALID_DOOR_TYPES",
+        "BoundaryJustification",
+        "JobAutomationTier",
+        "JobSpec",
+        "JobWorkHorizon",
+        "PlaybookSpec",
+        "SipocContract",
+        "audit_job_catalog",
+        "audit_job_catalog_inefficiencies",
+        "compile_job_automation_plan",
+        "default_job_catalog_snapshot",
+        "resolve_job_execution_mode",
+        "validate_playbook_spec"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "playbook",
+              "type": "PlaybookSpec | Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate that a SIPOC playbook is complete, bounded, and verifiable.",
+          "is_async": false,
+          "name": "validate_playbook_spec",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "job",
+              "type": "JobSpec | Mapping[str, Any]"
+            },
+            {
+              "name": "playbook",
+              "type": "PlaybookSpec | Mapping[str, Any] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Resolve execution mode for a job, flagging unjustified Conway role-silo chains.",
+          "is_async": false,
+          "name": "resolve_job_execution_mode",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "jobs",
+              "type": "Sequence[JobSpec | Mapping[str, Any]]"
+            },
+            {
+              "name": "playbooks",
+              "type": "Sequence[PlaybookSpec | Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit a job catalog and its SIPOC playbooks for sweet-spot ratio, silos, duplicates, and DAG cycles.",
+          "is_async": false,
+          "name": "audit_job_catalog",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Build deterministic domain-neutral outcome-first job catalog and SIPOC playbooks.",
+          "is_async": false,
+          "name": "default_job_catalog_snapshot",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "jobs",
+              "type": "Sequence[JobSpec | Mapping[str, Any]]"
+            },
+            {
+              "name": "playbooks",
+              "type": "Sequence[PlaybookSpec | Mapping[str, Any]]"
+            },
+            {
+              "name": "workforce_pods",
+              "type": "Sequence[Mapping[str, Any]] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Map Jobs and SIPOC Playbooks to 6 Workforce Pods (span <= 7) with typed execution orders.",
+          "is_async": false,
+          "name": "compile_job_automation_plan",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "jobs",
+              "type": "Sequence[JobSpec | Mapping[str, Any]]"
+            },
+            {
+              "name": "playbooks",
+              "type": "Sequence[PlaybookSpec | Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit job catalogs for paved-over manual inefficiencies before AI automation.",
+          "is_async": false,
+          "name": "audit_job_catalog_inefficiencies",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_enterprise_hub.job_catalog",
+      "rel_path": "src/tqr_battery_enterprise_hub/job_catalog.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Vertical reporting echelons in the enterprise hierarchy.",
+          "methods": [],
+          "name": "OrgEchelon"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Supported enterprise operating models.",
+          "methods": [],
+          "name": "OperatingModel"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Governance and compliance risk regimes.",
+          "methods": [],
+          "name": "RiskRegime"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Elastic organizational scaling presets (1..156 AI agents).",
+          "methods": [],
+          "name": "ScaleMode"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Formal communication protocol edge between two organizational counterparties.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "CommunicationRule"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Full dual-axis specification for a single corporate role node.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "CorporateRoleSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Elastic, composed cross-functional pod topology.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SquadPodSpec"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Formal 11-state enterprise governance & communication FSM.",
+          "methods": [],
+          "name": "OrgFSMState"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Immutable SHA-256 attested receipt for an enterprise approval decision.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "EnterpriseApprovalReceipt"
+        }
+      ],
+      "constants": [
+        "CORPORATE_ROLES",
+        "ENTERPRISE_APPROVAL_ROLES",
+        "HORIZONTAL_GUILDS",
+        "MAX_CYCLE_VISITS",
+        "MAX_SPAN_OF_CONTROL",
+        "MAX_TRAJECTORY_STEPS",
+        "MAX_WORKFORCE_CAPACITY",
+        "ORG_FSM_ENTRY",
+        "ORG_FSM_EXITS",
+        "ORG_FSM_TRANSITIONS",
+        "__all__"
+      ],
+      "docstring": "Dual-Axis Org Chart, Elastic Pod Composer (<=156 capacity, span <=7), and 11-State 7-Law FSM.",
+      "exports": [
+        "CORPORATE_ROLES",
+        "ENTERPRISE_APPROVAL_ROLES",
+        "HORIZONTAL_GUILDS",
+        "MAX_CYCLE_VISITS",
+        "MAX_SPAN_OF_CONTROL",
+        "MAX_TRAJECTORY_STEPS",
+        "MAX_WORKFORCE_CAPACITY",
+        "ORG_FSM_ENTRY",
+        "ORG_FSM_EXITS",
+        "ORG_FSM_TRANSITIONS",
+        "CommunicationRule",
+        "CorporateRoleSpec",
+        "EnterpriseApprovalReceipt",
+        "OperatingModel",
+        "OrgEchelon",
+        "OrgFSMState",
+        "RiskRegime",
+        "ScaleMode",
+        "SquadPodSpec",
+        "compose_enterprise_topology",
+        "evaluate_approval_request",
+        "get_org_chart",
+        "get_role",
+        "is_prefix_matchable_command",
+        "list_roles",
+        "to_org_mermaid",
+        "verify_7_org_fsm_laws",
+        "verify_org_fsm_resilience"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "role_id",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "",
+          "is_async": false,
+          "name": "get_role",
+          "returns": "CorporateRoleSpec | None"
+        },
+        {
+          "args": [
+            {
+              "name": "echelon",
+              "type": "str | OrgEchelon | None"
+            },
+            {
+              "name": "department",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "",
+          "is_async": false,
+          "name": "list_roles",
+          "returns": "list[CorporateRoleSpec]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return the complete dual-axis org chart snapshot.",
+          "is_async": false,
+          "name": "get_org_chart",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "mission",
+              "type": "str"
+            },
+            {
+              "name": "operating_model",
+              "type": "str | OperatingModel"
+            },
+            {
+              "name": "risk_regime",
+              "type": "str | RiskRegime"
+            },
+            {
+              "name": "scale_mode",
+              "type": "str | ScaleMode"
+            },
+            {
+              "name": "headcount",
+              "type": "int | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compose an elastic dual-axis pod topology with span-of-control <= 7 and SOX separation.",
+          "is_async": false,
+          "name": "compose_enterprise_topology",
+          "returns": "SquadPodSpec"
+        },
+        {
+          "args": [
+            {
+              "name": "pod",
+              "type": "SquadPodSpec | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render an enterprise pod or default org chart as a Mermaid flowchart.",
+          "is_async": false,
+          "name": "to_org_mermaid",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "risk_regime",
+              "type": "str | RiskRegime"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify the 7 formal structural & governance laws on the 11-state Org FSM.",
+          "is_async": false,
+          "name": "verify_7_org_fsm_laws",
+          "returns": "tuple[dict[str, bool], list[str]]"
+        },
+        {
+          "args": [
+            {
+              "name": "trials",
+              "type": "int"
+            },
+            {
+              "name": "seed",
+              "type": "int"
+            },
+            {
+              "name": "scale_mode",
+              "type": "str | ScaleMode"
+            },
+            {
+              "name": "risk_regime",
+              "type": "str | RiskRegime"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify the 7 formal FSM laws and execute chaos trajectories.",
+          "is_async": false,
+          "name": "verify_org_fsm_resilience",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "command",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return True when command avoids compound shell operators that defeat prefix caching.",
+          "is_async": false,
+          "name": "is_prefix_matchable_command",
+          "returns": "bool"
+        },
+        {
+          "args": [
+            {
+              "name": "scope",
+              "type": "str"
+            },
+            {
+              "name": "door_type",
+              "type": "str"
+            },
+            {
+              "name": "requester",
+              "type": "str"
+            },
+            {
+              "name": "summary",
+              "type": "str"
+            },
+            {
+              "name": "command",
+              "type": "str | None"
+            },
+            {
+              "name": "bypass_host_sandbox",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Route a swarm/subagent approval request to enterprise governance leadership.",
+          "is_async": false,
+          "name": "evaluate_approval_request",
+          "returns": "EnterpriseApprovalReceipt"
+        }
+      ],
+      "module": "tqr_battery_enterprise_hub.org_and_fsm",
+      "rel_path": "src/tqr_battery_enterprise_hub/org_and_fsm.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 starter battery extending enterprise board governance.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Enterprise Hub, Enterprise Board, and 6-Pod 156-Agent Workforce Hub views.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose /status, /boards, /councils, /inbox, /workforce, /pods, and /kanban.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_enterprise_hub_status and ent_governance over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose all 68 public-safe enterprise subagent personas (`agents/corp-*.md`).",
+              "is_async": false,
+              "name": "register_agents",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose enterprise guild, council, span-of-control, and READ_ONLY veto topology.",
+              "is_async": false,
+              "name": "register_org_topology",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 public-facing enterprise governance skill chains with eloquence gates.",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose host skill, conditional rules, and 68 enterprise agent personas (<= 8000 chars).",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-enterprise-hub Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "EnterpriseHubBatteryPlugin"
+        }
+      ],
+      "constants": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "VALID_DECISIONS",
+        "VIEW_ENDPOINT",
+        "VIEW_ID",
+        "VIEW_ROUTE",
+        "WORKFORCE_AGENT_CAPACITY",
+        "WORKFORCE_PODS_COUNT",
+        "WORKFORCE_VIEW_ENDPOINT",
+        "WORKFORCE_VIEW_ID",
+        "WORKFORCE_VIEW_ROUTE"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for optional enterprise board governance.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return the deterministic 6-Pod 156-Agent Enterprise Workforce Hub topology.",
+          "is_async": false,
+          "name": "default_workforce_pods_snapshot",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Build deterministic domain-neutral board, council, and inbox governance state.",
+          "is_async": false,
+          "name": "default_governance_snapshot",
+          "returns": "dict[str, list[dict[str, Any]]]"
+        },
+        {
+          "args": [
+            {
+              "name": "author",
+              "type": "str"
+            },
+            {
+              "name": "verifier",
+              "type": "str"
+            },
+            {
+              "name": "decision",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Enforce strict author != verifier separation on council approval sign-offs.",
+          "is_async": false,
+          "name": "validate_council_signoff",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "section",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Assemble enterprise governance status and optional filtered collections.",
+          "is_async": false,
+          "name": "build_enterprise_hub_status",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_enterprise_hub.plugin",
+      "rel_path": "src/tqr_battery_enterprise_hub/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Optional enterprise board governance Workbench view, FastAPI boards/councils/inbox routes, and MCP status.",
+    "entry_module": "tqr_battery_enterprise_hub.plugin:EnterpriseHubBatteryPlugin",
+    "manifest_sha256": "817f7d5603111721be5f1e76ef68c1164079eb16d64f067a9b29d6fae02cbf56",
+    "max_hook_chars": 8000,
+    "name": "battery-enterprise-hub",
+    "plugin_class": "EnterpriseHubBatteryPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-enterprise-hub": "tqr_battery_enterprise_hub.plugin:EnterpriseHubBatteryPlugin"
+      }
+    },
+    "name": "tqr-battery-enterprise-hub",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

@@ -1,0 +1,2042 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-multi-agent.md",
+      "rules/handoff-tax-and-role-boundaries.md",
+      "rules/hierarchical-subagents-and-prestage.md",
+      "rules/subagent-permissions-and-scoping.md"
+    ],
+    "skills": [
+      "skills/adk-council-guard/SKILL.md",
+      "skills/agent-teams/SKILL.md",
+      "skills/battery-multi-agent/SKILL.md",
+      "skills/cognitive-agent-os/SKILL.md",
+      "skills/dynamic-workflow/SKILL.md",
+      "skills/fable-scale-team/SKILL.md",
+      "skills/fleet-orchestration/SKILL.md",
+      "skills/loop-architect/SKILL.md",
+      "skills/parallel-agent-orchestration/SKILL.md",
+      "skills/pstack-skill/SKILL.md",
+      "skills/roster-orchestrator/SKILL.md",
+      "skills/rostra-debate/SKILL.md",
+      "skills/skill-chaining/SKILL.md",
+      "skills/skill-chaining/references/SKILL_WORKFLOWS_REGISTER.md",
+      "skills/skill-chaining/references/tqr_skill_mesh_taxonomy.md",
+      "skills/skill-chaining/scripts/chain_skills.py",
+      "skills/tool-chaining/SKILL.md",
+      "skills/tool-chaining/scripts/chain.py",
+      "skills/tool-chaining/scripts/db.py",
+      "skills/tool-chaining/scripts/filament.py",
+      "skills/tool-chaining/scripts/graph.py",
+      "skills/tool-chaining/scripts/runner.py"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-multi-agent",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_agents",
+    "register_cli_commands",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 7,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public API for the battery-multi-agent harness-pack/v1 starter battery.",
+      "exports": [
+        "DEFAULT_REQUIRED_SUMMARY_FIELDS",
+        "FLEET_LIFECYCLE_STATES",
+        "FLEET_LIFECYCLE_TRANSITIONS",
+        "VALID_SUMMARY_STATUSES",
+        "WORKSPACE_ISOLATION_TIERS",
+        "AgentTeamCoordinator",
+        "BatteryMultiAgentPlugin",
+        "ControlUnitKind",
+        "ControlUnitRecord",
+        "ConvoyRecord",
+        "CustomAgentSpec",
+        "FleetOrchestrator",
+        "FleetRoleArchetype",
+        "HandoffCapsule",
+        "HandoffJustification",
+        "IdempotencyCheckpoint",
+        "LeaseSlot",
+        "LedgerEvent",
+        "MergeBatchResult",
+        "MergeQueueRequest",
+        "PatrolReport",
+        "PoolScaleDecision",
+        "RecoveryReport",
+        "TeamMessageRecord",
+        "TeamRecord",
+        "TeamTaskRecord",
+        "TeammateRecord",
+        "WorkUnitScope",
+        "WorkerPoolConfig",
+        "audit_agents_directory",
+        "audit_handoff_topology",
+        "build_adversarial_review_and_rescue",
+        "classify_workspace_isolation_tier",
+        "detect_write_set_conflicts",
+        "evaluate_parallel_tripwire_guardrails",
+        "evaluate_task_completed",
+        "evaluate_teammate_idle",
+        "format_work_unit_id",
+        "parse_agent_markdown",
+        "plan_edge_supervisor_handoff",
+        "reconcile_worker_pool",
+        "resolve_fleet_archetype",
+        "validate_yaml_summary_contract",
+        "verify_author_verifier_separation",
+        "verify_fleet_fsm_statefuzz"
+      ],
+      "functions": [],
+      "module": "tqr_battery_multi_agent",
+      "rel_path": "src/tqr_battery_multi_agent/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "GENERATED_AT",
+        "PACK_NAME",
+        "SPECIALIST_AGENTS",
+        "SPECIALIST_AGENT_PATHS",
+        "STALE_AFTER"
+      ],
+      "docstring": "Declarative catalog of 54 public-safe specialist subagent personas for battery-multi-agent.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "dict[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render a compact OKF-valid YAML-frontmatter Markdown persona (<= 8000 chars).",
+          "is_async": false,
+          "name": "render_specialist_agent_markdown",
+          "returns": "str"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.agents_catalog",
+      "rel_path": "src/tqr_battery_multi_agent/agents_catalog.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Normalized specification parsed from a custom agent markdown file.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "CustomAgentSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Persistent agent team header record.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TeamRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Persistent teammate state inside an agent team.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TeammateRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "DAG-scheduled task record with disjoint Bernstein owned_paths.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TeamTaskRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Inter-agent mailbox message supporting direct, broadcast, channel, and lead routing.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TeamMessageRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "SQLite WAL coordination hub for agent teams, DAG tasks, and peer mailbox.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "db_path",
+                  "type": "Path | str | None"
+                },
+                {
+                  "name": "read_only",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "lead_role",
+                  "type": "str"
+                },
+                {
+                  "name": "operating_model",
+                  "type": "str"
+                },
+                {
+                  "name": "risk_regime",
+                  "type": "str"
+                },
+                {
+                  "name": "metadata",
+                  "type": "dict[str, Any] | None"
+                },
+                {
+                  "name": "exist_ok",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "create_team",
+              "returns": "TeamRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                },
+                {
+                  "name": "role_id",
+                  "type": "str"
+                },
+                {
+                  "name": "agent_name",
+                  "type": "str"
+                },
+                {
+                  "name": "model",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace",
+                  "type": "str"
+                },
+                {
+                  "name": "max_turns",
+                  "type": "int"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                },
+                {
+                  "name": "metadata",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "register_teammate",
+              "returns": "TeammateRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_teams",
+              "returns": "list[TeamRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_teammate",
+              "returns": "TeammateRecord | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str"
+                },
+                {
+                  "name": "turns_used",
+                  "type": "int | None"
+                },
+                {
+                  "name": "increment_turns",
+                  "type": "int"
+                },
+                {
+                  "name": "current_task_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "update_teammate_status",
+              "returns": "TeammateRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_team_status",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "description",
+                  "type": "str"
+                },
+                {
+                  "name": "depends_on",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "owned_paths",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "verification_cmd",
+                  "type": "str"
+                },
+                {
+                  "name": "priority",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "add_task",
+              "returns": "TeamTaskRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_task",
+              "returns": "TeamTaskRecord | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_tasks",
+              "returns": "list[TeamTaskRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_ready_tasks",
+              "returns": "list[TeamTaskRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "claim_task",
+              "returns": "TeamTaskRecord | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "claim_next_ready",
+              "returns": "TeamTaskRecord | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                },
+                {
+                  "name": "witness",
+                  "type": "str"
+                },
+                {
+                  "name": "run_quality_gate",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "complete_task",
+              "returns": "TeamTaskRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "sender",
+                  "type": "str"
+                },
+                {
+                  "name": "recipient",
+                  "type": "str"
+                },
+                {
+                  "name": "body",
+                  "type": "str"
+                },
+                {
+                  "name": "subject",
+                  "type": "str"
+                },
+                {
+                  "name": "channel",
+                  "type": "str"
+                },
+                {
+                  "name": "kind",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "send_message",
+              "returns": "TeamMessageRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "member_name",
+                  "type": "str"
+                },
+                {
+                  "name": "channel",
+                  "type": "str | None"
+                },
+                {
+                  "name": "unread_only",
+                  "type": "bool"
+                },
+                {
+                  "name": "mark_read",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "read_inbox",
+              "returns": "list[TeamMessageRecord]"
+            }
+          ],
+          "name": "AgentTeamCoordinator"
+        }
+      ],
+      "constants": [
+        "AGENT_FILE_MAX_BYTES",
+        "AGGREGATE_DESCRIPTION_TOKEN_LIMIT",
+        "MAX_SOURCE_FILE_BYTES",
+        "VALID_AGY_TOOLS",
+        "__all__"
+      ],
+      "docstring": "SQLite WAL Agent Team Coordinator with atomic Bernstein DAG claiming, mailbox, and agent audit.",
+      "exports": [
+        "AGENT_FILE_MAX_BYTES",
+        "AGGREGATE_DESCRIPTION_TOKEN_LIMIT",
+        "MAX_SOURCE_FILE_BYTES",
+        "VALID_AGY_TOOLS",
+        "AgentTeamCoordinator",
+        "CustomAgentSpec",
+        "TeamMessageRecord",
+        "TeamRecord",
+        "TeamTaskRecord",
+        "TeammateRecord",
+        "audit_agents_directory",
+        "evaluate_task_completed",
+        "evaluate_teammate_idle",
+        "parse_agent_markdown"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "coord",
+              "type": "AgentTeamCoordinator"
+            },
+            {
+              "name": "team_id",
+              "type": "str"
+            },
+            {
+              "name": "task_id",
+              "type": "str"
+            },
+            {
+              "name": "member_name",
+              "type": "str"
+            },
+            {
+              "name": "witness",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify syntax and file-size invariants across a task's owned_paths before completion.",
+          "is_async": false,
+          "name": "evaluate_task_completed",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "coord",
+              "type": "AgentTeamCoordinator"
+            },
+            {
+              "name": "team_id",
+              "type": "str"
+            },
+            {
+              "name": "member_name",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Decide whether an idle teammate should continue due to unread mail or ready DAG tasks.",
+          "is_async": false,
+          "name": "evaluate_teammate_idle",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "path",
+              "type": "Path | str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Parse a custom agent markdown file with pure-Python YAML frontmatter.",
+          "is_async": false,
+          "name": "parse_agent_markdown",
+          "returns": "CustomAgentSpec"
+        },
+        {
+          "args": [
+            {
+              "name": "agents_dir",
+              "type": "Path | str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit all *.md custom agents for valid tools, write-access parity, byte cap, and description tokens.",
+          "is_async": false,
+          "name": "audit_agents_directory",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.coord_db",
+      "rel_path": "src/tqr_battery_multi_agent/coord_db.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Canonical vendor-neutral Fleet operational archetypes.",
+          "methods": [],
+          "name": "FleetRoleArchetype"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Two-level work unit identifier hierarchy (hq-<slug> fleet vs <workspace>-<slug>).",
+          "methods": [],
+          "name": "WorkUnitScope"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Supported control-plane unit kinds for Fleet scheduling and recovery.",
+          "methods": [],
+          "name": "ControlUnitKind"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Fleet-level convoy tracking a batch of coordinated tasks and integrator readiness.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ConvoyRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Persistent agent lease slot binding an agent to a task, work unit, and lease.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "LeaseSlot"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Replay-safe step checkpoint with deterministic idempotency_key.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "IdempotencyCheckpoint"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Durable session handoff capsule capturing lease state and checkpoints.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "HandoffCapsule"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Outcome report for durable session recovery from checkpoints and capsules.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "RecoveryReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Outcome report for lease-reclamation patrols and capability ledger sweeps.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "PatrolReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Queued merge request managed by the Fleet Integrator.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MergeQueueRequest"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Batch merge/reject outcome produced by Merge Queue processing.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MergeBatchResult"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Immutable SHA-256 hash-chained capability ledger event.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "LedgerEvent"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Persisted control-plane unit for Fleet scheduling, checks, and drains.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ControlUnitRecord"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Declarative worker pool scaling and isolation configuration.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "WorkerPoolConfig"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Reconciliation decision for bounded worker pool scaling.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "PoolScaleDecision"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Fleet coordination and reliability layer sharing SQLite WAL DB with AgentTeamCoordinator.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "coordinator",
+                  "type": "AgentTeamCoordinator | None"
+                },
+                {
+                  "name": "db_path",
+                  "type": "Path | str | None"
+                },
+                {
+                  "name": "read_only",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Verify SHA-256 hash-chain integrity of capability_ledger via hmac.compare_digest.",
+              "is_async": false,
+              "name": "verify_capability_ledger",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "convoy_id",
+                  "type": "str"
+                },
+                {
+                  "name": "title",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_ids",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "created_by",
+                  "type": "str"
+                },
+                {
+                  "name": "metadata",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "create_convoy",
+              "returns": "ConvoyRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_convoys",
+              "returns": "list[ConvoyRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "agent_name",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str"
+                },
+                {
+                  "name": "convoy_id",
+                  "type": "str"
+                },
+                {
+                  "name": "flow_id",
+                  "type": "str"
+                },
+                {
+                  "name": "lease_seconds",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Bind a task onto an agent's persistent lease slot after claiming it in the DAG.",
+              "is_async": false,
+              "name": "assign_work",
+              "returns": "LeaseSlot"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "agent_name",
+                  "type": "str"
+                },
+                {
+                  "name": "step_id",
+                  "type": "str"
+                },
+                {
+                  "name": "flow_id",
+                  "type": "str"
+                },
+                {
+                  "name": "state",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "record_idempotency_checkpoint",
+              "returns": "IdempotencyCheckpoint"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "from_agent",
+                  "type": "str"
+                },
+                {
+                  "name": "to_agent",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "summary",
+                  "type": "str"
+                },
+                {
+                  "name": "reason",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "handoff",
+              "returns": "HandoffCapsule"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str"
+                },
+                {
+                  "name": "now_ts",
+                  "type": "float | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "run_lease_patrol",
+              "returns": "PatrolReport"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str"
+                },
+                {
+                  "name": "agent_name",
+                  "type": "str"
+                },
+                {
+                  "name": "convoy_id",
+                  "type": "str"
+                },
+                {
+                  "name": "branch",
+                  "type": "str"
+                },
+                {
+                  "name": "diff_text",
+                  "type": "str"
+                },
+                {
+                  "name": "owned_paths",
+                  "type": "Sequence[str]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "enqueue_merge_request",
+              "returns": "MergeQueueRequest"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "process_merge_queue",
+              "returns": "MergeBatchResult"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "kind",
+                  "type": "ControlUnitKind | str"
+                },
+                {
+                  "name": "unit_id",
+                  "type": "str | None"
+                },
+                {
+                  "name": "workspace_id",
+                  "type": "str"
+                },
+                {
+                  "name": "target_id",
+                  "type": "str"
+                },
+                {
+                  "name": "payload",
+                  "type": "dict[str, Any] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "enqueue_control_unit",
+              "returns": "ControlUnitRecord"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str | None"
+                },
+                {
+                  "name": "kind",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_control_units",
+              "returns": "list[ControlUnitRecord]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "pool_id",
+                  "type": "str"
+                },
+                {
+                  "name": "archetype",
+                  "type": "FleetRoleArchetype | str"
+                },
+                {
+                  "name": "min_active",
+                  "type": "int"
+                },
+                {
+                  "name": "max_active",
+                  "type": "int"
+                },
+                {
+                  "name": "isolation",
+                  "type": "str"
+                },
+                {
+                  "name": "cooldown_seconds",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "configure_pool",
+              "returns": "WorkerPoolConfig"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "list_pools",
+              "returns": "list[WorkerPoolConfig]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "team_id",
+                  "type": "str"
+                },
+                {
+                  "name": "pool_id",
+                  "type": "str"
+                },
+                {
+                  "name": "current_active",
+                  "type": "int | None"
+                },
+                {
+                  "name": "pending_units",
+                  "type": "int | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "reconcile_pool",
+              "returns": "PoolScaleDecision"
+            }
+          ],
+          "name": "FleetOrchestrator"
+        }
+      ],
+      "constants": [
+        "FLEET_LIFECYCLE_STATES",
+        "FLEET_LIFECYCLE_TRANSITIONS",
+        "__all__"
+      ],
+      "docstring": "Vendor-Neutral Fleet Orchestration Layer on top of AgentTeamCoordinator (SQLite WAL).",
+      "exports": [
+        "FLEET_LIFECYCLE_STATES",
+        "FLEET_LIFECYCLE_TRANSITIONS",
+        "ControlUnitKind",
+        "ControlUnitRecord",
+        "ConvoyRecord",
+        "FleetOrchestrator",
+        "FleetRoleArchetype",
+        "HandoffCapsule",
+        "IdempotencyCheckpoint",
+        "LeaseSlot",
+        "LedgerEvent",
+        "MergeBatchResult",
+        "MergeQueueRequest",
+        "PatrolReport",
+        "PoolScaleDecision",
+        "RecoveryReport",
+        "WorkUnitScope",
+        "WorkerPoolConfig",
+        "format_work_unit_id",
+        "reconcile_worker_pool",
+        "resolve_fleet_archetype",
+        "verify_fleet_fsm_statefuzz"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "role_or_agent",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Resolve a role or agent string to a canonical FleetRoleArchetype.",
+          "is_async": false,
+          "name": "resolve_fleet_archetype",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "scope",
+              "type": "WorkUnitScope | str"
+            },
+            {
+              "name": "workspace_id",
+              "type": "str"
+            },
+            {
+              "name": "slug",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Format a two-level work unit identifier (hq-<slug> vs <workspace>-<slug>).",
+          "is_async": false,
+          "name": "format_work_unit_id",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "pool",
+              "type": "WorkerPoolConfig"
+            },
+            {
+              "name": "current_active",
+              "type": "int"
+            },
+            {
+              "name": "pending_units",
+              "type": "int"
+            },
+            {
+              "name": "now_ts",
+              "type": "float | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute bounded scale-up/scale-down/hold decision for a worker pool.",
+          "is_async": false,
+          "name": "reconcile_worker_pool",
+          "returns": "PoolScaleDecision"
+        },
+        {
+          "args": [
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify Fleet lifecycle FSM reachability via bridge_statefuzz_verify with stdlib BFS fallback.",
+          "is_async": false,
+          "name": "verify_fleet_fsm_statefuzz",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.fleet_orchestrator",
+      "rel_path": "src/tqr_battery_multi_agent/fleet_orchestrator.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Justification categories (and failure mode) for multi-agent handoffs.",
+          "methods": [],
+          "name": "HandoffJustification"
+        }
+      ],
+      "constants": [],
+      "docstring": "Handoff-tax and Conway role-boundary auditing for multi-agent workflows.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "steps",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "context_loss_per_hop",
+              "type": "float"
+            },
+            {
+              "name": "latency_ms_per_hop",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit multi-agent wave steps for handoff tax, Bernstein conflicts, and Conway role silos.",
+          "is_async": false,
+          "name": "audit_handoff_topology",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.handoff_topology",
+      "rel_path": "src/tqr_battery_multi_agent/handoff_topology.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin enforcing multi-agent isolation and verification gates.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_multi_agent_check and team_fleet to composable MCP servers.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose Fleet Convoy/Pool/Task CRUD routes under /api/v1/packs/battery-multi-agent/*.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register fleet CLI subcommands.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose all 50 public-safe specialist subagent personas (`agents/*.md`).",
+              "is_async": false,
+              "name": "register_agents",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 multi-agent orchestration skill chains (2 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host skill, conditional rules, and 50 specialist agent personas.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-multi-agent Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "BatteryMultiAgentPlugin"
+        }
+      ],
+      "constants": [
+        "DEFAULT_REQUIRED_SUMMARY_FIELDS",
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "VALID_SUMMARY_STATUSES"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for multi-agent Bernstein & handoff gates.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "assignments",
+              "type": "Sequence[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Detect Bernstein write-write, write-read, and read-write conflicts per wave.",
+          "is_async": false,
+          "name": "detect_write_set_conflicts",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "author",
+              "type": "str"
+            },
+            {
+              "name": "verifier",
+              "type": "str"
+            },
+            {
+              "name": "reviewers",
+              "type": "Sequence[str] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify non-empty strict author != verifier separation (case-insensitive).",
+          "is_async": false,
+          "name": "verify_author_verifier_separation",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "summary_text",
+              "type": "str"
+            },
+            {
+              "name": "required_fields",
+              "type": "Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Parse and validate a multi-agent YAML handoff summary contract.",
+          "is_async": false,
+          "name": "validate_yaml_summary_contract",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.plugin",
+      "rel_path": "src/tqr_battery_multi_agent/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "WORKSPACE_ISOLATION_TIERS"
+      ],
+      "docstring": "Parallel tripwire guardrails, edge-supervisor handoffs, adversarial review, and isolation tiers.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "guardrails",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "fail_fast",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate parallel input/output tripwire guardrails with instant primary cancellation.",
+          "is_async": false,
+          "name": "evaluate_parallel_tripwire_guardrails",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "turn",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Decide low-latency edge direct response versus supervisor escalation packet.",
+          "is_async": false,
+          "name": "plan_edge_supervisor_handoff",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "task",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build a bounded cross-model adversarial review or isolated rescue dispatch envelope.",
+          "is_async": false,
+          "name": "build_adversarial_review_and_rescue",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "workload",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Classify the minimum required workspace isolation tier for an agent workload.",
+          "is_async": false,
+          "name": "classify_workspace_isolation_tier",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_multi_agent.supervisor_and_guardrails",
+      "rel_path": "src/tqr_battery_multi_agent/supervisor_and_guardrails.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Bernstein-disjoint subagent orchestration and author!=verifier gates",
+    "entry_module": "tqr_battery_multi_agent.plugin:BatteryMultiAgentPlugin",
+    "manifest_sha256": "af032efc54d00ac60c654b0b354637461d6233124573a1d0efc2873acd2c5cf4",
+    "max_hook_chars": 8000,
+    "name": "battery-multi-agent",
+    "plugin_class": "BatteryMultiAgentPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-multi-agent": "tqr_battery_multi_agent.plugin:BatteryMultiAgentPlugin"
+      }
+    },
+    "name": "tqr-battery-multi-agent",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

@@ -1,0 +1,137 @@
+apiVersion: ofs/v1
+kind: SoftwareFactory
+metadata:
+  name: science
+  mode: single
+  archetype: harness-pack-public
+  description: >-
+    Public harness-pack/v1 domain pack providing Popperian SCI-R001
+    falsifiability checks, VanderWeele causal E-value sensitivity calculations,
+    scientific edition freshness guards, and TOST abstention classifiers.
+  private_quarantined: false
+  allow_public_release: true
+  wire_protocol: harness-pack/v1
+  accepted_protocols:
+    - harness-pack/v1
+    - tqr-pack/v1
+  workflow_formulas:
+    - harness_pack_conveyor
+    - science_flow
+  andon_quarantine_on_failure: true
+  evidence_bundle_required: true
+  repos:
+    - science
+workers:
+  - id: spec-author
+    role: spec_writer
+    harness: antigravity
+    write_set:
+      - docs/
+      - README.md
+      - CHANGELOG.md
+      - SKILL.md
+  - id: builder
+    role: implementer
+    harness: codex
+    write_set:
+      - src/
+      - pack.toml
+      - pyproject.toml
+      - factory.yaml
+  - id: verifier
+    role: independent_verifier
+    harness: claude-code
+    write_set:
+      - tests/
+stages:
+  - id: intake
+    order: 1
+    isolated_context: true
+    max_tokens: 64000
+  - id: spec
+    order: 2
+    isolated_context: true
+    max_tokens: 64000
+  - id: qloom-wave
+    order: 3
+    isolated_context: true
+    max_tokens: 64000
+  - id: implement
+    order: 4
+    isolated_context: true
+    max_tokens: 64000
+  - id: holdout-qa
+    order: 5
+    isolated_context: true
+    max_tokens: 64000
+  - id: doc-publish
+    order: 6
+    isolated_context: true
+    max_tokens: 64000
+  - id: release
+    order: 7
+    isolated_context: true
+    max_tokens: 64000
+runners:
+  - id: local-sandbox
+    type: process
+    worktree_isolation: true
+    network_egress: false
+  - id: sterile-venv-runner
+    type: process
+    worktree_isolation: true
+    network_egress: false
+automations:
+  - id: science-drift-watch
+    trigger: orbit_drift
+    enabled: true
+    dry_run_default: true
+  - id: science-doc-gate
+    trigger: pr_opened
+    enabled: true
+    dry_run_default: true
+scorers:
+  - id: det-ofs-validate
+    type: deterministic
+    command: ofs-validate
+    order: 1
+    required: true
+  - id: det-pytest
+    type: deterministic
+    command: pytest
+    order: 2
+    required: true
+  - id: det-ruff
+    type: deterministic
+    command: ruff
+    order: 3
+    required: true
+  - id: det-mypy
+    type: deterministic
+    command: mypy
+    order: 4
+    required: true
+  - id: det-gate0
+    type: deterministic
+    command: gate0
+    order: 5
+    required: true
+  - id: det-eloquence
+    type: deterministic
+    command: eloquence
+    order: 6
+    required: true
+  - id: det-publish-audit
+    type: deterministic
+    command: publish-audit
+    order: 7
+    required: true
+  - id: llm-spec-alignment
+    type: llm-judge
+    order: 8
+    requires_deterministic_pass: true
+    required: false
+benchmarks:
+  - id: science-holdout-suite
+    holdout_required: true
+    airgapped: true

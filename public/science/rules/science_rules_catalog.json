@@ -1,0 +1,1043 @@
+{
+  "version": "1.1.0",
+  "generated_at": "2026-12-15T14:15:00Z",
+  "domain": "science",
+  "rulebook_count": 8,
+  "total_rules": 160,
+  "rulebook_counts": {
+    "SRB-01": 20,
+    "SRB-02": 20,
+    "SRB-03": 20,
+    "SRB-04": 20,
+    "SRB-05": 20,
+    "SRB-06": 20,
+    "SRB-07": 20,
+    "SRB-08": 20
+  },
+  "rulebooks": [
+    {
+      "rulebook_id": "SRB-01",
+      "file": "01-epistemic-falsification-and-causality.md",
+      "title": "Epistemic Falsification & Causality",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R001",
+          "rulebook_id": "SRB-01",
+          "statement": "State explicit falsification criteria (`modus tollens`) for every empirical hypothesis.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R002",
+          "rulebook_id": "SRB-01",
+          "statement": "Distinguish core theoretical axioms from auxiliary assumptions (Lakatos).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R003",
+          "rulebook_id": "SRB-01",
+          "statement": "Separate associational `P(Y|X)` from interventional `P(Y|do(X))` claims.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R004",
+          "rulebook_id": "SRB-01",
+          "statement": "Construct an explicit DAG before selecting adjustment covariates.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R005",
+          "rulebook_id": "SRB-01",
+          "statement": "Satisfy the backdoor criterion by blocking all non-causal paths without descendants of exposure.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R006",
+          "rulebook_id": "SRB-01",
+          "statement": "Never condition on a collider or post-treatment descendant of exposure and outcome.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R007",
+          "rulebook_id": "SRB-01",
+          "statement": "Separate total effect from direct effect when mediators lie on the causal path.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R008",
+          "rulebook_id": "SRB-01",
+          "statement": "Verify positivity (overlap) across covariate strata before estimating ATE/ATT.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R009",
+          "rulebook_id": "SRB-01",
+          "statement": "State consistency and SUTVA (no interference, well-defined treatment) explicitly.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R010",
+          "rulebook_id": "SRB-01",
+          "statement": "Require parallel pre-trends and no anticipation for Difference-in-Differences (DiD).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R011",
+          "rulebook_id": "SRB-01",
+          "statement": "Verify IV relevance (`F > 10`), exclusion restriction, and monotonicity.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R012",
+          "rulebook_id": "SRB-01",
+          "statement": "Test running-variable density continuity (McCrary) and covariate balance in RDD.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R013",
+          "rulebook_id": "SRB-01",
+          "statement": "Quantify unmeasured confounding sensitivity via VanderWeele `E-value` or Rosenbaum bounds.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R014",
+          "rulebook_id": "SRB-01",
+          "statement": "Reject reverse-causality ambiguity when temporal ordering is unverified.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R015",
+          "rulebook_id": "SRB-01",
+          "statement": "Flag ecological fallacy when group-level correlations are projected onto individuals.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R016",
+          "rulebook_id": "SRB-01",
+          "statement": "Flag Simpson's paradox by checking stratified vs. pooled associations.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R017",
+          "rulebook_id": "SRB-01",
+          "statement": "Guard against immortal-time bias in longitudinal survival cohorts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R018",
+          "rulebook_id": "SRB-01",
+          "statement": "Avoid Table 2 fallacy by not interpreting adjustment covariates as causal effects.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R019",
+          "rulebook_id": "SRB-01",
+          "statement": "Abstain from counterfactual attribution without structural equation justification.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R020",
+          "rulebook_id": "SRB-01",
+          "statement": "Treat predictive ML feature importance (SHAP/Gini) as associational, never causal.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-02",
+      "file": "02-experimental-design-and-statistical-power.md",
+      "title": "Experimental Design & Statistical Power",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R021",
+          "rulebook_id": "SRB-02",
+          "statement": "Lock primary endpoint, alpha, and stopping rules in pre-registration before data access.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R022",
+          "rulebook_id": "SRB-02",
+          "statement": "Enforce target power `1 - beta >= 0.80` for primary confirmatory hypotheses.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R023",
+          "rulebook_id": "SRB-02",
+          "statement": "Define Smallest Effect Size of Interest (SESOI) prior to sample-size calculation.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R024",
+          "rulebook_id": "SRB-02",
+          "statement": "Never interpret `p > 0.05` as proof of null; run `TOST` equivalence against SESOI.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R025",
+          "rulebook_id": "SRB-02",
+          "statement": "Report effect sizes with 95% confidence intervals alongside exact `p`-values.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R026",
+          "rulebook_id": "SRB-02",
+          "statement": "Report absolute risk difference (ARD) and NNT alongside relative risk or odds ratios.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R027",
+          "rulebook_id": "SRB-02",
+          "statement": "Control FWER (Holm-Bonferroni) or FDR (Benjamini-Hochberg) for multiple testing.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R028",
+          "rulebook_id": "SRB-02",
+          "statement": "Ban HARKing (Hypothesizing After Results are Known) in confirmatory reports.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R029",
+          "rulebook_id": "SRB-02",
+          "statement": "Ban selective outcome reporting and undisclosed researcher degrees of freedom.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R030",
+          "rulebook_id": "SRB-02",
+          "statement": "Preserve continuous variables; never dichotomize by median split without clinical cutoff.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R031",
+          "rulebook_id": "SRB-02",
+          "statement": "Account for clustering/nesting (ICC, mixed models, cluster-robust SEs) in hierarchical data.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R032",
+          "rulebook_id": "SRB-02",
+          "statement": "Classify missingness mechanism (`MCAR`, `MAR`, `MNAR`) before imputation.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R033",
+          "rulebook_id": "SRB-02",
+          "statement": "Use multiple imputation or FIML over complete-case deletion when data are `MAR`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R034",
+          "rulebook_id": "SRB-02",
+          "statement": "Run intention-to-treat (ITT) as primary analysis in randomized trials; report per-protocol as secondary.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R035",
+          "rulebook_id": "SRB-02",
+          "statement": "Verify distributional, homoscedasticity, and independence assumptions of parametric estimators.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R036",
+          "rulebook_id": "SRB-02",
+          "statement": "Use robust or non-parametric estimators when heavy tails or outliers violate normality.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R037",
+          "rulebook_id": "SRB-02",
+          "statement": "Disclose all interim looks and apply alpha-spending functions (O'Brien-Fleming) for sequential trials.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R038",
+          "rulebook_id": "SRB-02",
+          "statement": "Never compute post-hoc observed power from a non-significant `p`-value.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R039",
+          "rulebook_id": "SRB-02",
+          "statement": "Separate exploratory subgroup analyses from pre-specified interaction tests.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R040",
+          "rulebook_id": "SRB-02",
+          "statement": "Report exact sample denominators (`N` screened, randomized, analyzed) per CONSORT/STROBE.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-03",
+      "file": "03-systematic-review-and-evidence-synthesis.md",
+      "title": "Systematic Review & Evidence Synthesis",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R041",
+          "rulebook_id": "SRB-03",
+          "statement": "Formulate structured search questions using PICO, PECO, or SPIDER frameworks.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R042",
+          "rulebook_id": "SRB-03",
+          "statement": "Register systematic review protocols (PROSPERO/OSF) before formal screening.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R043",
+          "rulebook_id": "SRB-03",
+          "statement": "Search >= 2 independent bibliographic databases plus grey literature/registries.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R044",
+          "rulebook_id": "SRB-03",
+          "statement": "Log exact search strings, database interfaces, and execution dates per PRISMA 2020.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R045",
+          "rulebook_id": "SRB-03",
+          "statement": "Perform dual independent title/abstract and full-text screening with conflict resolution.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R046",
+          "rulebook_id": "SRB-03",
+          "statement": "Record explicit exclusion reasons for every full-text article rejected.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R047",
+          "rulebook_id": "SRB-03",
+          "statement": "Assess risk of bias per study using design-matched tools (`RoB 2`, `ROBINS-I`, `QUADAS-2`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R048",
+          "rulebook_id": "SRB-03",
+          "statement": "Separate study-level risk of bias from outcome-level `GRADE` certainty of evidence.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R049",
+          "rulebook_id": "SRB-03",
+          "statement": "Downgrade `GRADE` certainty for risk of bias, inconsistency, indirectness, imprecision, or publication bias.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R050",
+          "rulebook_id": "SRB-03",
+          "statement": "Use random-effects meta-analysis (`REML`/`Hartung-Knapp`) when clinical or methodological heterogeneity exists.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R051",
+          "rulebook_id": "SRB-03",
+          "statement": "Quantify heterogeneity via `I^2`, `tau^2`, and 95% prediction intervals, not `I^2` alone.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R052",
+          "rulebook_id": "SRB-03",
+          "statement": "Assess small-study effects and publication bias (funnel plot, Egger's test) when `k >= 10`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R053",
+          "rulebook_id": "SRB-03",
+          "statement": "Screen all included studies for retractions, expressions of concern, and errata.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R054",
+          "rulebook_id": "SRB-03",
+          "statement": "Deduplicate overlapping cohorts across multiple publications from the same trial.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R055",
+          "rulebook_id": "SRB-03",
+          "statement": "Never pool incompatible effect metrics or unadjusted with adjusted estimates without sensitivity checks.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R056",
+          "rulebook_id": "SRB-03",
+          "statement": "Verify primary outcome definitions across studies before pooling to avoid outcome-switching bias.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R057",
+          "rulebook_id": "SRB-03",
+          "statement": "Report PRISMA 2020 flow counts deterministically (`identified -> screened -> sought -> assessed -> included`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R058",
+          "rulebook_id": "SRB-03",
+          "statement": "Conduct leave-one-out sensitivity analysis to detect single-study dominance.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R059",
+          "rulebook_id": "SRB-03",
+          "statement": "Flag narrative vote-counting (counting significant vs. non-significant `p`-values) as invalid.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R060",
+          "rulebook_id": "SRB-03",
+          "statement": "Abstain from meta-analytic pooling when heterogeneity or bias renders summary estimates meaningless.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-04",
+      "file": "04-cognitive-bias-and-psychometric-validity.md",
+      "title": "Cognitive Bias & Psychometric Validity",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R061",
+          "rulebook_id": "SRB-04",
+          "statement": "Define latent constructs operationally before selecting or adapting measurement scales.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R062",
+          "rulebook_id": "SRB-04",
+          "statement": "Prefer McDonald's omega (`omega`) over Cronbach's `alpha` when tau-equivalence fails.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R063",
+          "rulebook_id": "SRB-04",
+          "statement": "Report test-retest reliability (`ICC`) with exact retest interval for longitudinal instruments.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R064",
+          "rulebook_id": "SRB-04",
+          "statement": "Validate factor structure via CFA on an independent sample from EFA (`CFI >= 0.95`, `RMSEA <= 0.06`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R065",
+          "rulebook_id": "SRB-04",
+          "statement": "Establish configural, metric, and scalar invariance before cross-group mean comparisons.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R066",
+          "rulebook_id": "SRB-04",
+          "statement": "Verify convergent and discriminant validity (HTMT < 0.85, AVE) per `COSMIN`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R067",
+          "rulebook_id": "SRB-04",
+          "statement": "Guard against common-method bias when predictor and outcome share self-report source.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R068",
+          "rulebook_id": "SRB-04",
+          "statement": "Implement active expectancy-matched controls and blinding in behavioral interventions.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R069",
+          "rulebook_id": "SRB-04",
+          "statement": "Include manipulation and attention checks; disclose exact exclusion counts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R070",
+          "rulebook_id": "SRB-04",
+          "statement": "Flag WEIRD sample constraints before generalizing cognitive findings globally.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R071",
+          "rulebook_id": "SRB-04",
+          "statement": "Enforce `DSM-5-TR` and `ICD-11` edition tags (`ScientificEditionAndFreshnessGuard`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R072",
+          "rulebook_id": "SRB-04",
+          "statement": "Ban citing `DSM-IV` or `ICD-10` as current clinical criteria without explicit legacy mapping.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R073",
+          "rulebook_id": "SRB-04",
+          "statement": "Separate dimensional `RDoC` research constructs from categorical clinical diagnoses.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R074",
+          "rulebook_id": "SRB-04",
+          "statement": "Guard against base-rate neglect in diagnostic screening and Bayes-factor interpretation.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R075",
+          "rulebook_id": "SRB-04",
+          "statement": "Guard against confirmation bias and availability cascade in qualitative coding; require inter-rater `kappa >= 0.75`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R076",
+          "rulebook_id": "SRB-04",
+          "statement": "Report floor and ceiling effects (`>= 15%` at extremes) for psychometric instruments.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R077",
+          "rulebook_id": "SRB-04",
+          "statement": "Verify linguistic and cultural adaptation (forward-back translation, cognitive interviewing) for translated scales.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R078",
+          "rulebook_id": "SRB-04",
+          "statement": "Never infer individual clinical diagnosis from group-level screening thresholds.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R079",
+          "rulebook_id": "SRB-04",
+          "statement": "Account for practice/learning effects and regression to the mean in repeated cognitive testing.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R080",
+          "rulebook_id": "SRB-04",
+          "statement": "Abstain from causal claims about cognitive mechanisms from single-session correlational surveys.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-05",
+      "file": "05-historiography-ego-documents-and-archival-criticism.md",
+      "title": "Historiography, Ego-Documents & Archival Criticism",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R081",
+          "rulebook_id": "SRB-05",
+          "statement": "Perform external criticism (authenticity, provenance, physical/diplomatic traits) before interpreting content.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R082",
+          "rulebook_id": "SRB-05",
+          "statement": "Cite exact archival coordinates (`archive / fond / inventory / case / folio`) for unpublished sources.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R083",
+          "rulebook_id": "SRB-05",
+          "statement": "Perform internal criticism (authorial intent, audience, temporal distance, bias) on every ego-document.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R084",
+          "rulebook_id": "SRB-05",
+          "statement": "Distinguish contemporaneous diaries/letters from retrospective memoirs written years later.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R085",
+          "rulebook_id": "SRB-05",
+          "statement": "Corroborate contested historical events across >= 2 independent primary sources.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R086",
+          "rulebook_id": "SRB-05",
+          "statement": "Separate primary eyewitness testimony from derivative secondary compilation.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R087",
+          "rulebook_id": "SRB-05",
+          "statement": "Convert Julian and Gregorian dates explicitly (`+12` days 19th c., `+13` days 20th c.) and state calendar style.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R088",
+          "rulebook_id": "SRB-05",
+          "statement": "Reject presentism and anachronism; interpret offices, borders, and norms in contemporary terms.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R089",
+          "rulebook_id": "SRB-05",
+          "statement": "Preserve original orthography and diplomatic transcription in quoted archival excerpts; note editorial emendations in `[brackets]`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R090",
+          "rulebook_id": "SRB-05",
+          "statement": "Verify edition history (censored Soviet vs. uncensored critical editions) before citing published texts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R091",
+          "rulebook_id": "SRB-05",
+          "statement": "Flag ideological, hagiographical, or forensic self-exculpation bias in memoirs and testimonies.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R092",
+          "rulebook_id": "SRB-05",
+          "statement": "Track chain of custody and archival migration for displaced or digitized collections.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R093",
+          "rulebook_id": "SRB-05",
+          "statement": "Never treat absence of surviving archival record as proof of non-existence (*argumentum ex silentio* guard).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R094",
+          "rulebook_id": "SRB-05",
+          "statement": "Distinguish attested factual claims from historiographical hypotheses or reconstructions.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R095",
+          "rulebook_id": "SRB-05",
+          "statement": "Verify translations against original-language primary texts for key terminological claims.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R096",
+          "rulebook_id": "SRB-05",
+          "statement": "Document variant toponyms and administrative divisions across historical regimes.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R097",
+          "rulebook_id": "SRB-05",
+          "statement": "Check palimpsests, marginalia, and later interpolations when dating composite manuscripts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R098",
+          "rulebook_id": "SRB-05",
+          "statement": "Cross-check biographical dates against parish registers, census rolls, and institutional records.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R099",
+          "rulebook_id": "SRB-05",
+          "statement": "Flag circular citation chains where secondary works cite each other without a primary anchor.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R100",
+          "rulebook_id": "SRB-05",
+          "statement": "Abstain from definitive attribution when authorship or dating remains paleographically contested.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-06",
+      "file": "06-data-provenance-reproducibility-and-peer-review.md",
+      "title": "Data Provenance, Reproducibility & Peer Review",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R101",
+          "rulebook_id": "SRB-06",
+          "statement": "Enforce `author != verifier` separation for all quantitative extractions and final syntheses.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R102",
+          "rulebook_id": "SRB-06",
+          "statement": "Never fabricate `human:<id>` verifications or self-attest in `verified:`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R103",
+          "rulebook_id": "SRB-06",
+          "statement": "Pin random seeds, software versions, and package hashes for all statistical scripts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R104",
+          "rulebook_id": "SRB-06",
+          "statement": "Store raw source data immutably; apply transformations only in reproducible scripts (`scratch/`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R105",
+          "rulebook_id": "SRB-06",
+          "statement": "Resolve and verify every DOI, ISBN, PMID, or URL against authoritative registries; mark unresolved as `UNVERIFIED`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R106",
+          "rulebook_id": "SRB-06",
+          "statement": "Screen cited papers against Crossref/Retraction Watch notices before inclusion.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R107",
+          "rulebook_id": "SRB-06",
+          "statement": "Distinguish peer-reviewed publications from unrefereed preprints (`arXiv`, `bioRxiv`, `SSRN`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R108",
+          "rulebook_id": "SRB-06",
+          "statement": "Apply `FAIR` principles (Findable, Accessible, Interoperable, Reusable) to generated datasets.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R109",
+          "rulebook_id": "SRB-06",
+          "statement": "Maintain exact bijection between in-text citations and reference list (`[1..N]`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R110",
+          "rulebook_id": "SRB-06",
+          "statement": "Ban secondary-only citation chains when the primary source is accessible.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R111",
+          "rulebook_id": "SRB-06",
+          "statement": "Log all data exclusions, winsorization, and outlier rules with exact counts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R112",
+          "rulebook_id": "SRB-06",
+          "statement": "Verify arithmetic consistency (e.g., GRIM test for integer-scale means, percentages summing to 100%).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R113",
+          "rulebook_id": "SRB-06",
+          "statement": "Disclose funding sources, conflicts of interest, and data-availability limitations.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R114",
+          "rulebook_id": "SRB-06",
+          "statement": "Quarantine predatory-journal citations lacking transparent peer review or indexing.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R115",
+          "rulebook_id": "SRB-06",
+          "statement": "Preserve exact quotation boundaries and page/folio numbers for verbatim extracts.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R116",
+          "rulebook_id": "SRB-06",
+          "statement": "Separate empirical observation from model-based extrapolation in tables and figures.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R117",
+          "rulebook_id": "SRB-06",
+          "statement": "Version-control analysis pipelines and record SHA-256 checksums for sealed datasets.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R118",
+          "rulebook_id": "SRB-06",
+          "statement": "Require independent code/data audit before elevating any finding to `stable` tier.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R119",
+          "rulebook_id": "SRB-06",
+          "statement": "Document negative and null results with the same rigor as positive findings.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R120",
+          "rulebook_id": "SRB-06",
+          "statement": "Abstain when underlying data or methods cannot be audited due to opacity.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-07",
+      "file": "07-prosopography-legal-and-terminology-hygiene.md",
+      "title": "Prosopography, Legal & Terminology Hygiene",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R121",
+          "rulebook_id": "SRB-07",
+          "statement": "Disambiguate homonyms in prosopography using patronymics, dates, offices, and kin ties.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R122",
+          "rulebook_id": "SRB-07",
+          "statement": "Normalize variant surname spellings while preserving attested source forms in brackets.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R123",
+          "rulebook_id": "SRB-07",
+          "statement": "Separate confirmed biographical events from probabilistic prosopographical linkage.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R124",
+          "rulebook_id": "SRB-07",
+          "statement": "Verify legal norm promulgation, effective date, and repeal status via official gazettes (`zakon.rada.gov.ua`, `EUR-Lex`).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R125",
+          "rulebook_id": "SRB-07",
+          "statement": "Apply *tempus regit actum*: evaluate past acts under the law in force at the time of the act.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R126",
+          "rulebook_id": "SRB-07",
+          "statement": "Resolve norm collisions explicitly via *lex superior*, *lex posterior*, and *lex specialis*.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R127",
+          "rulebook_id": "SRB-07",
+          "statement": "Distinguish binding *ratio decidendi* from non-binding *obiter dicta* in court judgments.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R128",
+          "rulebook_id": "SRB-07",
+          "statement": "Never cite repealed or suspended statutory clauses as currently binding law.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R129",
+          "rulebook_id": "SRB-07",
+          "statement": "Flag jurisdictional boundaries (`UA`, `EU`, `US`, `ECHR`) before analogizing legal doctrines.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R130",
+          "rulebook_id": "SRB-07",
+          "statement": "Distinguish binding legal norms from soft-law guidelines, explanatory notes, and doctrine.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R131",
+          "rulebook_id": "SRB-07",
+          "statement": "Enforce `DSTU 3966:2009` in Ukrainian scientific prose (active deverbal nouns, process vs. result).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R132",
+          "rulebook_id": "SRB-07",
+          "statement": "Enforce `DSTU 8302:2015` for Ukrainian bibliographic descriptions.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R133",
+          "rulebook_id": "SRB-07",
+          "statement": "Enforce `ISO 24495-1:2023` plain-language principles (findable, understandable, usable) for public summaries.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R134",
+          "rulebook_id": "SRB-07",
+          "statement": "Pass Ukrainian scientific and router texts through `tqr orthography check --profile strict-2026` (`0` diagnostics).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R135",
+          "rulebook_id": "SRB-07",
+          "statement": "Use ONLY typographic apostrophe `\u2019` (`U+2019`) in Ukrainian words; ban ASCII `'`.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R136",
+          "rulebook_id": "SRB-07",
+          "statement": "Backtick hyphenated foreign/standard codes (`` `DSM-5-TR` ``, `` `ICD-11` ``, `` `ISO 24495-1` ``) in Ukrainian markdown.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R137",
+          "rulebook_id": "SRB-07",
+          "statement": "Verify `ScientificEditionAndFreshnessGuard` on all standards, classifications, and statutes before sealing.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R138",
+          "rulebook_id": "SRB-07",
+          "statement": "Preserve exact legal and scientific term definitions; never substitute colloquial synonyms.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R139",
+          "rulebook_id": "SRB-07",
+          "statement": "Route verified facts to `domain:eloquence` for human prose polish without altering numbers or legal citations.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R140",
+          "rulebook_id": "SRB-07",
+          "statement": "Abstain from binding legal advice; present normative analysis with explicit statutory anchors.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "rulebook_id": "SRB-08",
+      "file": "08-ai4science-fair4rs-and-multiverse-reproducibility.md",
+      "title": "AI4Science, FAIR4RS & Multiverse Reproducibility",
+      "rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "SCI-R141",
+          "rulebook_id": "SRB-08",
+          "statement": "Separate Hypothesis Generator, Adversarial Critic/Falsifier, and Tournament Ranker in AI Co-Scientist pipelines (Generator != Critic).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R142",
+          "rulebook_id": "SRB-08",
+          "statement": "Track semantic entropy across independent model samples and run FMEA before downstream experimental or clinical execution.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R143",
+          "rulebook_id": "SRB-08",
+          "statement": "Enforce FAIR4RS compliance for research software: persistent DOI/SWHID, CITATION.cff/codemeta.json, SPDX license, and pinned lockfiles.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R144",
+          "rulebook_id": "SRB-08",
+          "statement": "Package computational research bundles as RO-Crate 1.2 (ro-crate-metadata.json) declaring Profile Crates, Detached Crates, and FAIR Signposting.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R145",
+          "rulebook_id": "SRB-08",
+          "statement": "Describe ML datasets with MLCommons Croissant 1.0 (cr:FileObject with sha256, cr:FileSet, cr:RecordSet, cr:Field, and explicit splits).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R146",
+          "rulebook_id": "SRB-08",
+          "statement": "Link scholarly outputs using DataCite Schema 4.6 (Award, Project, RRID, CSTR, IsTranslationOf) alongside ORCID iD and ROR ID.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R147",
+          "rulebook_id": "SRB-08",
+          "statement": "Audit randomized trial protocols against SPIRIT 2025 (34 items) and trial reports against CONSORT 2025 (30 items) with open-science disclosures.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R148",
+          "rulebook_id": "SRB-08",
+          "statement": "Enforce PRISMA-trAIce and the Cochrane-Campbell-JBI-CEE Joint AI Position Statement (RAISE) for LLM-assisted evidence synthesis.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R149",
+          "rulebook_id": "SRB-08",
+          "statement": "Require mandatory human-in-the-loop (HITL) adjudication and full model/prompt logging; never delegate RoB 2 or inclusion decisions to autonomous LLMs.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R150",
+          "rulebook_id": "SRB-08",
+          "statement": "Quarantine uncaught hallucinated citations, search-engine redirects, bare domain roots, and hijacked DOIs as integrity failures.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R151",
+          "rulebook_id": "SRB-08",
+          "statement": "Use Double/Debiased Machine Learning (DML) with Neyman-orthogonal scores and K-fold cross-fitting for high-dimensional nuisance adjustment.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R152",
+          "rulebook_id": "SRB-08",
+          "statement": "Validate Simulation-Based Inference (SBI) neural posteriors with Simulation-Based Calibration (SBC) before reporting credible intervals.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R153",
+          "rulebook_id": "SRB-08",
+          "statement": "Conduct Multiverse and Specification-Curve Analysis across pre-specified, defensible analytical forks to expose fragility without multiverse p-hacking.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R154",
+          "rulebook_id": "SRB-08",
+          "statement": "Enforce APA JARS-Quant / JARS-Qual reporting checklists and prioritize Stage-1 In-Principle Acceptance via PCI Registered Reports.",
+          "severity": "warning"
+        },
+        {
+          "rule_id": "SCI-R155",
+          "rulebook_id": "SRB-08",
+          "statement": "Separate source-bound observations from historical assertions in Factoid Prosopography, linking IIIF 3.0, TEI P5, and CIDOC-CRM (ISO 21127:2023).",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R156",
+          "rulebook_id": "SRB-08",
+          "statement": "Encode legislative and judicial corpora in OASIS LegalDocML (Akoma Ntoso) with point-in-time temporal URIs and verify reasoning on LegalBench tasks.",
+          "severity": "warning"
+        },
+        {
+          "rule_id": "SCI-R157",
+          "rulebook_id": "SRB-08",
+          "statement": "Screen AI research tools against EU AI Act Article 2(6) (pure scientific R&D exemption) versus Annex III high-risk psychometric/legal deployment bounds.",
+          "severity": "error"
+        },
+        {
+          "rule_id": "SCI-R158",
+          "rulebook_id": "SRB-08",
+          "statement": "Ground Ukrainian diachronic, regional, and lexicographic claims in GRAC (uacorpus.org) and ULIF NASU (lcorp.ulif.org.ua).",
+          "severity": "warning"
+        },
+        {
+          "rule_id": "SCI-R159",
+          "rulebook_id": "SRB-08",
+          "statement": "Cross-check Ukrainian dissertations, monographs, and originality/overlap claims against NRAT (nrat.ukrintei.ua).",
+          "severity": "warning"
+        },
+        {
+          "rule_id": "SCI-R160",
+          "rulebook_id": "SRB-08",
+          "statement": "Reject secondary-only web summaries when canonical primary specifications, DOIs, or official statutory gazettes are available.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

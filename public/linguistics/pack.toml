@@ -1,0 +1,16 @@
+pack_protocol = "harness-pack/v1.1"
+name = "linguistics"
+version = "2.3.0"
+tier = "public"
+core_api_range = ">=2.0.0,<3.0.0"
+entry_module = "tqr_domain_linguistics.plugin:LinguisticsPackPlugin"
+plugin_class = "LinguisticsPackPlugin"
+private_quarantined = false
+allow_public_release = true
+max_hook_chars = 8000
+ccm_router = "ccm/README.md"
+factory_spec = "factory.yaml"
+skills_dir = "skills"
+rules_dir = "rules"
+workflows_dir = "workflows"
+description = "English Controlled Natural Language (CNL/ASD-STE100) checker, deterministic orthography and typography rule engine, and Markov terminology-drift detector."

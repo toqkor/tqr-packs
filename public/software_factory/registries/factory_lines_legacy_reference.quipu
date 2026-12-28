@@ -1,0 +1,29 @@
+~= QUIPU/2.0 id="software_factory.lines.v2_0_0" mode=sealed
+
+factory_meta: {
+  domain: "software_factory"
+  alias: "software-factory"
+  tqr_version: "2027.01.01"
+  archetypes: 6
+  governed_repos: 145
+  governed_domains: 15
+}
+conveyor_stages: @table(stage:int, department:str, engines:str, gate:str) ^count=7 ^sum(stage)=28 {
+  1 | "dept:portfolio-intake" | "domain:enterprise + tqr.portfolio" | "ROI & Unit-Economics Gate"
+  2 | "dept:ideation_core-writing_studio-invention" | "domain:ideation + ideation_os" | "11 Fire Filters & IFR"
+  3 | "dept:rationale-mcda-rostra" | "domain:decision_making + rationale-engine + rostra" | "5-Layer MR-ADR & Door FSM"
+  4 | "dept:design-bureau-aidlc-sff" | "tqr.factory.bureau + aidlc + sff + quipu" | "Bureau Validate & OpenSpec >=3"
+  5 | "dept:taxis-roster-qloom-dag" | "tqr_core_rs::factory_dag + qloom + roster" | "Kahn DAG & W_i intersect W_j = empty"
+  6 | "dept:conveyor-qa-andon" | "tqr.factory.conveyor + DurableLogbook + semver-gate" | "Speculative NNFC & UTRE/SROS"
+  7 | "dept:orbit-multi-repo-release" | "tqr.portfolio + tqr.orbit + AndonQuarantine" | "Orbit Drift=0 & DORA CFR/DRR/DFR"
+}
+archetype_lines: @table(archetype:str, count:int, test_gate:str, privacy_policy:str) ^count=6 ^sum(count)=145 {
+  "pure-python" | 2 | "pytest --lf + ruff + mypy --strict + semver-gate" | "public_mit"
+  "rust-python-hybrid" | 30 | "cargo test -j 2 + forbid-unsafe + pytest --lf + semver-gate" | "public_mit"
+  "open-core-enterprise" | 31 | "unit-economics + openspec-delta + pytest + docker-qa" | "commercial_selective"
+  "ideation_core-prototype" | 69 | "fire-filters + DurableLogbook + pytest --lf" | "editorial_corpus-citeguard_private_quarantined"
+  "heritage" | 10 | "characterization-tests + l8-ast + human-approve" | "legacy_opt_in"
+  "tqr-internal" | 3 | "l0-budget + agy-audit + cargo test -j 2 + parity" | "tqr_private_core_public"
+}
+
+=~ knot="quipu-9f480ae64d5e" sha256="9f480ae64d5e4ef402d2c5e6e5c61178de078eec686ed8c3e76410fb1d8d1e3e" reconciled=true

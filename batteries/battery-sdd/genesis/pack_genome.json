@@ -1,0 +1,2515 @@
+{
+  "assets": {
+    "docs": [
+      "docs/PDD_SPEC_KIT.md",
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-sdd.md",
+      "rules/ears-traceability-and-bssn.md",
+      "rules/plan-fuzz-state-machine.md"
+    ],
+    "skills": [
+      "skills/agent-harness-sdlc/SKILL.md",
+      "skills/ai-native-sdlc/SKILL.md",
+      "skills/ai-native-sdlc/scripts/loop.py",
+      "skills/battery-sdd/SKILL.md",
+      "skills/evidence-review/SKILL.md",
+      "skills/grill-with-docs/SKILL.md",
+      "skills/grilling/SKILL.md",
+      "skills/implement-spec/SKILL.md",
+      "skills/implement/SKILL.md",
+      "skills/implement/agents/openai.yaml",
+      "skills/sdd-pattern-matrix/SKILL.md",
+      "skills/to-spec/SKILL.md",
+      "skills/to-spec/agents/openai.yaml",
+      "skills/to-tickets/SKILL.md",
+      "skills/wf-sdd-delivery/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-sdd",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 7,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public API for the battery-sdd harness-pack/v1 starter battery.",
+      "exports": [
+        "FIVE_ON_TRIGGERS",
+        "FOUR_OFF_BYPASSES",
+        "BatterySddPlugin",
+        "audit_staged_feature_ledger",
+        "evaluate_sdd_gate",
+        "render_sdd_template",
+        "validate_ears_criterion",
+        "validate_ears_spec",
+        "validate_performance_spec"
+      ],
+      "functions": [],
+      "module": "tqr_battery_sdd",
+      "rel_path": "src/tqr_battery_sdd/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Change-driven human review risk tier.",
+          "methods": [],
+          "name": "RiskTier"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single falsifiable check inside a `DONE.md` finish contract.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "DoneCheckItem"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Falsifiable `DONE.md` finish contract written before implementation.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "markdown_text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "Parse `# DONE: ...`, numbered checks, and `Scope:` from Markdown.",
+              "is_async": false,
+              "name": "from_markdown",
+              "returns": "DoneContract"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Render contract back to canonical `DONE.md` Markdown.",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Validate that the contract has falsifiable checks, baseline guard, and scope.",
+              "is_async": false,
+              "name": "validate_structure",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "DoneContract"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Executed command + output proof for a single `DONE.md` check.",
+          "methods": [],
+          "name": "CheckEvidenceReceipt"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Verifies runnable command+output evidence for every `DONE.md` check before diff review.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "contract",
+                  "type": "DoneContract"
+                },
+                {
+                  "name": "receipts",
+                  "type": "Sequence[CheckEvidenceReceipt]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "verify",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ProofBeforeDiffGate"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Bug candidate surfaced by parallel review agents before consensus voting.",
+          "methods": [],
+          "name": "BugHuntCandidate"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Strictly unmerged two-axis review report (`Standards` vs `Spec`).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TwoAxisReviewReport"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Caps review rounds (default 3 -> rethink_approach) and promotes escaped findings to DONE.md.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_rounds",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "round_num",
+                  "type": "int"
+                },
+                {
+                  "name": "findings",
+                  "type": "Sequence[str]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Record findings for `round_num` and signal `rethink_approach` at cap.",
+              "is_async": false,
+              "name": "record_round",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "check_id",
+                  "type": "int"
+                },
+                {
+                  "name": "finding_summary",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "Convert an escaped review finding into a new falsifiable `DONE.md` check.",
+              "is_async": false,
+              "name": "promote_finding_to_done_check",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "proposal",
+                  "type": "str"
+                },
+                {
+                  "name": "findings",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "door_type",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Resolve review stalemates: auto-resolve TWO_WAY_DOOR, escalate ONE_WAY_DOOR to human.",
+              "is_async": false,
+              "name": "arbitrate_stalemate",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "Step5ReviewRatchet"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Evaluates the 7-layer AI code review pipeline end-to-end.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "proof_passed",
+                  "type": "bool"
+                },
+                {
+                  "name": "fresh_diff_reviewed",
+                  "type": "bool"
+                },
+                {
+                  "name": "voted_bugs_count",
+                  "type": "int"
+                },
+                {
+                  "name": "threads_resolved",
+                  "type": "bool"
+                },
+                {
+                  "name": "security_and_ci_green",
+                  "type": "bool"
+                },
+                {
+                  "name": "required_humans",
+                  "type": "int"
+                },
+                {
+                  "name": "actual_humans",
+                  "type": "int"
+                },
+                {
+                  "name": "gradual_release_ready",
+                  "type": "bool"
+                },
+                {
+                  "name": "fast_rollback_ready",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "evaluate",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SevenLayerReviewGate"
+        }
+      ],
+      "constants": [],
+      "docstring": "Executable DONE.md, Risk Tiering & 2-Axis Review.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "raw_text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Parse newline-delimited handles, stripping UTF-8 BOM, comments, whitespace, and leading @.",
+          "is_async": false,
+          "name": "normalize_handle_list",
+          "returns": "list[str]"
+        },
+        {
+          "args": [
+            {
+              "name": "changed_files",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "behind_flag",
+              "type": "bool"
+            },
+            {
+              "name": "touches_money_or_auth",
+              "type": "bool"
+            },
+            {
+              "name": "touches_data_writer",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Assign risk tier by the change itself (escalating dynamically on sensitive/writer files).",
+          "is_async": false,
+          "name": "classify_change_risk",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "candidates",
+              "type": "Sequence[BugHuntCandidate]"
+            },
+            {
+              "name": "min_votes",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Filter parallel bug-hunt findings to those meeting voting consensus threshold.",
+          "is_async": false,
+          "name": "vote_bug_hunt_findings",
+          "returns": "list[BugHuntCandidate]"
+        },
+        {
+          "args": [
+            {
+              "name": "threads",
+              "type": "Sequence[dict[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Ensure every review thread is either `fixed` or `resolved_with_reason`.",
+          "is_async": false,
+          "name": "resolve_review_threads",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "standards_findings",
+              "type": "Sequence[dict[str, Any]]"
+            },
+            {
+              "name": "spec_findings",
+              "type": "Sequence[dict[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Keep Standards and Spec findings separate so one clean axis never masks the other.",
+          "is_async": false,
+          "name": "evaluate_two_axis_review",
+          "returns": "TwoAxisReviewReport"
+        },
+        {
+          "args": [
+            {
+              "name": "test_code",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Detect tests comparing a function against itself instead of baseline/master.",
+          "is_async": false,
+          "name": "detect_self_comparison_baseline_trap",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "model_differs_from_author",
+              "type": "bool"
+            },
+            {
+              "name": "can_execute_tests",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Flag diff-only second opinions that lack test-execution capability.",
+          "is_async": false,
+          "name": "audit_second_opinion_reviewer",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_sdd.evidence_review",
+      "rel_path": "src/tqr_battery_sdd/evidence_review.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "VALID_CACHE_STATES",
+        "VALID_TRAFFIC_MODELS"
+      ],
+      "docstring": "Quantitative performance specification validator and staged feature-ledger auditor.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate a quantitative agent performance specification.",
+          "is_async": false,
+          "name": "validate_performance_spec",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "features",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "plan_text",
+              "type": "str"
+            },
+            {
+              "name": "registered_hooks",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "referenced_docs",
+              "type": "Sequence[str] | None"
+            },
+            {
+              "name": "auto_push_before_review",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit a staged plan-before-code feature ledger for contract integrity and verification proof.",
+          "is_async": false,
+          "name": "audit_staged_feature_ledger",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_sdd.performance_spec",
+      "rel_path": "src/tqr_battery_sdd/performance_spec.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin for Spec-Driven Development and ISO-29148 EARS.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_sdd_validate_ears and sdd_spec_toolkit to MCP servers.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register `sdd-toolkit` CLI subcommand.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose optional FastAPI router under `/api/v1/packs/battery-sdd`.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 SDD specification and delivery skill chains (2 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host skill and conditional rule assets (<= 8000 chars each).",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-sdd Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "BatterySddPlugin"
+        }
+      ],
+      "constants": [
+        "FACTORY_STAGES",
+        "FIVE_ON_TRIGGERS",
+        "FOUR_OFF_BYPASSES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for Spec-Driven Development and ISO-29148 EARS.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate one acceptance criterion against ISO-29148 EARS syntax.",
+          "is_async": false,
+          "name": "validate_ears_criterion",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "criteria",
+              "type": "Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate a sequence of ISO-29148 EARS acceptance criteria.",
+          "is_async": false,
+          "name": "validate_ears_spec",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "change_profile",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate 5-ON / 4-OFF Spec-Driven Development change gating.",
+          "is_async": false,
+          "name": "evaluate_sdd_gate",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "template_name",
+              "type": "str"
+            },
+            {
+              "name": "title",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render a deterministic SDD template (`spec`, `plan`, or `tasks`).",
+          "is_async": false,
+          "name": "render_sdd_template",
+          "returns": "str"
+        }
+      ],
+      "module": "tqr_battery_sdd.plugin",
+      "rel_path": "src/tqr_battery_sdd/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single ticket in a specification DAG.",
+          "methods": [],
+          "name": "SpecTicket"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Plans blocker-free parallel worktree waves from a specification ticket graph.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "tickets",
+                  "type": "Sequence[SpecTicket]"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "plan_waves",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SpecDAGWavePlanner"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Mistake observed during a coding session for `/retro` classification.",
+          "methods": [],
+          "name": "RetroMistakeItem"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Sorts session mistakes into Mechanical (computer says no) vs Judgment (written rule).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "mistakes",
+                  "type": "Sequence[RetroMistakeItem]"
+                },
+                {
+                  "name": "has_repo_guardrails",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "analyze",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "RetroSessionAnalyzer"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Structured 3-part PR description with One-Way vs Two-Way Door merge danger.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "PRMergeDangerReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Recommended SDD pattern family with evidence provenance.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SDDPatternChoice"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Kiro-style 3-heading bugfix contract preserving unchanged legacy behavior.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "validate",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_markdown",
+              "returns": "BugfixSpecContract"
+            }
+          ],
+          "name": "BugfixSpecContract"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Consolidated spec requirement block with content hash for optimistic concurrency.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "sha256",
+              "returns": "str"
+            }
+          ],
+          "name": "RequirementBlock"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "OpenSpec-style ADDED / MODIFIED / REMOVED amendment delta.",
+          "methods": [],
+          "name": "SpecDeltaAmendment"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Applies spec deltas while enforcing OpenSpec Issue #1246 and #1387 guards.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "requirements",
+                  "type": "dict[str, RequirementBlock] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "delta",
+                  "type": "SpecDeltaAmendment"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "apply",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SpecDeltaEngine"
+        }
+      ],
+      "constants": [
+        "POCOCK_RETRO_AXES"
+      ],
+      "docstring": "Spec-DAG Wave Planner, Spec Deltas, Bugfix Contracts, PR Merge-Danger & Retro Analyzer.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "visual_summary",
+              "type": "str"
+            },
+            {
+              "name": "visual_kind",
+              "type": "str"
+            },
+            {
+              "name": "before_evidence",
+              "type": "str"
+            },
+            {
+              "name": "after_evidence",
+              "type": "str"
+            },
+            {
+              "name": "touches_schema_or_public_api",
+              "type": "bool"
+            },
+            {
+              "name": "reversible_via_revert",
+              "type": "bool"
+            },
+            {
+              "name": "blast_radius_files",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Classify PR as ONE_WAY_DOOR vs TWO_WAY_DOOR and verify the 3 mandatory PR sections.",
+          "is_async": false,
+          "name": "classify_pr_merge_danger",
+          "returns": "PRMergeDangerReport"
+        },
+        {
+          "args": [
+            {
+              "name": "skills_dir",
+              "type": "Path | str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify Command skills (`disable-model-invocation: true`) never invoke other Commands.",
+          "is_async": false,
+          "name": "audit_command_discipline_graph",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "estimated_tokens",
+              "type": "int"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Warn when planning/grilling session exceeds ~150k smart-zone ceiling.",
+          "is_async": false,
+          "name": "check_smart_zone_budget",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "spec_title",
+              "type": "str"
+            },
+            {
+              "name": "features",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Decompose a spec into tracer-bullet vertical slices or expand-and-contract steps.",
+          "is_async": false,
+          "name": "split_spec_to_tickets",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "task",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Route task to full_spec_flow, medium_scoped_flow, or tiny_direct_flow.",
+          "is_async": false,
+          "name": "route_pocock_workflow",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "change_type",
+              "type": "str"
+            },
+            {
+              "name": "has_failing_test",
+              "type": "bool"
+            },
+            {
+              "name": "team_size",
+              "type": "str"
+            },
+            {
+              "name": "high_compliance",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Select SDD pattern by change type first, then compliance and team size.",
+          "is_async": false,
+          "name": "select_sdd_pattern_family",
+          "returns": "SDDPatternChoice"
+        },
+        {
+          "args": [
+            {
+              "name": "spec_text",
+              "type": "str"
+            },
+            {
+              "name": "spec_commits",
+              "type": "int"
+            },
+            {
+              "name": "code_commits_since_spec",
+              "type": "int"
+            },
+            {
+              "name": "tests_passing",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Classify Spec Decay vs Implementation Drift.",
+          "is_async": false,
+          "name": "detect_spec_decay_and_drift",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_sdd.spec_dag",
+      "rel_path": "src/tqr_battery_sdd/spec_dag.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "A project-level invariant or constraint.",
+          "methods": [],
+          "name": "ConstitutionRule"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Project-level rules and invariants that all specifications must obey.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "default",
+              "returns": "Constitution"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Check if a specification or plan text violates any constitutional rule.",
+              "is_async": false,
+              "name": "check_compliance",
+              "returns": "list[str]"
+            }
+          ],
+          "name": "Constitution"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Structured feature specification.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "Specification"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_markdown",
+              "returns": "Specification"
+            }
+          ],
+          "name": "Specification"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Phase 0 Intent artifact capturing problem statement, measurable value, and non-goals.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_markdown",
+              "returns": "IntentDocument"
+            }
+          ],
+          "name": "IntentDocument"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Report generated during the Clarify phase of SDD.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "summary",
+              "returns": "str"
+            }
+          ],
+          "name": "ClarificationReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Actionable unit of work in an implementation plan.",
+          "methods": [],
+          "name": "PlanTask"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Execution plan generated from a validated specification.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_markdown",
+              "returns": "str"
+            }
+          ],
+          "name": "ImplementationPlan"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Report measuring code convergence against specification acceptance criteria.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "summary",
+              "returns": "str"
+            }
+          ],
+          "name": "ConvergenceReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Verification report for the 5-layer General-to-Specific proposal rationale standard.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "summary",
+              "returns": "str"
+            }
+          ],
+          "name": "ProposalRationaleReport"
+        }
+      ],
+      "constants": [
+        "GENERIC_RATIONALE_LAYERS",
+        "PROPOSAL_RATIONALE_LAYERS"
+      ],
+      "docstring": "Spec Kit: Specification-Driven Development (SDD) Engine for TQR.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "Specification"
+            },
+            {
+              "name": "constitution",
+              "type": "Constitution | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Analyze a specification for clarity, testability, edge cases, and constitutional compliance.",
+          "is_async": false,
+          "name": "clarify_spec",
+          "returns": "ClarificationReport"
+        },
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "Specification"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Detect multi-hop human/role relay chains suitable for Stage 0 Spec+Harness collapse.",
+          "is_async": false,
+          "name": "detect_redundant_handoffs",
+          "returns": "list[str]"
+        },
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "Specification"
+            },
+            {
+              "name": "components_affected",
+              "type": "list[str] | None"
+            },
+            {
+              "name": "constitution",
+              "type": "Constitution | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Generate a structured implementation plan with dependency-ordered tasks from a specification.",
+          "is_async": false,
+          "name": "plan_spec",
+          "returns": "ImplementationPlan"
+        },
+        {
+          "args": [
+            {
+              "name": "spec",
+              "type": "Specification"
+            },
+            {
+              "name": "diff_or_code",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify if a code diff or implementation satisfies the specification's acceptance criteria.",
+          "is_async": false,
+          "name": "verify_convergence",
+          "returns": "ConvergenceReport"
+        },
+        {
+          "args": [
+            {
+              "name": "markdown_text",
+              "type": "str"
+            },
+            {
+              "name": "strict_order",
+              "type": "bool"
+            },
+            {
+              "name": "proposal_type",
+              "type": "str"
+            },
+            {
+              "name": "constitution",
+              "type": "Constitution | None"
+            },
+            {
+              "name": "variant",
+              "type": "str"
+            },
+            {
+              "name": "door_type",
+              "type": "str"
+            },
+            {
+              "name": "require_kill_criteria",
+              "type": "bool"
+            },
+            {
+              "name": "backend",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit a Markdown proposal/rationale against the 5-layer General-to-Specific standard.",
+          "is_async": false,
+          "name": "verify_proposal_rationale",
+          "returns": "ProposalRationaleReport"
+        },
+        {
+          "args": [
+            {
+              "name": "title",
+              "type": "str"
+            },
+            {
+              "name": "proposal_type",
+              "type": "str"
+            },
+            {
+              "name": "decisions",
+              "type": "Sequence[str] | None"
+            },
+            {
+              "name": "variant",
+              "type": "str"
+            },
+            {
+              "name": "door_type",
+              "type": "str"
+            },
+            {
+              "name": "backend",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render a reusable 5-layer General-to-Specific Markdown rationale blueprint.",
+          "is_async": false,
+          "name": "render_proposal_rationale_template",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "spec_text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate requirements in `spec_text` against EARS (Easy Approach to Requirements Syntax).",
+          "is_async": false,
+          "name": "validate_ears_requirements",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "adr_text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify ADR structural completeness and an explicit, falsifiable reconsider gate.",
+          "is_async": false,
+          "name": "validate_adr_reconsider_gate",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "spec_ids",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "changed_files_or_notes",
+              "type": "str | Sequence[str] | Mapping[str, Any]"
+            },
+            {
+              "name": "strict_no_orphans",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify that every declared specification ID is traced in diff/notes and detect orphan IDs.",
+          "is_async": false,
+          "name": "verify_diff_to_spec_traceability",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_sdd.speckit",
+      "rel_path": "src/tqr_battery_sdd/speckit.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Categorical direction of movement between semantic contexts.",
+          "methods": [],
+          "name": "MorphismKind"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Admissible directed road between two semantic contexts in ContextCategory.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "interpretation_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "map_interpretation",
+              "returns": "str"
+            }
+          ],
+          "name": "ContextMorphism"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(slots=True)"
+          ],
+          "docstring": "Category C of semantic context objects and composable directed morphisms.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "add_object",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "morphism",
+                  "type": "ContextMorphism"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "add_morphism",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "morphism_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "get_morphism",
+              "returns": "ContextMorphism"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "first_id",
+                  "type": "str"
+                },
+                {
+                  "name": "second_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Compose first: A -> B followed by second: B -> C.",
+              "is_async": false,
+              "name": "compose",
+              "returns": "ContextMorphism"
+            }
+          ],
+          "name": "ContextCategory"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Explicit contextual address (token | context_id | interpretation_id) with permissions.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "address",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ContextualTuple"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Fibre F(c): all admitted token interpretations over a single context with a [0, 1] metric.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "token",
+                  "type": "str"
+                },
+                {
+                  "name": "interpretation_id",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "find",
+              "returns": "list[ContextualTuple]"
+            },
+            {
+              "args": [
+                {
+                  "name": "left",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "right",
+                  "type": "ContextualTuple"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "Bounded metric d_c(left, right) in [0.0, 1.0] over permissions, geometry, and meaning.",
+              "is_async": false,
+              "name": "distance",
+              "returns": "float"
+            }
+          ],
+          "name": "ContextFibre"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Profunctor (Tokens -|-> Contexts) recording admitted token-context guest lists.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "tup",
+                  "type": "ContextualTuple"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "admit",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "token",
+                  "type": "str"
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "query",
+              "returns": "list[ContextualTuple]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "token",
+                  "type": "str"
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "resolve",
+              "returns": "ContextualTuple | None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "fibre_for",
+              "returns": "ContextFibre"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "contexts",
+              "returns": "list[str]"
+            }
+          ],
+          "name": "TokenContextProfunctor"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Explicit invariant governing what permissions/meanings may survive a context move.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "source_tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "target_tup",
+                  "type": "ContextualTuple"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "check",
+              "returns": "str | None"
+            }
+          ],
+          "name": "DeclaredTransportLaw"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Functor F: C -> Fibres assigning fibres and transport maps while checking laws, kappa & drift.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "category",
+                  "type": "ContextCategory"
+                },
+                {
+                  "name": "profunctor",
+                  "type": "TokenContextProfunctor"
+                },
+                {
+                  "name": "laws",
+                  "type": "Sequence[DeclaredTransportLaw]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "fibre",
+              "returns": "ContextFibre"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "morphism",
+                  "type": "ContextMorphism | str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "transport",
+              "returns": "ContextualTuple"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "source_tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "target_tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "morphism_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "check_declared_laws",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "morphism_id",
+                  "type": "str"
+                },
+                {
+                  "name": "instruction_op",
+                  "type": "Callable[[ContextualTuple], ContextualTuple]"
+                },
+                {
+                  "name": "tolerance",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Measure kappa discrepancy between transport(op(tup)) and op(transport(tup)).",
+              "is_async": false,
+              "name": "measure_commuting_square",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "token",
+                  "type": "str"
+                },
+                {
+                  "name": "source",
+                  "type": "str"
+                },
+                {
+                  "name": "path_a",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "path_b",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "tolerance",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Compare two parallel morphism paths from (token, source) to a common target context.",
+              "is_async": false,
+              "name": "measure_path_discrepancy",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "start_tup",
+                  "type": "ContextualTuple"
+                },
+                {
+                  "name": "morphism_path",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "tolerance",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Move start_tup around a closed morphism loop and measure holonomy drift.",
+              "is_async": false,
+              "name": "measure_holonomy_loop",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TransportFunctor"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Grothendieck construction assembling all context fibres over ContextCategory.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "category",
+                  "type": "ContextCategory"
+                },
+                {
+                  "name": "profunctor",
+                  "type": "TokenContextProfunctor"
+                },
+                {
+                  "name": "functor",
+                  "type": "TransportFunctor"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "total_objects",
+              "returns": "list[tuple[str, ContextualTuple]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "total_item",
+                  "type": "tuple[str, ContextualTuple]"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "project",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "context_id",
+                  "type": "str"
+                },
+                {
+                  "name": "goal",
+                  "type": "str"
+                },
+                {
+                  "name": "parent_context",
+                  "type": "str | None"
+                },
+                {
+                  "name": "token",
+                  "type": "str"
+                },
+                {
+                  "name": "permissions",
+                  "type": "Iterable[str] | None"
+                },
+                {
+                  "name": "forbidden_from_parent",
+                  "type": "Iterable[str] | None"
+                },
+                {
+                  "name": "coordinates",
+                  "type": "tuple[float, float] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Dynamically create `context_id` (and push/pop morphisms + laws) if it does not exist.",
+              "is_async": false,
+              "name": "ensure_context",
+              "returns": "ContextualTuple"
+            }
+          ],
+          "name": "GrothendieckContextMap"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "A single context constraint or invariant bound to an optional executable sensor.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "ContextRule"
+            }
+          ],
+          "name": "ContextRule"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Validation report covering inheritance conflicts and unbacked blocking rules.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ContextValidationReport"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Semiformal Transportive Context Specification (S_c).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "parent",
+                  "type": "ContextSpec"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Apply context transport T_{parent -> self} preserving overrides.",
+              "is_async": false,
+              "name": "transport_from",
+              "returns": "ContextSpec"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "known_sensors",
+                  "type": "set[str] | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Validate context consistency, rule-to-sensor backing, and absence of contradictions.",
+              "is_async": false,
+              "name": "validate",
+              "returns": "ContextValidationReport"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "ContextSpec"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_json",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_json",
+              "returns": "ContextSpec"
+            }
+          ],
+          "name": "ContextSpec"
+        }
+      ],
+      "constants": [
+        "VALID_POLARITIES"
+      ],
+      "docstring": "Categorical Transportive AI & Context Specification Engine.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "goal",
+              "type": "str"
+            },
+            {
+              "name": "contexts",
+              "type": "Sequence[str] | None"
+            },
+            {
+              "name": "token",
+              "type": "str"
+            },
+            {
+              "name": "context_permissions",
+              "type": "Mapping[str, Iterable[str]] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Construct a domain-agnostic GrothendieckContextMap dynamically from any goal.",
+          "is_async": false,
+          "name": "build_context_map_from_goal",
+          "returns": "GrothendieckContextMap"
+        }
+      ],
+      "module": "tqr_battery_sdd.transportive",
+      "rel_path": "src/tqr_battery_sdd/transportive.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Spec-Driven Development templates, ISO-29148 EARS criteria, and 5-layer rationale",
+    "entry_module": "tqr_battery_sdd.plugin:BatterySddPlugin",
+    "manifest_sha256": "edaca59f807e4e96ffd520637ed5bf7aed58e54b1dadce67bbdee75dfb9285d6",
+    "max_hook_chars": 8000,
+    "name": "battery-sdd",
+    "plugin_class": "BatterySddPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-sdd": "tqr_battery_sdd.plugin:BatterySddPlugin"
+      }
+    },
+    "name": "tqr-battery-sdd",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

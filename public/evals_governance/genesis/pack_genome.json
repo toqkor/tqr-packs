@@ -1,0 +1,626 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/evals-governance.md"
+    ],
+    "skills": [
+      "skills/agentic-eval/SKILL.md",
+      "skills/attention-budget-hitl/SKILL.md",
+      "skills/diagnosing-superpowers/SKILL.md",
+      "skills/diagnosing-superpowers/prompts/analyst-common.md",
+      "skills/diagnosing-superpowers/prompts/cost-and-time.md",
+      "skills/diagnosing-superpowers/prompts/plan-adherence.md",
+      "skills/diagnosing-superpowers/prompts/quality-evidence.md",
+      "skills/diagnosing-superpowers/prompts/repeated-work.md",
+      "skills/diagnosing-superpowers/prompts/request-conflicts.md",
+      "skills/diagnosing-superpowers/prompts/scrub-audit.md",
+      "skills/diagnosing-superpowers/prompts/scrub.md",
+      "skills/diagnosing-superpowers/prompts/similar-session.md",
+      "skills/diagnosing-superpowers/prompts/skill-timeline.md",
+      "skills/diagnosing-superpowers/prompts/stumbles.md",
+      "skills/diagnosing-superpowers/references/context-safety.md",
+      "skills/diagnosing-superpowers/references/github-issues.md",
+      "skills/diagnosing-superpowers/references/redaction-policy.md",
+      "skills/diagnosing-superpowers/references/session-discovery.md",
+      "skills/diagnosing-superpowers/templates/bundle-README.md",
+      "skills/diagnosing-superpowers/templates/case.md",
+      "skills/diagnosing-superpowers/templates/issue.md",
+      "skills/diagnosing-superpowers/templates/report.md",
+      "skills/evals-governance-methodology/SKILL.md",
+      "skills/evals-governance/SKILL.md",
+      "skills/jev-effort-router/SKILL.md",
+      "skills/self-tuning-harness/SKILL.md",
+      "skills/skill-spector-eval/SKILL.md"
+    ],
+    "workflows": [
+      "workflows/evals_governance_flow.yaml"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "evals_governance",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_data_vaults",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 3,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1.1 domain pack for sealed evals and AI risk governance.",
+      "exports": [
+        "EVALS_GOVERNANCE_PALACE_TUNNELS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "RUBRIC_JUDGE_TEMPLATES",
+        "EvalRunnerFn",
+        "EvalSampleResult",
+        "EvalsGovernancePackPlugin",
+        "check_canary_drift",
+        "compare_case_level_regressions",
+        "compute_cohens_kappa",
+        "compute_merkle_root",
+        "compute_pass_at_k",
+        "compute_pass_power_k",
+        "convert_failed_trace_to_eval_case",
+        "evaluate_goodhart_and_risk_tier",
+        "evaluate_rolling_trace_alert",
+        "run_eval_suite",
+        "search_evals_vault",
+        "verify_sealed_holdout"
+      ],
+      "functions": [],
+      "module": "tqr_domain_evals_governance",
+      "rel_path": "src/tqr_domain_evals_governance/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Typed single-trial result returned by an evaluation runner.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "EvalSampleResult"
+        }
+      ],
+      "constants": [
+        "RUBRIC_JUDGE_TEMPLATES"
+      ],
+      "docstring": "Vendor-neutral evaluation runner, pass@k/pass^k estimators, judge calibration, and trace-to-eval.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "n",
+              "type": "int"
+            },
+            {
+              "name": "c",
+              "type": "int"
+            },
+            {
+              "name": "k",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute unbiased pass@k capability estimator: 1 - comb(n - c, k) / comb(n, k).",
+          "is_async": false,
+          "name": "compute_pass_at_k",
+          "returns": "float"
+        },
+        {
+          "args": [
+            {
+              "name": "n",
+              "type": "int"
+            },
+            {
+              "name": "c",
+              "type": "int"
+            },
+            {
+              "name": "k",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute pass^k reliability metric alongside pass@k and consistent-wrong detection.",
+          "is_async": false,
+          "name": "compute_pass_power_k",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "cases",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "runner_fn",
+              "type": "EvalRunnerFn"
+            },
+            {
+              "name": "k_trials",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Execute an evaluation suite over a vendor-neutral EvalRunnerFn with pass@k/pass^k metrics.",
+          "is_async": false,
+          "name": "run_eval_suite",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "baseline_cases",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "candidate_cases",
+              "type": "Sequence[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Detect case-level regressions even when aggregate pass rates appear flat or improved.",
+          "is_async": false,
+          "name": "compare_case_level_regressions",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "rater_a",
+              "type": "Sequence[int | str | bool]"
+            },
+            {
+              "name": "rater_b",
+              "type": "Sequence[int | str | bool]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute inter-rater Cohen's kappa for rubric judge calibration against human labels.",
+          "is_async": false,
+          "name": "compute_cohens_kappa",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "window_scores",
+              "type": "Sequence[float]"
+            },
+            {
+              "name": "floor",
+              "type": "float"
+            },
+            {
+              "name": "max_drop",
+              "type": "float"
+            },
+            {
+              "name": "baseline_mean",
+              "type": "float | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate rolling production trace scores against quality floor and drift drop alerts.",
+          "is_async": false,
+          "name": "evaluate_rolling_trace_alert",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "trace",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Convert a sanitized failed execution trace into a deterministic holdout regression case.",
+          "is_async": false,
+          "name": "convert_failed_trace_to_eval_case",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_evals_governance.eval_pipeline",
+      "rel_path": "src/tqr_domain_evals_governance/eval_pipeline.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 plugin for sealed holdouts, canary drift, and AI risk governance.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the eval CLI subcommand (status, verify, canary, rubric, vault-search).",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose evals_audit and evals_canary_check over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Mount /api/v1/packs/evals-governance/{status,verify,canary}.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Evals Governance Workbench UI tab descriptor.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the evals_governance Knowledge Palace wing and canonical 8-field tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare the isolated read-only evaluation receipts and experiences vault.",
+              "is_async": false,
+              "name": "register_data_vaults",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host IDE skills, governance rules, and workflows.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register declarative evaluation-governance workflow formula.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "EvalsGovernancePackPlugin"
+        }
+      ],
+      "constants": [
+        "EVALS_GOVERNANCE_PALACE_TUNNELS",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "__all__"
+      ],
+      "docstring": "Self-contained harness-pack/v1 plugin for sealed holdout evals and AI governance.",
+      "exports": [
+        "EVALS_GOVERNANCE_PALACE_TUNNELS",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "EvalsGovernancePackPlugin",
+        "check_canary_drift",
+        "compute_merkle_root",
+        "evaluate_goodhart_and_risk_tier",
+        "search_evals_vault",
+        "verify_sealed_holdout"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            },
+            {
+              "name": "index_id",
+              "type": "str"
+            },
+            {
+              "name": "legacy_root",
+              "type": "Path | None"
+            },
+            {
+              "name": "config",
+              "type": "Any | None"
+            },
+            {
+              "name": "registry",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query the mounted read-only experiences vault for eval governance lessons.",
+          "is_async": false,
+          "name": "search_evals_vault",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "suite_id",
+              "type": "str"
+            },
+            {
+              "name": "cases",
+              "type": "Sequence[Mapping[str, Any]]"
+            },
+            {
+              "name": "expected_sha256",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify sealed holdout evaluation suite SHA-256 integrity and Merkle root.",
+          "is_async": false,
+          "name": "verify_sealed_holdout",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "metric_name",
+              "type": "str"
+            },
+            {
+              "name": "baseline_mean",
+              "type": "float"
+            },
+            {
+              "name": "baseline_std",
+              "type": "float"
+            },
+            {
+              "name": "observed",
+              "type": "float"
+            },
+            {
+              "name": "z_threshold",
+              "type": "float"
+            },
+            {
+              "name": "abs_threshold",
+              "type": "float | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate canary drift using z-score deviation and optional absolute threshold.",
+          "is_async": false,
+          "name": "check_canary_drift",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "author_id",
+              "type": "str"
+            },
+            {
+              "name": "verifier_id",
+              "type": "str"
+            },
+            {
+              "name": "proxy_score",
+              "type": "float"
+            },
+            {
+              "name": "holdout_score",
+              "type": "float"
+            },
+            {
+              "name": "autonomy_level",
+              "type": "str"
+            },
+            {
+              "name": "affects_rights_or_safety",
+              "type": "bool"
+            },
+            {
+              "name": "irreversible_action",
+              "type": "bool"
+            },
+            {
+              "name": "prohibited_practice",
+              "type": "bool"
+            },
+            {
+              "name": "max_divergence",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit Goodhart proxy gaming, author != verifier separation, and AI risk tier.",
+          "is_async": false,
+          "name": "evaluate_goodhart_and_risk_tier",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_evals_governance.plugin",
+      "rel_path": "src/tqr_domain_evals_governance/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Sealed holdout eval SHA-256 integrity verifier, canary drift monitor, and Goodhart proxy-gaming plus AI risk-tier rubric evaluator enforcing author != verifier.",
+    "entry_module": "tqr_domain_evals_governance.plugin:EvalsGovernancePackPlugin",
+    "manifest_sha256": "4dd85f423a0898358585f7bd1ac52840c95df7b413c93fddce608d78d60fffb6",
+    "max_hook_chars": 8000,
+    "name": "evals_governance",
+    "plugin_class": "EvalsGovernancePackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "evals_governance": "tqr_domain_evals_governance.plugin:EvalsGovernancePackPlugin"
+      }
+    },
+    "name": "tqr-domain-evals-governance",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

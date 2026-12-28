@@ -1,0 +1,34 @@
+{
+  "resources": [
+    {
+      "filename": "art_of_memory_scientific_method_arxiv_2013.pdf",
+      "title": "The Art of Memory and the Growth of the Scientific Method",
+      "author": "arXiv:1307.0254",
+      "year": 2013,
+      "source_url": "https://arxiv.org/pdf/1307.0254",
+      "pages": 36,
+      "bytes": 405145,
+      "sha256": "c8e81fc96663fec4c9cf579e3e91568078e0cafbf2dc47ba742a092d4002ce96",
+      "notes": "Historical analysis of classical method of loci and Renaissance memory theatres."
+    },
+    {
+      "filename": "rhetorica_ad_herennium_digital.pdf",
+      "title": "Rhetorica ad Herennium (Digital Edition)",
+      "author": "Anonymous",
+      "year": 2026,
+      "source_url": "https://lyceum.institute/wp-content/uploads/2026/02/Anonymous-RhetoricaAdHerennium_Digital.pdf",
+      "pages": 141,
+      "bytes": 808564,
+      "sha256": "297f36551424868e5c81efcef6001544354be4a9e428de8df347e709690b83e4",
+      "notes": "Classical Roman treatise containing Book III.16-24 on Ars Memoriae, Loci, and Imagines Agentes."
+    }
+  ],
+  "updated_at": "2026-11-29T22:17:09Z",
+  "attestation": {
+    "knot_id": "quipu-eb6566e207f3",
+    "signer": "eloquence.memory.resources",
+    "timestamp": 1795990629.165109,
+    "sha256": "eb6566e207f3a9b45ced065dc6dd91640a1e650b83c8ae171889240377da31c8",
+    "payload_bytes": 898
+  }
+}

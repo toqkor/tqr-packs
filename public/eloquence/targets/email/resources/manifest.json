@@ -1,0 +1,39 @@
+{
+  "target": "email",
+  "resources": [
+    {
+      "filename": "purdue_owl_elements_of_email_2015.pdf",
+      "title": "Elements of an Email",
+      "author": "Purdue University Online Writing Lab (OWL)",
+      "year": 2015,
+      "source_url": "https://owl.purdue.edu/owl/multilingual/multilingual_students/tips_for_writing_in_north_american_colleges/documents/20150416132755_elementes_email.pdf",
+      "pages": 13,
+      "bytes": 469438,
+      "sha256": "420bb83b7b274280f0585f2ce22d4cea4b36257865ee8ba6c4b00196dde6a4ce",
+      "notes": "Purdue OWL guide covering subject lines, requests, apologies, tone, and professional email structure."
+    },
+    {
+      "filename": "ucla_gwc_email_etiquette.pdf",
+      "title": "E-Mail Etiquette for Professional Outreach",
+      "author": "UCLA Graduate Writing Center",
+      "year": 2019,
+      "source_url": "https://gwc.gsrc.ucla.edu/file/65f7ffeb-929a-4614-97e6-77b707d75cea",
+      "pages": 33,
+      "bytes": 180598,
+      "sha256": "1d44a18c68116db4e29db083bd43d5e6eadf00ee829687ac269e158c1996f517",
+      "notes": "UCLA GWC workshop deck on cold outreach, informational requests, and concise closings."
+    },
+    {
+      "filename": "uwyo_writing_emails_handout.pdf",
+      "title": "Writing Emails: Purpose, Tone, and Structure",
+      "author": "University of Wyoming Writing Center",
+      "year": 2020,
+      "source_url": "https://www.uwyo.edu/writing-center/_files/handouts/email-handout-uwwc.pdf",
+      "pages": 2,
+      "bytes": 203686,
+      "sha256": "ddce529fa9991861a2bef926b2ba4e13ad7226645debd5b24436fe29dff7b85a",
+      "notes": "Concise university writing center handout on subject lines, opening context, and closing blocks."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:16Z"
+}

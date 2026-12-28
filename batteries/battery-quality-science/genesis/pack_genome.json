@@ -1,0 +1,1150 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-quality-science.md",
+      "rules/bounded-search-and-windowing.md",
+      "rules/skeptic-protocol-and-evidence.md"
+    ],
+    "skills": [
+      "skills/battery-quality-science/SKILL.md",
+      "skills/elephant-goldfish-review/SKILL.md",
+      "skills/learn/SKILL.md",
+      "skills/measure-task/SKILL.md",
+      "skills/observability-ontology/SKILL.md",
+      "skills/retro/SKILL.md",
+      "skills/session-report/SKILL.md",
+      "skills/transportive-ai/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-quality-science",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 4,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public API for the battery-quality-science harness-pack/v1 starter battery.",
+      "exports": [
+        "BatteryQualitySciencePlugin",
+        "check_popperian_falsifiability",
+        "compute_spc_capability",
+        "evaluate_fmea_action_priority"
+      ],
+      "functions": [],
+      "module": "tqr_battery_quality_science",
+      "rel_path": "src/tqr_battery_quality_science/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin providing SPC, FMEA Action Priority, and SCI-R001 checks.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_quality_science_check and qual_stair_runtime to MCP servers.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register `qual-stair-runtime` CLI subcommand.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose optional FastAPI router under `/api/v1/packs/battery-quality-science`.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 quality management and scientific evidence skill chains (2 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host skill and conditional rule assets (<= 8000 chars each).",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-quality-science Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "BatteryQualitySciencePlugin"
+        }
+      ],
+      "constants": [
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for SPC, FMEA Action Priority, and SCI-R001.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "samples",
+              "type": "Sequence[float]"
+            },
+            {
+              "name": "lsl",
+              "type": "float"
+            },
+            {
+              "name": "usl",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute deterministic SPC Cp, Cpu, Cpl, and Cpk capability metrics.",
+          "is_async": false,
+          "name": "compute_spc_capability",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "severity",
+              "type": "int"
+            },
+            {
+              "name": "occurrence",
+              "type": "int"
+            },
+            {
+              "name": "detection",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute AIAG-VDA 2019 FMEA Action Priority (HIGH/MEDIUM/LOW) and classical RPN.",
+          "is_async": false,
+          "name": "evaluate_fmea_action_priority",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "claim",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate an empirical claim against Popperian falsifiability rule SCI-R001.",
+          "is_async": false,
+          "name": "check_popperian_falsifiability",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_quality_science.plugin",
+      "rel_path": "src/tqr_battery_quality_science/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Track normalized failure fingerprints to halt infinite self-repair loops.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_consecutive",
+                  "type": "int"
+                },
+                {
+                  "name": "max_attempts",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "fingerprint",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Record a failed validation fingerprint and return continuation verdict.",
+              "is_async": false,
+              "name": "record_failure",
+              "returns": "str"
+            }
+          ],
+          "name": "FailureFingerprintTracker"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass"
+          ],
+          "docstring": "Durable PIV task-state snapshot anchored to Git branch and HEAD SHA.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "ResumableTaskState"
+            }
+          ],
+          "name": "ResumableTaskState"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Enforce Plan -> Implement -> Validate -> Complete ordering with JSON & QLOOM persistence.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "state_file",
+                  "type": "Path | str"
+                },
+                {
+                  "name": "task_id",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target_stage",
+                  "type": "str"
+                },
+                {
+                  "name": "branch",
+                  "type": "str"
+                },
+                {
+                  "name": "head_sha",
+                  "type": "str"
+                },
+                {
+                  "name": "plan_file",
+                  "type": "str"
+                },
+                {
+                  "name": "validation_passed",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "advance",
+              "returns": "ResumableTaskState"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "save",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Export current PIV state as a QLOOM/2.0 handoff packet.",
+              "is_async": false,
+              "name": "export_qloom",
+              "returns": "str"
+            }
+          ],
+          "name": "PIVStageController"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Compact execution trace summary for harness-vs-harness evaluation.",
+          "methods": [],
+          "name": "ExecutionTraceLog"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Compare baseline vs candidate harness execution traces across representative tasks.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "baseline_runs",
+                  "type": "Sequence[ExecutionTraceLog]"
+                },
+                {
+                  "name": "candidate_runs",
+                  "type": "Sequence[ExecutionTraceLog]"
+                }
+              ],
+              "decorators": [
+                "staticmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "compare_harness_runs",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ExecutionTraceEvaluator"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Record compact timestamped harness lifecycle events for failure-pattern diagnosis.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "event_name",
+                  "type": "str"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "record",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "format_log",
+              "returns": "str"
+            }
+          ],
+          "name": "ExecutionTraceRecorder"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Vendor-neutral sandbox decision. Credentials never enter the sandbox.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SandboxPolicy"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Failure-fingerprint circuit breaker for agent self-repair loops.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_consecutive",
+                  "type": "int"
+                },
+                {
+                  "name": "max_attempts",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "check_id",
+                  "type": "str"
+                },
+                {
+                  "name": "raw_error",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "record_failure",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "record_success",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Allow exactly one probe after an operator intervenes.",
+              "is_async": false,
+              "name": "half_open",
+              "returns": "None"
+            }
+          ],
+          "name": "SelfRecoveryCircuitBreaker"
+        }
+      ],
+      "constants": [
+        "ALLOWED_NAMED_CHECKS",
+        "SANDBOX_TIER_HARDWARE_MICROVM",
+        "SANDBOX_TIER_SOFTWARE_KERNEL"
+      ],
+      "docstring": "Runtime Harness Control: Loop Breaker, Whitelisted Checks, PIV State & Trace Evals.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "check_id",
+              "type": "str"
+            },
+            {
+              "name": "raw_error",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Normalize ephemeral timestamps, temp paths, line numbers, and hex addresses.",
+          "is_async": false,
+          "name": "normalize_failure_fingerprint",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "cwd",
+              "type": "Path | str"
+            },
+            {
+              "name": "timeout",
+              "type": "float"
+            },
+            {
+              "name": "python_executable",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Execute a strictly whitelisted named check (`lint`, `typecheck`, `test`) with trimmed logs.",
+          "is_async": false,
+          "name": "run_named_check",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "repo",
+              "type": "Path | str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Build compact runtime Git + test-file context summary for task start.",
+          "is_async": false,
+          "name": "build_runtime_git_context",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "state",
+              "type": "ResumableTaskState"
+            },
+            {
+              "name": "live_git_context",
+              "type": "dict[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Re-verify saved task state against live Git branch, HEAD SHA, and dirty tree.",
+          "is_async": false,
+          "name": "verify_resume_against_repo",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "plan_md",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate that a PIV plan defines Scope, Constraints, and Acceptance criteria.",
+          "is_async": false,
+          "name": "validate_piv_plan_markdown",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "env",
+              "type": "dict[str, str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return a copy of `env` with every secret-like variable removed.",
+          "is_async": false,
+          "name": "scrub_credentials_env",
+          "returns": "dict[str, str]"
+        },
+        {
+          "args": [
+            {
+              "name": "untrusted_code",
+              "type": "bool"
+            },
+            {
+              "name": "multi_tenant",
+              "type": "bool"
+            },
+            {
+              "name": "needs_network",
+              "type": "bool"
+            },
+            {
+              "name": "writable_paths",
+              "type": "Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Choose software-kernel or hardware-microvm isolation.",
+          "is_async": false,
+          "name": "select_sandbox_tier",
+          "returns": "SandboxPolicy"
+        }
+      ],
+      "module": "tqr_battery_quality_science.runtime_control",
+      "rel_path": "src/tqr_battery_quality_science/runtime_control.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Hierarchical Table-of-Contents section node with disambiguated lineage label.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ToCSection"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Deterministic character prefix-trie constraining section citations to valid ToC nodes.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "label",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "insert",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "label",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "is_valid_section",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "prefix",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "allowed_next_prefixes",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "candidates",
+                  "type": "Sequence[str]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Filter candidate section citations strictly to registered trie entries (0% phantom rate).",
+              "is_async": false,
+              "name": "constrain_candidates",
+              "returns": "list[str]"
+            }
+          ],
+          "name": "SectionPrefixTrie"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Pure-stdlib Okapi BM25 + Cosine Trigram/Token Reciprocal Rank Fusion retriever.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "k1",
+                  "type": "float"
+                },
+                {
+                  "name": "b",
+                  "type": "float"
+                },
+                {
+                  "name": "rrf_k",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "documents",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "top_k",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Rank documents by RRF(BM25, Cosine) and report lexical entity overlap.",
+              "is_async": false,
+              "name": "search",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "HybridBM25VectorRetriever"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Hierarchical Table-of-Contents index with Prefix-Trie constrained retrieval.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "sections",
+                  "type": "list[ToCSection]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "markdown_text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "Parse Markdown headings into ToC sections, disambiguating duplicate leaf titles.",
+              "is_async": false,
+              "name": "from_markdown",
+              "returns": "STAIRToCIndex"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "top_k",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Retrieve relevant ToC sections constrained strictly to the SectionPrefixTrie.",
+              "is_async": false,
+              "name": "retrieve_sections",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "STAIRToCIndex"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "CRAG 3-way pre-generation gate + 3-check post-generation verifier.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "hits",
+                  "type": "Sequence[Mapping[str, Any]]"
+                },
+                {
+                  "name": "correct_threshold",
+                  "type": "float"
+                },
+                {
+                  "name": "ambiguous_threshold",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Classify retrieved evidence as CORRECT, AMBIGUOUS, or INCORRECT (zero-LLM abstention).",
+              "is_async": false,
+              "name": "evaluate_crag_gate",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "context",
+                  "type": "str"
+                },
+                {
+                  "name": "answer",
+                  "type": "str"
+                },
+                {
+                  "name": "cited_sections",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "valid_sections",
+                  "type": "Sequence[str]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Verify context_relevance, groundedness, and answer_relevance.",
+              "is_async": false,
+              "name": "verify_guardian_triad",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "documents",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "draft_answer",
+                  "type": "str"
+                },
+                {
+                  "name": "cited_sections",
+                  "type": "Sequence[str]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Run hybrid retrieval -> CRAG gate -> Guardian triad check.",
+              "is_async": false,
+              "name": "answer_query",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "GuardedRAGPipeline"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Evaluates fake-entity/false-premise trap resilience while guarding against >60% over-refusal.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "cases",
+                  "type": "Sequence[Mapping[str, Any]]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "evaluate",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "RAGTrapBenchmark"
+        }
+      ],
+      "constants": [],
+      "docstring": "STAIR Prefix-Trie Section Retriever, Hybrid BM25+Cosine RRF, CRAG Gate & Guardian Checks.",
+      "exports": [],
+      "functions": [],
+      "module": "tqr_battery_quality_science.stair_crag",
+      "rel_path": "src/tqr_battery_quality_science/stair_crag.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Empirical verification, SPC/FMEA/ISO quality primitives, and eval rubrics",
+    "entry_module": "tqr_battery_quality_science.plugin:BatteryQualitySciencePlugin",
+    "manifest_sha256": "932ab7e6c2da7742d446d3bc0b7e7c7f79b434b1eec6d18bb3c5abba99c11831",
+    "max_hook_chars": 8000,
+    "name": "battery-quality-science",
+    "plugin_class": "BatteryQualitySciencePlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-quality-science": "tqr_battery_quality_science.plugin:BatteryQualitySciencePlugin"
+      }
+    },
+    "name": "tqr-battery-quality-science",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

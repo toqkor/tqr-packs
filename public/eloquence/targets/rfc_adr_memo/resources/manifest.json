@@ -1,0 +1,28 @@
+{
+  "target": "rfc_adr_memo",
+  "resources": [
+    {
+      "filename": "garlan_shaw_intro_software_architecture.pdf",
+      "title": "An Introduction to Software Architecture (CMU/SEI-94-TR-021)",
+      "author": "David Garlan, Mary Shaw",
+      "year": 1994,
+      "source_url": "https://www-2.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf",
+      "pages": 42,
+      "bytes": 130617,
+      "sha256": "ddb996d55d56cb886ae71559e9307197fa95a56eb9762f3b902e82cbebe8efa7",
+      "notes": "Foundational CMU SEI report on software architecture styles, design trade-offs, and architectural documentation."
+    },
+    {
+      "filename": "rfc8700_fifty_years_of_rfcs.pdf",
+      "title": "RFC 8700: Fifty Years of RFCs",
+      "author": "S. Crocker, V. Cerf, H. Flanagan",
+      "year": 2019,
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8700.pdf",
+      "pages": 22,
+      "bytes": 258639,
+      "sha256": "7c7df1240028a9554e2d4faaa081b7c552e49f08417149ac76acf5fbe4d1d40c",
+      "notes": "IETF RFC history, structure, normative consensus, and technical memo evolution."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:40Z"
+}

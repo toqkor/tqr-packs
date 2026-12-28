@@ -1,0 +1,54 @@
+~= QLOOM/2.0 id="commands.weave.git_containers_sysadmin" tier=L2 state=SANDBOX_COMPUTE parent="qloom-000000000000" epoch=1 admin=working tag="weave-05-git-docker" hub="tqr-commands"
+
+@charter {
+  goal: "Perform bounded filesystem inspection, Git workflows, and container checks."
+  lock G0_NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock G0_WIRE_CEILING: budget tokens<=1875 chars<=7500 retries<=3 tol_pct<=5.0
+  mandate M_CONCISE_CLARITY: must "Use concise active English and verify outputs with deterministic checks."
+  mandate M_DOMAIN_RULE: must "Inspect status and paths before writing or running Git commands."
+}
+
+@lattice {
+  relation canonical_cmds(id:id, tier:tier, category:str, cmd:str, bypass:bool) ^count=4 {
+    c_ls | T0 | "C02_REPO_SEARCH_INSPECTION" | "ls -la <TARGET>" | false
+    c_rg | T0 | "C02_REPO_SEARCH_INSPECTION" | "rg -n <TARGET>" | false
+    c_git_st | T0 | "C03_GIT_VCS_OPERATIONS" | "git status" | false
+    c_git_df | T0 | "C03_GIT_VCS_OPERATIONS" | "git diff <TARGET>" | false
+  }
+  relation blocked_patterns(id:id, tier:tier, blob:ref, pattern_id:str, replacement:ref) ^count=3 {
+    q_enoent | T2 | ->v_commands_quarantine | "MISSING_FILE_OR_BAD_PATH" | ->c_ls
+    q_git_rst | T2 | ->v_commands_quarantine | "DESTRUCTIVE_GIT_RESET" | ->c_git_st
+    q_eacces | T2 | ->v_commands_quarantine | "PERMISSION_DENIED_ACCESS" | ->c_ls
+  }
+}
+
+@weave mode=share {
+  node n_probe_paths spin=Z face=R weight=fine state=DOC_RESOLUTION deps=[] R={"workspace/"} W={} -> done
+  node n_git_inspect spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[n_probe_paths] R={".git/"} W={} -> active
+  node n_git_stage spin=S face=R weight=medium state=MUTATION_PREPARE deps=[n_git_inspect] R={"src/"} W={".git/index"} -> pending
+  node n_skip_git_reset spin=Z face=V weight=fine state=CRITIQUE_GATE deps=[n_probe_paths] R={"quipu/commands_quarantine.quipu"} W={} -> skipped
+}
+
+@contracts {
+  clause C_GIT_SAFE {
+    requires: [->c_ls, ->c_git_st, ->c_git_df, ->n_git_stage]
+    ensures: "Verify file paths and git status before staging commits."
+    witness_argv: ["git", "status", "--short"]
+    timeout_s: 30
+    rollback_argv: ["git", "diff", "--stat"]
+  }
+}
+
+@vault {
+  blob v_commands_atlas tier=T2 sha256="5bfa48977e2fbab3b755adf2ce28686490930c700feeee29f4a3ffbe8174deb6" bytes=318180 origin="commands_atlas.quipu" uri="quipu://commands/commands_atlas.quipu" wrap="quipu_atlas"
+  blob v_commands_quarantine tier=T2 sha256="e27983cde43fc244c2ab376723360fa27003a154a2bfff5471a4408d0f4f4dc7" bytes=16996 origin="commands_quarantine.quipu" uri="quipu://commands/commands_quarantine.quipu" wrap="quipu_quarantine"
+}
+
+@pulse {
+  focus: ->n_probe_paths
+  filament: "[QLOOM::WEAVE] commands.weave.git_containers_sysadmin | focus=n_probe_paths | mode=share"
+  next: ["Check git status and diff before staging.", "Use ripgrep with bounded paths to avoid timeouts."]
+  blockers: []
+}
+
+=~ knot="qloom-14f034323070" sha256="14f0343230701bcd0972dea65f8ba1bd88b12e1e6213fb5909c75e1d02d18d5d" reconciled=true

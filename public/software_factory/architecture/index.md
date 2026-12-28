@@ -1,0 +1,11 @@
+# Architecture
+
+* [Master AI Software Factory Blueprint](ai_software_factory_blueprint.md) - Design Bureau (`tqr.factory.bureau`) and Industrial Conveyor (`tqr.factory.conveyor`) architecture.
+* [AI Software Factory — 7-Stage Production Line Blueprint](production_line_blueprint.md) - End-to-end 7-stage AI Software Factory conveyor governing `~/src/projects/{oss,prototypes,enterprise}` and TQR's 18 domains/departments.
+* [DOU #64134: 9 Pillars, 35 Principles, Dec 2026 Benchmarks & 7-Industry Matrix](dou_64134_35_principles_and_cross_industry_matrix.md) - Koldovskyi's 35 principles ("Mechanisms > Instructions"), `SpecBench`/`SlopCodeBench`/`GDM-MRCRv2` benchmarks, and 7 cross-industry paradigms mapped to TQR gates.
+* [Unified Software Factory 2027: Adapters, Bridges & Tunnels Topology](bridges_tunnels_adapters_topology.md) - OFS `factory.yaml` and `MetaHarness` adapters, 4 Target Line Profiles (`email_delivery_sdk`, `smtp_service`, `editorial_corpus`, `projects-fleet`), typed bridges, and `okf/TUNNELS.yaml` + QUIPU/QLOOM/convergence_engine wiring.
+* [Formal Loops, Sensors & Unbundled PR Control](formal_loops_and_unbundled_pr.md) - Synthesis of `AC-13..AC-18` (Spec `§3.4..§3.6`): formal model checking, loop engineering, 4-rung mistake ratchet, fail-closed unbundled PR control, `PerChangeDeploySRE`, Shapiro L0–L5 ladder, and air-gapped Proof-of-Engineering.
+* [Live Server Sync, Software Factory v2027 REST/UI & OpenAPI 3.1 Portal](live_server_sync_and_openapi_31_portal.md) - Offline bare-remote forks (`src/forks/`), Forge SSE + `ForgePhoria3D`, `/api/v1/factory/*` (`22` paths), 22-pillar `/api/v1/framework/parity` (`100%`), and Zero-CDN 3-column OpenAPI 3.1.0 portal (`394` paths, `Bash cURL` / `Python httpx2` / `Rust reqwest`).
+* `Unified Software Factory 2027 SDD Spec` & `SDD Plan` - Layer-1 EARS `AC-1..AC-18` and Layer-2 BSSN/CUPID/StateFuzz plan.
+* `Live Server & OpenAPI 3.1 SDD Spec` & `SDD Plan` - Layer-1 EARS `AC-1..AC-12` and Layer-2 integration plan.
+* [Forge 2027 Factory Bridge, Actions, Dependabot, Reconciler & Consultation Wiki](forge_2027_workbench_wiki_and_reconciler.md) · `Master Guide` · `SDD Spec` & `SDD Plan` - 153-repo staging, dual-scope Primer UI, canonical deep links, Lean Kanban `agent_brief_md` dispatch, 3-signal Git reconciler, and 7-page Static-AST Consultation Wiki (`1,071` pages, `AC-1..AC-19`).

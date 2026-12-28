@@ -1,0 +1,201 @@
+{
+  "downloaded": 58,
+  "failed": {
+    "kanban-guide": [
+      "https://kanbanguides.org/wp-content/uploads/2021/03/Kanban-Guide-2020-12.pdf -> 404/non-pdf",
+      "https://kanbanguides.org/wp-content/uploads/2020/12/2020-12-Kanban-Guide.pdf -> 404/non-pdf",
+      "https://prokanban.org/wp-content/uploads/2021/01/Kanban-Guide-2020-12.pdf -> 403/non-pdf"
+    ],
+    "dod-devsecops-reference-design": [
+      "https://dodcio.defense.gov/Portals/0/Documents/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20v1.0_Public%20Release.pdf -> 403/non-pdf",
+      "https://dodcio.defense.gov/Portals/0/Documents/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20v1.0_Public%20Release.pdf?ver=2019-09-26-115824-583 -> 403/non-pdf"
+    ],
+    "dod-devsecops-fundamentals-playbook": [
+      "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsPlaybook.pdf -> 403/non-pdf",
+      "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Fundamentals%20v2.5.pdf -> 403/non-pdf"
+    ],
+    "google-sre-book-ch-monitoring-placeholder": [
+      "https://sre.google/static/pdf/login_winter20_12_beyer.pdf -> 404/non-pdf"
+    ],
+    "nasa-software-engineering-handbook-ntrs": [
+      "https://ntrs.nasa.gov/api/citations/20205011566/downloads/NASA-HDBK-2203.pdf -> 404/non-pdf"
+    ],
+    "iso-9001-2015-auditing-practices-group": [
+      "https://committee.iso.org/files/live/sites/tc176sc3/files/documents/ISO%209001%20Auditing%20Practices%20Group%20docs/Guidance%20on%20the%20concept%20and%20use%20of%20the%20process%20approach.pdf -> 404/non-pdf"
+    ],
+    "iso-9001-for-small-enterprises": [
+      "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_9001_for_small_enterprises.pdf -> 403/non-pdf"
+    ],
+    "iso-benefits-of-standards-brochure": [
+      "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf -> 403/non-pdf",
+      "https://www.iso.org/files/live/sites/isoorg/files/about%20ISO/strategy/ISO_Strategy_2030.pdf -> 403/non-pdf"
+    ],
+    "iso-quality-management-principles": [
+      "https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf -> 403/non-pdf"
+    ],
+    "iso-9000-selection-and-use": [
+      "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/04_concept_and_use_of_process_approach.pdf -> 403/non-pdf",
+      "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_9001_2015_process_approach.pdf -> 403/non-pdf"
+    ],
+    "nist-engineering-statistics-handbook": [
+      "https://www.itl.nist.gov/div898/handbook/handbook.pdf -> 200/non-pdf",
+      "https://www.itl.nist.gov/div898/handbook/index.htm -> 200/non-pdf"
+    ],
+    "nist-baldrige-excellence-framework": [
+      "https://www.nist.gov/system/files/documents/2021/02/05/2021-2022-Baldrige-Excellence-Framework-enterprise-Nonprofit.pdf -> 404/non-pdf",
+      "https://www.nist.gov/system/files/documents/2019/02/13/baldrige-excellence-framework-2019-2020-enterprise-nonprofit.pdf -> 404/non-pdf"
+    ],
+    "unido-quality-infrastructure-guide": [
+      "https://hub.unido.org/sites/default/files/publications/UNIDO_QI_Guide.pdf -> 403/non-pdf",
+      "https://www.unido.org/sites/default/files/2018-09/Quality_Policy_Guide.pdf -> 404/non-pdf",
+      "https://www.unido.org/sites/default/files/files/2018-04/Quality%20Policy%20-%20Technical%20Guide.pdf -> 404/non-pdf"
+    ],
+    "ptb-national-quality-infrastructure": [
+      "https://www.ptb.de/fileadmin/documents/qi-fit/Downloads/QI_Guide.pdf -> 500/non-pdf",
+      "https://documents1.worldbank.org/curated/en/614781468332396400/pdf/NonAsciiFileName0.pdf -> 404/non-pdf"
+    ],
+    "dau-cpi-guidebook": [
+      "https://www.acq.osd.mil/log/mpp/.CPI.html/DoD_CPI_Guidebook.pdf -> SSLError",
+      "https://www.dau.edu/sites/default/files/Migrated/CopDocuments/DoD%20CPI%20Guidebook.pdf -> 403/non-pdf",
+      "https://www.businessmanagement.mil/docs/DoD_CPI_Guidebook.pdf -> ConnectionError"
+    ],
+    "usaf-lean-six-sigma-handbook": [
+      "https://www.af.mil/Portals/1/documents/af%20smart%20operations/AFSO21_Playbook.pdf -> 403/non-pdf"
+    ],
+    "epa-lean-and-six-sigma-guide": [
+      "https://www.epa.gov/sites/default/files/2013-10/documents/lean-six-sigma-toolkit.pdf -> 403/non-pdf",
+      "https://www.epa.gov/sites/default/files/2015-06/documents/leanthinking.pdf -> 403/non-pdf"
+    ],
+    "epa-lean-government-starter-kit": [
+      "https://www.epa.gov/sites/default/files/2017-01/documents/lean-in-government-starter-kit-v4.pdf -> 403/non-pdf",
+      "https://www.epa.gov/sites/production/files/2015-04/documents/lean-government-starter-kit.pdf -> 403/non-pdf"
+    ],
+    "openstax-principles-management": [
+      "https://assets.openstax.org/oscms-prodcms/media/documents/Principles_of_Management_-_WEB_version.pdf -> 403/non-pdf",
+      "https://assets.openstax.org/oscms-prodcms/media/documents/PrinciplesofManagement-WEB.pdf -> 403/non-pdf"
+    ],
+    "openstax-introduction-enterprise": [
+      "https://assets.openstax.org/oscms-prodcms/media/documents/IntroductionToenterprise_ops-WEB.pdf -> 403/non-pdf"
+    ],
+    "lean-enterprise-institute-lean-lexicon": [
+      "https://www.lean.org/lexicon-terms/lean-lexicon-5th-edition.pdf -> 404/non-pdf"
+    ],
+    "fmea-reference-guide-nasa": [
+      "https://www.hq.nasa.gov/office/codeq/doctree/NASA_RCM_Guide.pdf -> 403/non-pdf",
+      "https://reliabilityweb.com/sites/default/files/nasa_rcm_guide.pdf -> 404/non-pdf",
+      "https://www.nasa.gov/wp-content/uploads/2016/10/nasa_reliability_centered_maintenance_guide.pdf -> 404/non-pdf"
+    ],
+    "nasa-fault-tree-handbook": [
+      "https://www.nasa.gov/wp-content/uploads/2016/10/fault_tree_handbook_with_aerospace_applications_0.pdf -> 404/non-pdf",
+      "https://ntrs.nasa.gov/api/citations/20020056628/downloads/20020056628.pdf -> 404/non-pdf"
+    ],
+    "shewhart-economic-control-quality": [
+      "https://archive.org/download/economiccontrolof00shew/economiccontrolof00shew.pdf -> 503/non-pdf"
+    ],
+    "deming-out-of-the-crisis-excerpt": [
+      "https://deming.org/wp-content/uploads/2020/06/The-New-Economics-Excerpt.pdf -> 403/non-pdf"
+    ],
+    "sei-cmmi-for-development-1-3": [
+      "https://resources.sei.cmu.edu/asset_files/TechnicalReport/2010_005_001_15287.pdf -> 200/non-pdf",
+      "https://insights.sei.cmu.edu/documents/1031/2010_005_001_15287.pdf -> 404/non-pdf"
+    ],
+    "sei-psp-tsp-introduction": [
+      "https://resources.sei.cmu.edu/asset_files/TechnicalReport/2000_005_001_13810.pdf -> 404/non-pdf"
+    ],
+    "goldratt-toc-dbr-overview": [
+      "https://www.tocinstitute.org/uploads/1/1/3/1/113175217/toc_overview.pdf -> 403/non-pdf"
+    ],
+    "google-sre-book": [
+      "https://sre.google/static/pdf/SRE_book.pdf -> 404/non-pdf",
+      "https://landing.google.com/sre/downloads/sre-book.pdf -> 404/non-pdf"
+    ],
+    "sebok-guide-systems-engineering": [
+      "https://sebokwiki.org/w/images/sebokwiki-farm!w/b/b5/SEBoK_v2.8.pdf -> 403/non-pdf"
+    ],
+    "who-quality-assurance-guidelines": [
+      "https://iris.who.int/bitstream/handle/10665/42380/WHO_TRS_902_eng.pdf -> 200/non-pdf"
+    ],
+    "oecd-quality-framework-statistics": [
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2011/05/quality-framework-and-guidelines-for-oecd-statistical-activities_g1g1e1d0/ee2c73c5-en.pdf -> 404/non-pdf"
+    ],
+    "dstu-iso-9001-2015-uk": [
+      "https://archive.sytenko.org.ua/bitstreams/19ccf04d-c366-4926-93e4-c61f89ce1687/download -> invalid pdf"
+    ],
+    "shewhart-economic-control-dli": [
+      "https://archive.org/download/in.ernet.dli.2015.150272/2015.150272.Economic-Control-Of-Quality-Of-Manufactured-Product.pdf -> invalid pdf"
+    ],
+    "shewhart-statistical-method-1939": [
+      "archive:CAT10502416 -> ValueError",
+      "archive:statisticalmethodfromtheviewpointofqualitycontrol -> ValueError"
+    ],
+    "deming-out-of-the-crisis": [
+      "archive:outofcrisis000demi -> ValueError"
+    ],
+    "ishikawa-guide-to-quality-control": [
+      "archive:guidetoqualityco00ishi -> ValueError"
+    ],
+    "ilo-lean-manufacturing-techniques": [
+      "https://www.ilo.org/wcmsp5/groups/public/---ed_emp/---emp_ent/documents/publication/wcms_541517.pdf -> 403/non-pdf",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFO0lDzPowE9jT1IOEVgwjhi0_DV-fpM0lcMEhuplC8jPgKH34V3DjRNVE-j_ot-eBBF5EJU11NyhKn1Raci9vL_-9vBHQxaqrLh_PlKWGHJT0gErC9cVSeN4O69sB-UYZ6xBTzFmSaXeSOA8jkEBWA8sL_uYKbLPLcyceRG3vQU830W-rmeHXvmzgiqGmu02qsH1cXKefuU-v9rogWGw9CTnCRZHDpnB6Dwq6_tAE0ypoM2GnbhMWj -> 403/non-pdf"
+    ],
+    "strategos-value-stream-process-mapping-guide": [
+      "https://www.strategosinc.com/vsm_guide.pdf -> 403/non-pdf",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXJHndGRgx2ngiWgpW-PL24q403gIu_VF8ibvdAMb0x2vYcBtxSfqU_X_YZRMYyczmyPPSwGYTs7YGKpBxVLpH4Nm7mVZkkvfHqG9F1-KbBdn6tkzVjWI9_avzawKMbewm9i8ui0bMRfV4DlWhYTKkkx2HpXbHgRfvl-KSafmUHwbHG54x8v7qCg== -> 403/non-pdf"
+    ],
+    "european-scrum-lean-guide": [
+      "https://www.europeanscrum.org/wp-content/uploads/2025/05/LEAN-GUIDE.pdf -> 403/non-pdf",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUGKLz-sZL0gxLVq-mzGF1vv4DaZoFRo9ThAI3gU8MDHRjBxQpToWlIcxoKUUIEo1YArkF3BG3lc_Hdf2H0HqSqLaOG3nifugCBrZ5CbikJqjVf-v6YyZS_8Vc7XLqXyrzLtX-O8J-aa5PvXrE5VjTu3IlK6DPwpYfUK0TjbDntlgGInRUsRf9D5b3Gmg_zjGeAstGpG4mfB6azbuc6A== -> 403/non-pdf"
+    ],
+    "mit-lai-lean-enterprise-guide": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHk5cT8a3FG8nZjEf-dV9Xf_YxyTqDoMX4LxJ5ZZiUiynZNEHVo9ep1R5PVdlysGkCCvvHEYGxukSphwOTZ2ERN7kLwNzUcVqB6eklaN0bfjLAVT-hwi1S9ZUUAUHeuZTw= -> 403/non-pdf"
+    ],
+    "lei-toyota-kata-guide": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8XQEtNa_mwdv81DZTVPp1KCeyKTttjn3iy5DQehNzxVaaw-Ok8b8z3ikwIyG31E-OOeFb1LF28PjJjISEcVW5le2K8E436v3ZTJa8yNy_8EkECxC7nv4Sl6MdBhWTh8R0iW5LVtiV7Dbi7a9Cpd8gp8peHq4= -> 403/non-pdf",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKVrHwFivN8IFtGxOricAnIQrAT_-aczoEc7Kjhg1HoSrBCKhrASpYPrAyuoB3qFmJ_8w2C1trcjFEhdvp3r_26TYIrGx8doIhdsGy16M5NhnvXntIdIz826QvZ3QGqy8tYSQ97vCJ9dsO-nypJJUYqWYhn_1jxhDrGCa93ksw0r7K-Fj9Lebjcw8= -> 403/non-pdf"
+    ],
+    "lean-thinking-womack-overview": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG320MunqtyOmbqc-KoYji1FwsrH50UShWZZgYcGiKwOxCcUk8DPuQJefNc1U8k7eWKJC9UHEyQ-OgONZ2e0u_rVSvoB-_8V3Bc4vcYQx6u6roLtILT-X8NDd5Y8MP45IL8_PtjKWYS1wdqaKwYUm6ci3CVdAcbROpyMKiJm0Ycy0CYG21d -> 403/non-pdf"
+    ],
+    "poppendieck-lean-software-development-toolkit": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeBSorsHzAzlYe5Kep43xm4y4lnwhMmSTE80Ye4vK2-97wxRoB9jRWcEZ-qafNLSEFHK0Hd60CBAIlICiEQsp2aEn9ShfZJ8sNemYfjAD8S4A2VuA1Tl6IQLIcsjKxKFabGBoD03YxOmH8qU503cTR6XQEY2ejkJBSYdEjtutQQnxh6SoxkV7eFOnwIcGviKokrfQcgeLDTlaWqosdJPHyqRV5JXJX_S3dT9ISxMZOJ_c6m2aQGJjvaXy2gdnFgJ9S3RC0jBirYqCqPM9VeT1iSBmKz6TZZiMuwQkCjLwzn2MTADfm5-BiX_4MukEL -> 403/non-pdf"
+    ],
+    "poppendieck-implementing-lean-software-concept-to-cash": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvsp_jG7KZYA31ld1wgg7QRAHafI5B5fwGzt5Wg2rtDiucL2ueJSzdpHZ4gHvpRnYqCD5-2cGD0wC9gN8sfpJ-myc4o6nQGInSXH0ztKyQa6zeQ5I2hX5Og5binywnMYOt8DJ88sCYxwBHbBuXHmITBQlMkNoWnCs1TA89pFfCELHoTJuZjeQzWalILMVaf5gdc6PGN8_pSfk= -> 403/non-pdf"
+    ],
+    "infoq-lean-software-development-principles": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUq_rwL8DxNpF-L4VXbZKsfRWci_0_GSWAeLg00tqWEKKcYmHo5WsnI6xV7pG30XufNHPqJ0HVRQTxe8e9a0d51Qvdsvu-f4vSWL0boh-Yn3kkjFQd4oTbv14kmucKYSTbSuRKujaXULgztide6Jlfq2SMX1BW6uNHEB5-Q3ucj6xzLIocJColAf9RW84G9aPfFFtF -> 403/non-pdf"
+    ],
+    "lean-it-value-stream-mapping-sdlc": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSF5LZNSYL_Og0l-Ykin6sb1AqUVoBsf-SagDt6Ak2ff9X2rE3tQCO-sZmLFcR-qDt5q98WhX2O7-CSTkqxyCy4-D1QtcTgeiKQLnqcPeYjj5R6HNA3lM5a4cHkaj_-kACJ0clOKHL_s2NTKiDtVV82voUiE5qmgVIAIiailG32QtkphHAZX7grRLr7GMIah2UudU= -> 403/non-pdf"
+    ],
+    "value-stream-management-lean-office-it": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOn28iBUcFCe_jeZ9j6FGEZ267mL8tlWGTpOdA7hDryBXcfP45WjLdjnvVbLGvf8ryfU4gG_CyDsrOdeb_AhW4c5b3ufQ9WANGbvrO0xz8wFenxaGlHhp3qMN6PnaaT55-OFlBGILMDZYHFmiCA4B-wxmYNmAlCdFz8idbpJ7pcugbxysJ5UzKBJ3hO4LQEPJlW68ZcENpcvY= -> 403/non-pdf"
+    ],
+    "ua-lean-production-znu": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJ5_6GtJjnMIJLLOmsDwI6rRcIbwtwejYFKeXykuHU5iyrdbXSE3bIBPlZVsGPTVZa6Qf6yc_oNUsw4vKvDm82WNVX6mIQ2uIKFxaSaDnToryWyOQIMlcmRx4b5okdw95ehV_w_bqU_kzFmE66Aj4SKfSv3A== -> 403/non-pdf"
+    ],
+    "ua-lean-production-lnu": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERKLoHdwsB1CaKmlvRapQfPn7MsIsjiDqCW0utjfAzgy30Hv-Bz5sJBgFFyPlvqYUPcckPLomzxylhvQnwdeZZdOQkmsUD4nmF_lY9zL_dN9mcFPEDuH8lSeJ2ekM9EP7O8DudUSMqU2urE8eElMEsuj4= -> 403/non-pdf"
+    ],
+    "ua-lean-production-chmnu": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETGQG4mUqK-6pb9VGq9VhKMJyiATiHQU_RlAjfXX_MCBiV33ynDZdkcR2sby1lYYABt19rmgjE5gCNxwjDQZtMNlREMbPMAdvUpaqGEB286LqRAnirCH7L7Nj_Uv6_hKIvvBRF8vteVDL2fPB4oixU11tvzZRR72MuDCuLKQ-yOBuJZGnfpKXNSJQbGwb9Xo9nY_1M -> 403/non-pdf"
+    ],
+    "ua-lean-production-knuba": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY8FyVjQOghGuXvlFK4ykEUVzqCbnEOGgO6PhijmiCpzM2huiLPOR66s9lmX6S47YIfJ_3ogo3f033Yt56ZnZoYQBzjT4jNTSFBbelnBUAA-18XrNAjNyR8OY2x6EagyGJ3Ge1jSIMaCOKVh-tLqxmIaJofimAN7QXqK1QdxVf4VXz -> 403/non-pdf"
+    ],
+    "ua-lean-operations-khpi": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFU5N_YnypIGDWgasnphIO-My7ZW1iSUvyRSkX6CKdFwK80LJiH6tp6mKrBED6TUxjGLbret_yLIedOKsgPKuR8-aDifdeEVXhWES2bGLwPrCs93ZOdB4ys3bVqW_7ktneJ-XH3nx43fow_Tv4hLKijmxpLs-hAJTk7AADf2dVyG8JT6HsbegOlUPoE9OeEEYP86tK0oGnSh2Ar507mJZ8= -> 403/non-pdf"
+    ]
+  },
+  "dstu_status": {
+    "DSTU ISO 9001:2015": "partial: only a 7-page extract converted (dstu-iso-9001-2015-uk-extract); full 7MB scan at archive.sytenko.org.ua handle 123456789/3369 is image-only (no text layer, OCR not run); repository license unverified",
+    "DSTU ISO 9000:2015": "paywalled (official distribution: DP UkrNDNTs / https://budstandart.com)",
+    "DSTU ISO 19011": "paywalled (https://budstandart.com)",
+    "DSTU ISO 14001": "paywalled (https://budstandart.com)",
+    "DSTU ISO/IEC 27001": "paywalled (https://budstandart.com)",
+    "DSTU ISO 31000": "paywalled (https://budstandart.com)",
+    "DSTU ISO 10002 / 10005": "not found in open sources"
+  },
+  "total_pages": 6435,
+  "total_words": 2162318
+}

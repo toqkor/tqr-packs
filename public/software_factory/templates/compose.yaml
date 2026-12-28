@@ -1,0 +1,54 @@
+# Domain-agnostic reference Docker Compose template for TQR OS & isolated sandbox workers.
+services:
+  tqr-server:
+    build:
+      context: .
+      dockerfile: templates/Dockerfile
+    image: tqr-os:local
+    container_name: tqr-server
+    restart: unless-stopped
+    ports:
+      - "${TQR_BIND_HOST:-localhost}:${TQR_PORT:-8010}:8010"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - TQR_PROFILE=${TQR_PROFILE:-default}
+      - TQR_CAPABILITY_TOKEN=${TQR_CAPABILITY_TOKEN:-}
+      - XDG_CONFIG_HOME=/var/lib/tqr/config
+      - XDG_DATA_HOME=/var/lib/tqr/data
+      - XDG_STATE_HOME=/var/lib/tqr/state
+    volumes:
+      - tqr_config:/var/lib/tqr/config
+      - tqr_data:/var/lib/tqr/data
+      - tqr_state:/var/lib/tqr/state
+    mem_limit: 512m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8010/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  tqr-qa-worker:
+    build:
+      context: .
+      dockerfile: templates/Dockerfile
+    image: tqr-os:local
+    container_name: tqr-qa-worker
+    profiles: ["qa", "sandbox"]
+    command: ["tqr", "doctor", "--json"]
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - TQR_PROFILE=${TQR_PROFILE:-default}
+    volumes:
+      - tqr_config:/var/lib/tqr/config:ro
+      - tqr_data:/var/lib/tqr/data:ro
+      - tqr_state:/var/lib/tqr/state
+    mem_limit: 256m
+    cpus: 1.0
+    restart: "no"
+
+volumes:
+  tqr_config:
+  tqr_data:
+  tqr_state:

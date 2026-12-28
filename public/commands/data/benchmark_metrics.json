@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-12-03T08:24:03.130581+00:00",
+  "effectiveness": {
+    "passed": true,
+    "recurring_session_command_coverage": {
+      "total_atomic_events": 43461,
+      "recurring_atomic_events": 41935,
+      "unique_canonical_commands": 3123,
+      "indexed_commands_count": 1904,
+      "top_commands_atomic_events": 30550,
+      "indexed_session_atomic_events": 41935,
+      "indexed_recurring_atomic_events": 41935,
+      "atomic_event_coverage_ratio": 0.9649,
+      "total_atomic_event_coverage_ratio": 0.9649,
+      "recurring_atomic_event_coverage_ratio": 1.0,
+      "categories_covered": 10,
+      "category_coverage_ratio": 1.0
+    },
+    "context_compression": {
+      "raw_mining_stats_bytes": 2028337,
+      "compact_registry_summary_bytes": 1583,
+      "session_compression_ratio": 1281.32,
+      "quipu_vs_json": {
+        "json_pretty_chars": 5795,
+        "json_compact_chars": 3940,
+        "quipu_lax_chars": 3211,
+        "quipu_sealed_chars": 3367,
+        "est_json_pretty_tokens": 1448,
+        "est_quipu_lax_tokens": 802,
+        "savings_vs_pretty_json_pct": 44.59,
+        "savings_vs_compact_json_pct": 18.5,
+        "sealed_overhead_bytes": 156,
+        "roundtrip_exact": true
+      }
+    },
+    "retrieval": {
+      "intents_count": 25,
+      "iterations": 20,
+      "hits_at_5": 25,
+      "recall_at_5": 1.0,
+      "mrr": 0.9133,
+      "avg_ms": 3.8972,
+      "p95_ms": 5.7184,
+      "missed_intents": []
+    },
+    "failure_interception": {
+      "guard_cases_total": 13,
+      "guard_cases_intercepted": 13,
+      "interception_rate": 1.0,
+      "safe_cases_total": 10,
+      "false_positives": 0,
+      "false_positive_rate": 0.0,
+      "cli_sample_replay_caught": 17,
+      "cli_sample_replay_total": 18,
+      "historical_failure_weighted_rate": 0.5152,
+      "failures": []
+    },
+    "quipu_qloom_seal_law": {
+      "score": 1.0,
+      "passed": true,
+      "total_files": 9,
+      "valid_files": 9,
+      "invalid_files": 0,
+      "quipu_count": 2,
+      "qloom_count": 7,
+      "files": [
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/quipu/commands_atlas.quipu",
+          "kind": "quipu",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "quipu-46dffd25c8b5",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/quipu/commands_quarantine.quipu",
+          "kind": "quipu",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "quipu-1fdd924054c7",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/commands_router.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-a6f64938856c",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/01_env_harness_tdd.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-49f26f31d41f",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/02_editorial_corpus_editorial_docling.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-0da4248ca12a",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/03_mediawiki_portal_ops.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-47f7b0eb3fbf",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/04_okf_quipu_qloom_mcp.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-f831e7167642",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/05_git_containers_sysadmin.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-53cd5072b1d4",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        },
+        {
+          "path": "${TQR_PACKS_ROOT}/commands/qloom/weaves/06_quarantine_recovery.qloom",
+          "kind": "qloom",
+          "valid": true,
+          "verdict": "VERIFIED",
+          "knot": "qloom-958a7f182ea4",
+          "findings_count": 0,
+          "laws_checked_count": 10,
+          "findings": []
+        }
+      ]
+    },
+    "tqr_wovenness_10pt": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "breakdown": {
+        "1_session_mining_corpus": 1.0,
+        "2_canonical_10_categories": 1.0,
+        "3_retrieval_recall_at_5": 1.0,
+        "4_retrieval_latency_sla": 1.0,
+        "5_safety_guard_interception": 1.0,
+        "6_gate0_pretooluse_wired": 1.0,
+        "7_cli_subcommand_wired": 1.0,
+        "8_sdk_namespace_wired": 1.0,
+        "9_mcp_and_battery_wired": 1.0,
+        "10_quipu_qloom_seal_law": 1.0
+      }
+    }
+  },
+  "fast_lookup_speed": {
+    "verify_seals_fast_ok": true,
+    "verify_seals_fast_ms": 0.1411,
+    "trivial_gate_ms": 0.0014,
+    "trivial_gate_guard_ms": 0.0483,
+    "cold_fts5_ms": 1.3761,
+    "cold_fts5_p95_ms": 2.4604,
+    "warm_lru_ms": 0.2106,
+    "warm_lru_p95_ms": 0.303,
+    "prompt_100kb_ms": 4.4659,
+    "subprocess_cli_advise_ms": 76.13,
+    "subprocess_cli_hook_ms": 78.65,
+    "subprocess_cli_ms": 78.65
+  },
+  "meta_harness": {
+    "available": true,
+    "commands_domain": {
+      "status": "PASS",
+      "rules_tokens_approx": 0,
+      "rules_budget_max": 20000,
+      "oversized_skills_count": 0,
+      "oversized_skills": [],
+      "oversized_hooks_count": 0,
+      "oversized_hooks": [],
+      "findings": []
+    },
+    "commands_curator_skill": {
+      "status": "PASS",
+      "rules_tokens_approx": 0,
+      "rules_budget_max": 20000,
+      "oversized_skills_count": 0,
+      "oversized_skills": [],
+      "oversized_hooks_count": 0,
+      "oversized_hooks": [],
+      "findings": []
+    }
+  }
+}

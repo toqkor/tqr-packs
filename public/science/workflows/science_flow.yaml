@@ -1,0 +1,41 @@
+apiVersion: harness-pack/v1
+kind: PackWorkflow
+id: science_flow
+pack: science
+version: "2.0.0"
+description: Deterministic scientific rigor pipeline covering SCI-R001 refutation, VanderWeele E-values, active edition freshness, and TOST abstention classification.
+stages:
+  - id: hypothesis_intake
+    order: 1
+    action: capture_empirical_claim
+    description: Record hypothesis, falsification threshold, observable variable, and primary sources.
+  - id: falsifiability_gate
+    order: 2
+    action: science_verify
+    rule_id: SCI-R001
+    fail_closed: true
+    description: Verify explicit modus tollens refutation criteria and quarantine tautological claims.
+  - id: causal_evalue
+    order: 3
+    action: science_evalue
+    rule_id: SCI-R013
+    description: Compute VanderWeele E-value confounding bounds and check causal DAG prerequisites.
+  - id: edition_freshness
+    order: 4
+    action: check_scientific_edition
+    active_baselines:
+      - ICD-11
+      - DSM-5-TR
+      - PRISMA 2020
+      - CONSORT 2025
+    fail_closed: true
+    description: Quarantine documents citing superseded diagnostic or reporting standards.
+  - id: abstention_verdict
+    order: 5
+    action: evaluate_tost_and_abstention
+    states:
+      - VERIFIED
+      - UNVERIFIED
+      - QUARANTINED
+      - INCONCLUSIVE
+    description: Emit deterministic TOST equivalence metrics and final epistemic verdict.

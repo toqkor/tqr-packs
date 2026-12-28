@@ -1,0 +1,94 @@
+{
+  "sources": [
+    {
+      "id": "src-mincifry-2026",
+      "title": "Slovnyk terminiv u sferi shtuchnoho intelektu 2.0",
+      "publisher": "Ministerstvo tsyfrovoyi transformatsiyi Ukrayiny",
+      "year": 2026,
+      "lang": "uk",
+      "url": "https://storage.thedigital.gov.ua/files/9/39/18441baf603a192429ecac57b7076394.pdf",
+      "sha256": "f6b592bb8a7e51cdcf5b80600fbddd7b1185e8ef0e660872a08be0cde612592b"
+    },
+    {
+      "id": "src-mincifry-2024",
+      "title": "Slovnyk terminiv u sferi shtuchnoho intelektu (1-sha red.)",
+      "publisher": "Ministerstvo tsyfrovoyi transformatsiyi Ukrayiny / KhNURE",
+      "year": 2024,
+      "lang": "uk",
+      "url": "https://openarchive.nure.ua/bitstreams/013ce51a-18c1-4433-b8c9-9ebb3d86f3cb/download",
+      "sha256": "290eeb1722843216cac450bf90d1d0df9726478785b3e6ae11339c02f825e18b"
+    },
+    {
+      "id": "src-nist-100-3",
+      "title": "The Language of Trustworthy AI: An In-Depth Glossary of Terms",
+      "publisher": "NIST",
+      "year": 2023,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-3.pdf",
+      "sha256": "9a4d9b9bd3bf3727e2bd5043e35e5155d1e0ca402163cb34fde2ff745bf4828c"
+    },
+    {
+      "id": "src-nist-100-2",
+      "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+      "publisher": "NIST",
+      "year": 2025,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+      "sha256": "4811fb6ad73f9c9121843ab77e029b5adc6f2c86d33c2fc5b2099ef133847646"
+    },
+    {
+      "id": "src-nist-600-1",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "publisher": "NIST",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a"
+    },
+    {
+      "id": "src-owasp-llm-2025",
+      "title": "OWASP Top 10 for Large Language Model Applications v2025",
+      "publisher": "OWASP",
+      "year": 2025,
+      "lang": "en",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf",
+      "sha256": "d8596f2c6b3384081574d392619ee3e9065c4f86e5b1fed1bb56be78de2ce382"
+    },
+    {
+      "id": "src-arxiv-agentic-2026",
+      "title": "Agentic Artificial Intelligence (AI): Architectures, Taxonomies, and Evaluation of Large Language Model Agents",
+      "publisher": "arXiv",
+      "year": 2026,
+      "lang": "en",
+      "url": "https://arxiv.org/pdf/2601.12560",
+      "sha256": "afd746da626d5615691aeeb4248675269b00074cbdc58e2fcbc815d803fe0056"
+    },
+    {
+      "id": "src-eu-jrc-2022",
+      "title": "Glossary of human-centric artificial intelligence (EUR 31113 EN)",
+      "publisher": "European Commission Joint Research Centre (JRC)",
+      "year": 2022,
+      "lang": "en",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC129614/JRC129614_01.pdf",
+      "sha256": "6b1aeb3687b6d9559a41d19d4d14e3084734c811c3a3ef781edc1ca33c95a046"
+    },
+    {
+      "id": "src-oecd-2024",
+      "title": "Defining AI Incidents and Related Terms (OECD AI Papers No. 16)",
+      "publisher": "OECD",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/05/defining-ai-incidents-and-related-terms_88d089ec/d1a8d965-en.pdf",
+      "sha256": "9c46e00f1b3ff6de1aeb99564df9e57cc53b60db50e412c8048b213836af45e1"
+    },
+    {
+      "id": "src-eu-eprs-2025",
+      "title": "Digitalisation, artificial intelligence and algorithmic management in the workplace (with Glossary)",
+      "publisher": "European Parliamentary Research Service (EPRS)",
+      "year": 2025,
+      "lang": "en",
+      "url": "https://www.europarl.europa.eu/RegData/etudes/STUD/2025/774670/EPRS_STU(2025)774670_EN.pdf",
+      "sha256": "8237071051d76ff3e31e108534fbc9d027c82c34540f3bae8d2dd05abbeb116c"
+    }
+  ]
+}

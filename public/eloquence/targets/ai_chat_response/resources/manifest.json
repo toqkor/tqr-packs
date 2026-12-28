@@ -1,0 +1,28 @@
+{
+  "target": "ai_chat_response",
+  "resources": [
+    {
+      "filename": "federal_plain_language_guidelines.pdf",
+      "title": "Federal Plain Language Guidelines",
+      "author": "Plain Language Action and Information Network (PLAIN)",
+      "year": 2011,
+      "source_url": "https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf",
+      "pages": 118,
+      "bytes": 1665526,
+      "sha256": "8a3d4b07eec19e2dd5a850892deacec7c55cea9171ab883a93cd72afc9235ba6",
+      "notes": "Pre-AI plain language, inverted pyramid, active voice, and concise Q&A clarity standard."
+    },
+    {
+      "filename": "nasa_sp7084_technical_writing.pdf",
+      "title": "Grammar, Punctuation, and Capitalization: A Handbook for Technical Writers and Editors (NASA SP-7084)",
+      "author": "Mary K. McCaskill",
+      "year": 1990,
+      "source_url": "https://ntrs.nasa.gov/api/citations/19900017394/downloads/19900017394.pdf",
+      "pages": 115,
+      "bytes": 3958866,
+      "sha256": "7f01d4866851c45323875fdb7e51b5fd947a9ee56d8f3d40426a3aba33a13518",
+      "notes": "NASA Langley technical writing precision, clarity, and editorial mechanics."
+    }
+  ],
+  "updated_at": "2026-11-29T20:20:44Z"
+}

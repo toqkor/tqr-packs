@@ -1,0 +1,960 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/01-epistemic-falsification-and-causality.md",
+      "rules/02-experimental-design-and-statistical-power.md",
+      "rules/03-systematic-review-and-evidence-synthesis.md",
+      "rules/04-cognitive-bias-and-psychometric-validity.md",
+      "rules/05-historiography-ego-documents-and-archival-criticism.md",
+      "rules/06-data-provenance-reproducibility-and-peer-review.md",
+      "rules/07-prosopography-legal-and-terminology-hygiene.md",
+      "rules/08-ai4science-fair4rs-and-multiverse-reproducibility.md",
+      "rules/README.md",
+      "rules/science-governance.md",
+      "rules/science_rules_catalog.json"
+    ],
+    "skills": [
+      "skills/cognitive-behavioral-psychology/SKILL.md",
+      "skills/legal-political-historiography/SKILL.md",
+      "skills/science-research-architect/SKILL.md",
+      "skills/science/SKILL.md"
+    ],
+    "workflows": [
+      "workflows/README.md",
+      "workflows/causal_and_experimental_audit_workflow.md",
+      "workflows/prosopographical_and_legal_source_workflow.md",
+      "workflows/science_discovery_and_synthesis.qloom",
+      "workflows/science_flow.yaml",
+      "workflows/scientific_literature_synthesis_workflow.md"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "science",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_data_vaults",
+    "register_evolution_policies",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 4,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1 domain pack for scientific rigor and causal verification.",
+      "exports": [
+        "CURATED_EVOLUTION_AXIOMS",
+        "EVOLUTION_MODELS_CATALOG",
+        "INQUIRY_STAGES",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "InquiryEditionAndFreshnessGuard",
+        "SciencePackPlugin",
+        "ScientificEditionAndFreshnessGuard",
+        "ScientificInquiryFSM",
+        "check_falsifiability",
+        "check_scientific_edition",
+        "compute_ashby_variety_balance",
+        "compute_epistasis_landscape",
+        "compute_ess_signaling_game",
+        "compute_evalue",
+        "compute_fisher_geometric_model",
+        "compute_may_ecosystem_stability",
+        "create_plugin",
+        "evaluate_ecosystem_evolution_policy",
+        "evaluate_tost_and_abstention",
+        "query_evolutionary_corpus",
+        "query_science_vault",
+        "run_evolution_model"
+      ],
+      "functions": [],
+      "module": "tqr_domain_science",
+      "rel_path": "src/tqr_domain_science/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "CURATED_EVOLUTION_AXIOMS",
+        "EVOLUTION_MODELS_CATALOG",
+        "__all__"
+      ],
+      "docstring": "Pure-stdlib quantitative models for evolutionary genetics, ethology, and cybernetics.",
+      "exports": [
+        "CURATED_EVOLUTION_AXIOMS",
+        "EVOLUTION_MODELS_CATALOG",
+        "compute_ashby_variety_balance",
+        "compute_epistasis_landscape",
+        "compute_ess_signaling_game",
+        "compute_fisher_geometric_model",
+        "compute_may_ecosystem_stability",
+        "evaluate_ecosystem_evolution_policy",
+        "query_evolutionary_corpus",
+        "run_evolution_model"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "mutation_radius",
+              "type": "float"
+            },
+            {
+              "name": "pleiotropy_dims",
+              "type": "int"
+            },
+            {
+              "name": "distance_to_optimum",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute Fisher (1930) geometric model adaptation probability and safe step radius.",
+          "is_async": false,
+          "name": "compute_fisher_geometric_model",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "w_00",
+              "type": "float"
+            },
+            {
+              "name": "w_10",
+              "type": "float"
+            },
+            {
+              "name": "w_01",
+              "type": "float"
+            },
+            {
+              "name": "w_11",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute additive, multiplicative, sign, reciprocal sign epistasis, and synthetic lethality.",
+          "is_async": false,
+          "name": "compute_epistasis_landscape",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "benefit_v",
+              "type": "float"
+            },
+            {
+              "name": "conflict_cost_c",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute Maynard Smith & Price (1973) Hawk-Dove and Bourgeois ritualized signaling ESS.",
+          "is_async": false,
+          "name": "compute_ess_signaling_game",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "num_species",
+              "type": "int"
+            },
+            {
+              "name": "connectance",
+              "type": "float"
+            },
+            {
+              "name": "interaction_sd",
+              "type": "float"
+            },
+            {
+              "name": "self_damping",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute Robert May (1972) Jacobian stability criterion s * sqrt(N * C) < d.",
+          "is_async": false,
+          "name": "compute_may_ecosystem_stability",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "regulator_states",
+              "type": "int"
+            },
+            {
+              "name": "disturbance_states",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute W. Ross Ashby (1956) Law of Requisite Variety balance in bits and ratio.",
+          "is_async": false,
+          "name": "compute_ashby_variety_balance",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "topic",
+              "type": "str"
+            },
+            {
+              "name": "indexes_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query read-only public FTS5 libraries with clean fallback to curated scientific axioms.",
+          "is_async": false,
+          "name": "query_evolutionary_corpus",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "context",
+              "type": "dict[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate Fisher survival, Robert May stability, and Ashby variety on ecosystem telemetry.",
+          "is_async": false,
+          "name": "evaluate_ecosystem_evolution_policy",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "model",
+              "type": "str"
+            },
+            {
+              "name": "params",
+              "type": "dict[str, Any] | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Dispatch quantitative evolutionary model execution by model name.",
+          "is_async": false,
+          "name": "run_evolution_model",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_science.evolution_models",
+      "rel_path": "src/tqr_domain_science/evolution_models.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "_BaseEditionGuard"
+          ],
+          "decorators": [],
+          "docstring": "Edition freshness guard extended with RO XDG science_library_fts.db lookup.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "fts_db_path",
+                  "type": "Path | str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "limit",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "query_library",
+              "returns": "list[dict[str, str]]"
+            }
+          ],
+          "name": "ScientificEditionAndFreshnessGuard"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(slots=True)"
+          ],
+          "docstring": "7-stage falsifiable scientific inquiry FSM enforcing SCI-R001, PRISMA 2020, Pearl DAG/E-value, CONSORT 2025/TOST, and RO-Crate 1.2/FAIR4RS.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "current_stage",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "completed",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "observation",
+                  "type": "str"
+                },
+                {
+                  "name": "prisma_2020_screened",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 1 (OBSERVE): record empirical observation and PRISMA 2020 screening count.",
+              "is_async": false,
+              "name": "observe",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "hypothesis",
+                  "type": "str"
+                },
+                {
+                  "name": "falsifier",
+                  "type": "str"
+                },
+                {
+                  "name": "observable",
+                  "type": "str"
+                },
+                {
+                  "name": "threshold",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 2 (HYPOTHESIZE): enforce SCI-R001 explicit Popperian falsifiability.",
+              "is_async": false,
+              "name": "hypothesize",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "protocol",
+                  "type": "str"
+                },
+                {
+                  "name": "alpha",
+                  "type": "float"
+                },
+                {
+                  "name": "power",
+                  "type": "float"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 3 (DESIGN): lock pre-registered protocol, alpha, and statistical power.",
+              "is_async": false,
+              "name": "design",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "exposure",
+                  "type": "str"
+                },
+                {
+                  "name": "outcome",
+                  "type": "str"
+                },
+                {
+                  "name": "adjustment_set",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "colliders_conditioned",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "rr",
+                  "type": "float"
+                },
+                {
+                  "name": "ci_low",
+                  "type": "float | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 4 (IDENTIFY): enforce Pearl Causal DAG backdoor/no-collider check and E-value.",
+              "is_async": false,
+              "name": "identify",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "diff",
+                  "type": "float"
+                },
+                {
+                  "name": "se",
+                  "type": "float"
+                },
+                {
+                  "name": "lower_bound",
+                  "type": "float"
+                },
+                {
+                  "name": "upper_bound",
+                  "type": "float"
+                },
+                {
+                  "name": "alpha",
+                  "type": "float"
+                },
+                {
+                  "name": "primary_sources",
+                  "type": "int"
+                },
+                {
+                  "name": "contradictory_sources",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 5 (TEST): run TOST equivalence and 4-state abstention classification.",
+              "is_async": false,
+              "name": "test",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 6 (ABSTAIN_OR_ACCEPT): emit final 4-state epistemic verdict from TEST stage.",
+              "is_async": false,
+              "name": "abstain_or_accept",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "ro_crate_version",
+                  "type": "str"
+                },
+                {
+                  "name": "fair4rs",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Stage 7 (ARCHIVE): seal RO-Crate 1.2 and FAIR4RS reproducibility metadata.",
+              "is_async": false,
+              "name": "archive",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ScientificInquiryFSM"
+        }
+      ],
+      "constants": [
+        "INQUIRY_STAGES"
+      ],
+      "docstring": "Clean-room 7-stage falsifiable ScientificInquiryFSM and RO XDG science_library_fts.db guard.",
+      "exports": [],
+      "functions": [],
+      "module": "tqr_domain_science.inquiry_fsm",
+      "rel_path": "src/tqr_domain_science/inquiry_fsm.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single active or superseded scientific taxonomy or reporting standard.",
+          "methods": [],
+          "name": "ScientificEditionRule"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Guard enforcing active ICD-11, DSM-5-TR, PRISMA 2020, and CONSORT 2025 baselines.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Scan text or standard name for active vs superseded scientific editions.",
+              "is_async": false,
+              "name": "check",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ScientificEditionAndFreshnessGuard"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin exposing scientific CLI, MCP tools, HTTP routes, and assets.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the `science` CLI subcommand tree onto the root microkernel parser.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose science_verify and science_evalue MCP tools.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Return FastAPI router mounted under /api/v1/packs/science/*.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the Scientific Epistemology Workbench tab.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare read-only FTS5 data vault for science_library_fts.",
+              "is_async": false,
+              "name": "register_data_vaults",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the dynamic Science wing and canonical 8-field public Palace tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare pack host skills, rules, and workflows within the 8000-char ceiling.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare Open Factory Spec line metadata for the science pack.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare the science_flow verification pipeline.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the Fisher-May-Ashby evolutionary stability policy hook.",
+              "is_async": false,
+              "name": "register_evolution_policies",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "SciencePackPlugin"
+        }
+      ],
+      "constants": [
+        "ABSTENTION_STATES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION"
+      ],
+      "docstring": "Self-contained harness-pack/v1 plugin for scientific epistemology and causality.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        },
+        {
+          "args": [
+            {
+              "name": "hypothesis",
+              "type": "str"
+            },
+            {
+              "name": "falsifier",
+              "type": "str"
+            },
+            {
+              "name": "observable",
+              "type": "str"
+            },
+            {
+              "name": "threshold",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Enforce Popperian SCI-R001 refutation criteria for empirical hypotheses.",
+          "is_async": false,
+          "name": "check_falsifiability",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "rr",
+              "type": "float"
+            },
+            {
+              "name": "ci_low",
+              "type": "float | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute VanderWeele E-value for unmeasured confounding sensitivity.",
+          "is_async": false,
+          "name": "compute_evalue",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run ScientificEditionAndFreshnessGuard against text or citation labels.",
+          "is_async": false,
+          "name": "check_scientific_edition",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "diff",
+              "type": "float"
+            },
+            {
+              "name": "se",
+              "type": "float"
+            },
+            {
+              "name": "lower_bound",
+              "type": "float"
+            },
+            {
+              "name": "upper_bound",
+              "type": "float"
+            },
+            {
+              "name": "alpha",
+              "type": "float"
+            },
+            {
+              "name": "primary_sources",
+              "type": "int"
+            },
+            {
+              "name": "contradictory_sources",
+              "type": "int"
+            },
+            {
+              "name": "edition_valid",
+              "type": "bool"
+            },
+            {
+              "name": "falsifiable",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run Two One-Sided Tests (TOST) equivalence and 4-state epistemic classification.",
+          "is_async": false,
+          "name": "evaluate_tost_and_abstention",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            },
+            {
+              "name": "legacy_root",
+              "type": "Path | None"
+            },
+            {
+              "name": "indexes_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "config",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query the read-only science_library_fts index via VaultMountService with safe fallback.",
+          "is_async": false,
+          "name": "query_science_vault",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return a fresh SciencePackPlugin instance.",
+          "is_async": false,
+          "name": "create_plugin",
+          "returns": "SciencePackPlugin"
+        }
+      ],
+      "module": "tqr_domain_science.plugin",
+      "rel_path": "src/tqr_domain_science/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Public scientific rigor pack delivering Popperian SCI-R001 refutation checks, VanderWeele E-values, active edition freshness guards, and TOST abstention classification.",
+    "entry_module": "tqr_domain_science.plugin:SciencePackPlugin",
+    "manifest_sha256": "11ed7fe447ac73af16eb1ad47c65d87b8ea7079ef46b2821c79d7b007e670d12",
+    "max_hook_chars": 8000,
+    "name": "science",
+    "plugin_class": "SciencePackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.3.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "science": "tqr_domain_science.plugin:SciencePackPlugin"
+      }
+    },
+    "name": "tqr-domain-science",
+    "requires_python": ">=3.11",
+    "version": "2.3.0"
+  },
+  "schema_version": "2.3.0"
+}

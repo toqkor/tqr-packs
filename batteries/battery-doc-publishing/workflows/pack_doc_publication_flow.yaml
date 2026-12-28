@@ -1,0 +1,49 @@
+id: battery_doc_publication_flow
+version: "2.0.0"
+protocol: harness-pack/v1.1
+kind: WorkflowFormula
+description: >-
+  Deterministic documentation publication pipeline enforcing Diataxis quadrant
+  isolation, dialectical ADR rubric completeness, ASD-STE100 procedural prose
+  clarity, Gate-0 hygiene, and publication receipts.
+owner_battery: battery-doc-publishing
+fail_closed: true
+max_hook_chars: 8000
+waves:
+  - id: wave-1-classify
+    depends_on: []
+    read_set:
+      - README.md
+      - SKILL.md
+      - docs/
+    write_set:
+      - reports/diataxis.json
+    gate: classify_diataxis_register
+  - id: wave-2-lint
+    depends_on:
+      - wave-1-classify
+    read_set:
+      - README.md
+      - SKILL.md
+      - docs/
+    write_set:
+      - reports/ste100_lint.json
+    gate: lint_technical_prose
+  - id: wave-3-adr-rubric
+    depends_on:
+      - wave-2-lint
+    read_set:
+      - docs/
+    write_set:
+      - reports/adr_rubric.json
+    gate: check_adr_rubric
+  - id: wave-4-publish-gate
+    depends_on:
+      - wave-3-adr-rubric
+    read_set:
+      - reports/diataxis.json
+      - reports/ste100_lint.json
+      - reports/adr_rubric.json
+    write_set:
+      - reports/doc_publication_receipt.json
+    gate: gate0_and_publish_audit

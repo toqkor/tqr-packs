@@ -1,0 +1,39 @@
+{
+  "target": "article",
+  "resources": [
+    {
+      "filename": "mensh_kording_ten_simple_rules_structuring_papers_2017.pdf",
+      "title": "Ten Simple Rules for Structuring Papers",
+      "author": "Brett Mensh, Konrad Kording",
+      "year": 2017,
+      "source_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1005619&type=printable",
+      "pages": 9,
+      "bytes": 1053975,
+      "sha256": "f02a2c14c630369f2058403a448f94e7aaeafb3c1cc681c9d6862812590b7b6c",
+      "notes": "PLOS Computational Biology guide to Context-Content-Conclusion structure and title/abstract craft."
+    },
+    {
+      "filename": "orwell_politics_and_the_english_language_1946.pdf",
+      "title": "Politics and the English Language",
+      "author": "George Orwell",
+      "year": 1946,
+      "source_url": "https://faculty.washington.edu/rsoder/EDLPS579/HonorsOrwellPoliticsEnglishLanguage.pdf",
+      "pages": 14,
+      "bytes": 423444,
+      "sha256": "ab9dc085f1dbb0a64e8cfc7a0864ae9a3a99155d01cfb523974a8938a56121ac",
+      "notes": "Classic 1946 essay establishing six rules against stale metaphors, pretentious diction, and meaningless words."
+    },
+    {
+      "filename": "weinberger_evans_allesina_empirical_rules_writing_science_2015.pdf",
+      "title": "Ten Simple (Empirical) Rules for Writing Science",
+      "author": "Cody J. Weinberger, James A. Evans, Stefano Allesina",
+      "year": 2015,
+      "source_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004205&type=printable",
+      "pages": 6,
+      "bytes": 297165,
+      "sha256": "3cad32ae3872f923d098d66a5f4fc7a37f52af02cac14fa5c4e2a964484eef02",
+      "notes": "Empirical analysis of 1M+ abstracts testing readability, length, and citation impact."
+    }
+  ],
+  "updated_at": "2026-11-29T20:21:33Z"
+}

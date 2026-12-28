@@ -1,0 +1,44 @@
+apiVersion: harness-pack/v1.1
+kind: PackWorkflow
+id: software_factory_pack_conveyor
+pack: software_factory
+version: "2.0.0"
+description: Domain-agnostic 7-stage ofs/v1 conveyor with AndonQuarantine, EvidenceBundle sealing, and fail-closed 4-surface egress gating.
+stages:
+  - id: intake
+    order: 1
+    action: validate_pack_manifest
+    description: Confirm harness-pack/v1 manifest schema and write-set boundaries.
+  - id: spec
+    order: 2
+    action: validate_ofs_spec
+    description: Validate repo-native factory.yaml and tier release policy.
+  - id: qloom-wave
+    order: 3
+    action: coordinate_elastic_pod
+    fail_closed: true
+    description: Schedule Kahn topological waves and enforce Bernstein write-set disjointness.
+  - id: implement
+    order: 4
+    action: build_isolated_slice
+    description: Execute disjoint build slices inside isolated worktrees.
+  - id: holdout-qa
+    order: 5
+    action: run_holdout_verification
+    fail_closed: true
+    description: Run independent tests, linting, strict typing, and Orbit drift verification.
+  - id: doc-publish
+    order: 6
+    action: audit_documentation_gates
+    fail_closed: true
+    description: Verify active-voice English Eloquence threshold and Gate-0 compliance.
+  - id: release
+    order: 7
+    action: factory_egress_gate
+    surfaces:
+      - allowlist
+      - secrets
+      - clean_room
+      - docs_receipt
+    fail_closed: true
+    description: Enforce 4-surface egress gate, emit EvidenceBundle, and seal release metadata.

@@ -1,0 +1,788 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/02-forensic-oratory-cross-examination-and-speeches.md",
+      "rules/03-formal-logic-proofs-and-debate-protocol.md",
+      "rules/04-storytelling-dramaturgy-and-keynote-arcs.md",
+      "rules/05-negotiation-tactical-empathy-and-dialogue.md",
+      "rules/06-scientific-copywriting-and-awareness-stages.md",
+      "rules/07-visual-rhetoric-assertion-evidence-and-slides.md",
+      "rules/08-prose-mechanics-cohesion-and-cadence.md",
+      "rules/10-anti-ai-slop-and-synthetic-prose-firewall.md",
+      "rules/11-ars-memoriae-pronuntiatio-and-delivery.md",
+      "rules/12-academic-editorial-and-controlled-technical-prose.md",
+      "rules/13-storytelling-dramaturgy-and-narrative-conflict.md",
+      "rules/14-plain-language-iso24495-and-faceted-ia.md",
+      "rules/_index.md",
+      "rules/eloquence-governance.md",
+      "rules/eloquence_rules_catalog.json",
+      "rules/living-speech-and-persuasion.md"
+    ],
+    "skills": [
+      "skills/eloquence-academic-editorial/SKILL.md",
+      "skills/eloquence-architect/SKILL.md",
+      "skills/eloquence-architect/references/eloquence-architect-deep-reference.md",
+      "skills/eloquence-discourse-and-text-expertise/SKILL.md",
+      "skills/eloquence-discourse-and-text-expertise/references/forensic-linguistics-checklist.md",
+      "skills/eloquence-executive-memo/SKILL.md",
+      "skills/eloquence-forensic-debate/SKILL.md",
+      "skills/eloquence-methodology/SKILL.md",
+      "skills/eloquence-negotiation-dialogue/SKILL.md",
+      "skills/eloquence-persuasive-copy/SKILL.md",
+      "skills/eloquence-plain-language-ia/SKILL.md",
+      "skills/eloquence-plain-language-ia/references/iso24495-and-7facet-ia.md",
+      "skills/eloquence-scientific-manuscript/SKILL.md",
+      "skills/eloquence-story-keynote/SKILL.md",
+      "skills/eloquence-storytelling-dramaturgy/SKILL.md",
+      "skills/eloquence-storytelling-dramaturgy/references/dramaturgy-frameworks.md",
+      "skills/eloquence-voice-ghostwriter/SKILL.md",
+      "skills/eloquence/SKILL.md",
+      "skills/human-prose-craft/SKILL.md",
+      "skills/human-prose-craft/references/bilingual_anti_ai_slop_matrix.md",
+      "skills/response-craft-composer/SKILL.md",
+      "skills/response-craft-composer/references/archetype-templates.md"
+    ],
+    "workflows": [
+      "workflows/README.md",
+      "workflows/eloquence_flow.yaml",
+      "workflows/forensic_argument_and_text_expertise_workflow.md",
+      "workflows/inbound_executive_storytelling_funnel.md",
+      "workflows/longform_storytelling_and_speech_pipeline.md",
+      "workflows/parliamentary_ideation_story_crucible_workflow.md"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "eloquence",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_data_vaults",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 3,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1 domain pack for prose auditing and ASD-STE100 clarity.",
+      "exports": [
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "EditionAndFreshnessGuard",
+        "EloquencePackPlugin",
+        "ImagoAgens",
+        "Locus",
+        "MemoryPalace",
+        "MnemonicPalaceEngine",
+        "analyze_williams_cohesion_and_passive",
+        "audit_eloquence",
+        "audit_eloquence_with_bridge",
+        "calibrate_rhetoric_7axis",
+        "classify_diataxis_register",
+        "emit_quipu_receipt",
+        "encode_imago_agens",
+        "lint_anti_slop_21",
+        "probe_eloquence_bridges",
+        "query_eloquence_vault",
+        "score_ste100_clarity",
+        "walk_speech_cadence"
+      ],
+      "functions": [],
+      "module": "tqr_domain_eloquence",
+      "rel_path": "src/tqr_domain_eloquence/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Vivid active-image mnemonic encoding (Imagines Agentes) bound to a concept.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ImagoAgens"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single spatial station inside a MemoryPalace route.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "Locus"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(slots=True)"
+          ],
+          "docstring": "Ordered architectural route of loci for structured speech or technical recall.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "room",
+                  "type": "str"
+                },
+                {
+                  "name": "landmark",
+                  "type": "str"
+                },
+                {
+                  "name": "imago",
+                  "type": "ImagoAgens"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "place_locus",
+              "returns": "Locus"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "walk",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MemoryPalace"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Read-only XDG FTS5 eloquence library guard and edition freshness checker.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "fts_db_path",
+                  "type": "Path | str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "check_editions",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "limit",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "query_library",
+              "returns": "list[dict[str, str]]"
+            }
+          ],
+          "name": "EditionAndFreshnessGuard"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "High-level facade combining MemoryPalace, cadence walking, 7-axis calibration, and freshness guard.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "fts_db_path",
+                  "type": "Path | str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "name",
+                  "type": "str"
+                },
+                {
+                  "name": "points",
+                  "type": "list[tuple[str, str, str]]"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "build_palace",
+              "returns": "MemoryPalace"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "analyze_speech",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "MnemonicPalaceEngine"
+        }
+      ],
+      "constants": [
+        "SUPERSEDED_RHETORIC_EDITIONS",
+        "TRANSITION_MARKERS"
+      ],
+      "docstring": "Clean-room Mnemonic Palace Engine: Method of Loci, Imagines Agentes, cadence walker, 7-axis rhetoric calibrator, and EditionAndFreshnessGuard.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "concept",
+              "type": "str"
+            },
+            {
+              "name": "verb",
+              "type": "str"
+            },
+            {
+              "name": "hook",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Construct a vivid, concrete, action-oriented Imago Agens for a concept.",
+          "is_async": false,
+          "name": "encode_imago_agens",
+          "returns": "ImagoAgens"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Analyze sentence-by-sentence speech-thread cadence, variance, and transition density.",
+          "is_async": false,
+          "name": "walk_speech_cadence",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Score prose along 7 rhetorical axes: clarity, cohesion, cadence, ethos, logos, pathos, conciseness.",
+          "is_async": false,
+          "name": "calibrate_rhetoric_7axis",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_eloquence.mnemonic_palace_engine",
+      "rel_path": "src/tqr_domain_eloquence/mnemonic_palace_engine.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin for prose auditing, ASD-STE100 clarity, and publication workflows.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the `eloquence` CLI subcommand (`audit`, `ste100`, `--json`).",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose eloquence_audit and eloquence_ste100 over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Mount /api/v1/packs/eloquence/{status,audit,ste100}.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Eloquence Workbench UI tab descriptor.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare read-only FTS5 data vault for eloquence_library_fts.",
+              "is_async": false,
+              "name": "register_data_vaults",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the eloquence wing and canonical 8-field public Palace tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host IDE skills, governance rules, and workflows.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register eloquence_doc_publication_flow workflow descriptor.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "EloquencePackPlugin"
+        }
+      ],
+      "constants": [
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "__all__"
+      ],
+      "docstring": "Self-contained harness-pack/v1 plugin for prose auditing and ASD-STE100 scoring.",
+      "exports": [
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "EloquencePackPlugin",
+        "analyze_williams_cohesion_and_passive",
+        "audit_eloquence",
+        "audit_eloquence_with_bridge",
+        "classify_diataxis_register",
+        "emit_quipu_receipt",
+        "lint_anti_slop_21",
+        "probe_eloquence_bridges",
+        "query_eloquence_vault",
+        "score_ste100_clarity"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        },
+        {
+          "args": [
+            {
+              "name": "subject",
+              "type": "str"
+            },
+            {
+              "name": "payload",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Emit a deterministic SHA-256 QUIPU receipt over a canonical JSON payload.",
+          "is_async": false,
+          "name": "emit_quipu_receipt",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Classify Markdown or prose strictly into one of the four Diataxis quadrants.",
+          "is_async": false,
+          "name": "classify_diataxis_register",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Measure Williams adjacent-sentence topic overlap and detect passive voice.",
+          "is_async": false,
+          "name": "analyze_williams_cohesion_and_passive",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Scan text against 21 anti-AI-slop categories and count em-dashes.",
+          "is_async": false,
+          "name": "lint_anti_slop_21",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate ASD-STE100 sentence length, active voice, and approved technical verbs.",
+          "is_async": false,
+          "name": "score_ste100_clarity",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run complete Eloquence audit uniting Diataxis, Williams, 21-category slop, and STE-100.",
+          "is_async": false,
+          "name": "audit_eloquence",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            },
+            {
+              "name": "legacy_root",
+              "type": "Path | None"
+            },
+            {
+              "name": "indexes_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "config",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query the read-only eloquence_library_fts index via VaultMountService with fallback.",
+          "is_async": false,
+          "name": "query_eloquence_vault",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Probe optional eloquence_engine and rostra sibling packages with stdlib fallback.",
+          "is_async": false,
+          "name": "probe_eloquence_bridges",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            },
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run Eloquence audit, optionally delegating through tqr.bridges.siblings.",
+          "is_async": false,
+          "name": "audit_eloquence_with_bridge",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_eloquence.plugin",
+      "rel_path": "src/tqr_domain_eloquence/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Diataxis register classifier, Williams cohesion and passive-voice detector, 21-category anti-AI-slop and em-dash linter, ASD-STE100 scorer, and QUIPU receipt emitter.",
+    "entry_module": "tqr_domain_eloquence.plugin:EloquencePackPlugin",
+    "manifest_sha256": "76239c3dd6a6c2972f73a0fa2ae96e790656f33ea2a32232e34cf98f0e078692",
+    "max_hook_chars": 8000,
+    "name": "eloquence",
+    "plugin_class": "EloquencePackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.3.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "eloquence": "tqr_domain_eloquence.plugin:EloquencePackPlugin"
+      }
+    },
+    "name": "tqr-domain-eloquence",
+    "requires_python": ">=3.11",
+    "version": "2.3.0"
+  },
+  "schema_version": "2.3.0"
+}

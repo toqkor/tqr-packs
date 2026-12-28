@@ -1,0 +1,25 @@
+name: directives_flow
+version: "2.5.0"
+protocol: harness-pack/v1.1
+pack: directives
+description: Look up typed control directives, transduce verbose text into @@TOKEN frames, verify FSM replies, and check hook budgets.
+stages:
+  - id: lookup
+    order: 1
+    action: directives_lookup
+    outputs:
+      - entries
+  - id: transduce
+    order: 2
+    action: directives_transduce
+    outputs:
+      - wire_text
+      - token_savings_pct
+  - id: verify
+    order: 3
+    action: directives_verify
+    gates:
+      - valid_wire_syntax
+      - valid_typed_slots
+      - idempotent_normalization
+      - within_hook_budget

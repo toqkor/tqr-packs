@@ -1,0 +1,262 @@
+~= QUIPU/2.0 id="commands.quarantine.v2" mode=sealed tier=working tag="tqr-commands-quarantine" parent="none" hub="tqr-commands"
+
+quarantine_summary: @table(pattern_id:str, anchor_id:str, risk_class:str, occurrences:int, sessions_count:int, fail_count:int, canonical_replacement_id:str) ^count=17 ^sum(occurrences)=11243 ^sum(sessions_count)=1016 ^sum(fail_count)=3453 {
+  "SANDBOX_READONLY_OR_MISSING_CONDA" | "quar_sandbox_readonly_or_missing_conda" | "ENV_SANDBOX_FAILURE" | 551 | 168 | 551 | "cmd_gemini_env_python_scratch_script"
+  "INLINE_PYTHON_MULTILINE_GATE0" | "quar_inline_python_multiline_gate0" | "GATE0_POLICY_VIOLATION" | 6052 | 155 | 609 | "cmd_gemini_env_python_scratch_script"
+  "CONDA_CP314_ABI_CONFLICT" | "quar_conda_cp314_abi_conflict" | "ABI_COMPATIBILITY_FAILURE" | 60 | 18 | 31 | "cmd_pip"
+  "BARE_USR_BIN_PYTHON" | "quar_bare_usr_bin_python" | "WRONG_INTERPRETER" | 227 | 13 | 24 | "cmd_gemini_env_python_target"
+  "HTTP_403_MISSING_UA_HEADERS" | "quar_http_403_missing_ua_headers" | "ANTI_BOT_HTTP_403" | 260 | 62 | 260 | "cmd_curl_s_target_url"
+  "PORTAL_WIKI_PREFIX_404" | "quar_portal_wiki_prefix_404" | "CANONICAL_ROUTE_VIOLATION" | 99 | 33 | 86 | "cmd_gemini_env_python_scripts_publish_article_py"
+  "MNT_C_DISK_EXHAUSTION" | "quar_mnt_c_disk_exhaustion" | "STORAGE_EXHAUSTION" | 1385 | 74 | 115 | "cmd_du_target"
+  "RAW_DOCX_XML_CORRUPTION" | "quar_raw_docx_xml_corruption" | "DOCUMENT_CORRUPTION" | 131 | 10 | 9 | "cmd_gemini_env_python_m_editorial_corpus_merge_docs_docx"
+  "SHELL_TRUE_OR_HEREDOC_INJECTION" | "quar_shell_true_or_heredoc_injection" | "CWE78_COMMAND_INJECTION" | 633 | 51 | 76 | "cmd_gemini_env_python_scratch_script"
+  "PROD_SSH_SUDO_MUTATION" | "quar_prod_ssh_sudo_mutation" | "REMOTE_MUTATION_VIOLATION" | 66 | 18 | 14 | "cmd_gemini_env_python_scripts_publish_article_py"
+  "QLOOM_OVER_8000B_CEILING" | "quar_qloom_over_8000b_ceiling" | "WIRE_CEILING_BREACH" | 53 | 25 | 18 | "cmd_gemini_env_python_ai_scripts_hook_guard_py"
+  "MYSQL_RAW_NEWLINE_CORRUPTION" | "quar_mysql_raw_newline_corruption" | "DATA_ENCODING_CORRUPTION" | 22 | 4 | 0 | "cmd_docker_exec_editorial_corpus_mw_db"
+  "DESTRUCTIVE_GIT_RESET" | "quar_destructive_git_reset" | "VCS_DATA_LOSS_RISK" | 48 | 2 | 4 | "cmd_git_status"
+  "MISSING_MODULE_OR_PYTHONPATH" | "quar_missing_module_or_pythonpath" | "ENV_IMPORT_ERROR" | 360 | 102 | 360 | "cmd_env_target"
+  "COMMAND_TIMEOUT_EXCEEDED" | "quar_command_timeout_exceeded" | "CWE400_UNBOUNDED_WAIT" | 60 | 20 | 60 | "cmd_rg_n_target"
+  "MISSING_FILE_OR_BAD_PATH" | "quar_missing_file_or_bad_path" | "STAGE0_ENOENT_ERROR" | 1106 | 217 | 1106 | "cmd_ls_la_target"
+  "PERMISSION_DENIED_ACCESS" | "quar_permission_denied_access" | "EACCES_BOUNDARY_ERROR" | 130 | 44 | 130 | "cmd_chmod_target"
+}
+quarantine: {
+  sandbox_readonly_or_missing_conda &quar_sandbox_readonly_or_missing_conda ~S ~V @T3 @D: {
+    bad_pattern: "SANDBOX_READONLY_OR_MISSING_CONDA"
+    risk_class: "ENV_SANDBOX_FAILURE"
+    gate0_or_cwe: "Gate 0 Rule 2 (environment.md: BypassSandbox=true for gemini-env)"
+    fail_count: 551
+    sessions_count: 168
+    occurrences: 551
+    context_uk: "Zapusk conda/gemini-env abo zapys poza robochoyu oblastyu z BypassSandbox=False."
+    failure_cause_uk: "Pisochnytsya blokuye dostup do ~/.conda/miniconda3 abo do zovnishnikh katalohiv (.ai, brain)."
+    canonical_replacement_id: "cmd_gemini_env_python_scratch_script"
+    canonical_cmd: "gemini-env-python <SCRATCH_SCRIPT> [BypassSandbox=True]"
+    tags: [
+      "quarantine",
+      "env_sandbox_failure",
+      "sandbox_readonly_or_missing_conda"
+    ]
+  }
+  inline_python_multiline_gate0 &quar_inline_python_multiline_gate0 ~S ~V @T3 @D: {
+    bad_pattern: "INLINE_PYTHON_MULTILINE_GATE0"
+    risk_class: "GATE0_POLICY_VIOLATION"
+    gate0_or_cwe: "Gate 0 Rule 10 (Zero Inline Python)"
+    fail_count: 609
+    sessions_count: 155
+    occurrences: 6052
+    context_uk: "Peredacha bahatoryadkovoho Python-kodu abo regex cherez praporets -c."
+    failure_cause_uk: "Porushennya Gate 0 Rule 10 (Zero Inline Python); problemy ekranuvannya lapok u bash sprychynyayut syntaksychni zboyi."
+    canonical_replacement_id: "cmd_gemini_env_python_scratch_script"
+    canonical_cmd: "Write scratch/<script>.py via write_file and execute with gemini-env-python"
+    tags: [
+      "quarantine",
+      "gate0_policy_violation",
+      "inline_python_multiline_gate0"
+    ]
+  }
+  conda_cp314_abi_conflict &quar_conda_cp314_abi_conflict ~S ~V @T2 @D: {
+    bad_pattern: "CONDA_CP314_ABI_CONFLICT"
+    risk_class: "ABI_COMPATIBILITY_FAILURE"
+    gate0_or_cwe: "Gate 0 Rule 2 / Python 3.14 ABI guard"
+    fail_count: 31
+    sessions_count: 18
+    occurrences: 60
+    context_uk: "Sproba vstanovyty abo zibraty C-rozshyrennya z dzherel na Python 3.14."
+    failure_cause_uk: "Vidsutnist prebuilt wheel abo nesumisnist C-ABI sprychynyaye zbiy kompilyatsiyi."
+    canonical_replacement_id: "cmd_pip"
+    canonical_cmd: "gemini-env-pip install --only-binary=:all: <TARGET>"
+    tags: ["quarantine", "abi_compatibility_failure", "conda_cp314_abi_conflict"]
+  }
+  bare_usr_bin_python &quar_bare_usr_bin_python ~S ~V @T2 @D: {
+    bad_pattern: "BARE_USR_BIN_PYTHON"
+    risk_class: "WRONG_INTERPRETER"
+    gate0_or_cwe: "Gate 0 Rule 2 (gemini-env mandate)"
+    fail_count: 24
+    sessions_count: 13
+    occurrences: 227
+    context_uk: "Vyklyk systemnoho /usr/bin/python3 zamist seredovyshcha gemini-env."
+    failure_cause_uk: "Systemnyy Python ne maye proyektnykh zalezhnostey (python-docx, tqr, quipu, pytest)."
+    canonical_replacement_id: "cmd_gemini_env_python_target"
+    canonical_cmd: "python3"
+    tags: ["quarantine", "wrong_interpreter", "bare_usr_bin_python"]
+  }
+  http_403_missing_ua_headers &quar_http_403_missing_ua_headers ~S ~V @T3 @D: {
+    bad_pattern: "HTTP_403_MISSING_UA_HEADERS"
+    risk_class: "ANTI_BOT_HTTP_403"
+    gate0_or_cwe: "Gate 0 Rule 11 & Rule 16 (Anti-403 headers + explicit timeout=15..30s)"
+    fail_count: 260
+    sessions_count: 62
+    occurrences: 260
+    context_uk: "HTTP-zapyt do encyclopedia.example.org chy zovnishnikh dzherel bez brauzernoho User-Agent i taymautu."
+    failure_cause_uk: "WAF/Cloudflare blokuye zapyty zi standartnym User-Agent kliyentiv curl/urllib/requests (HTTP 403)."
+    canonical_replacement_id: "cmd_curl_s_target_url"
+    canonical_cmd: "HTTP client with browser User-Agent, Accept-Language: uk-UA, timeout=20"
+    tags: ["quarantine", "anti_bot_http_403", "http_403_missing_ua_headers"]
+  }
+  portal_wiki_prefix_404 &quar_portal_wiki_prefix_404 ~S ~V @T2 @D: {
+    bad_pattern: "PORTAL_WIKI_PREFIX_404"
+    risk_class: "CANONICAL_ROUTE_VIOLATION"
+    gate0_or_cwe: "Gate 0 Rule 14 (Canonical Root Path)"
+    fail_count: 86
+    sessions_count: 33
+    occurrences: 99
+    context_uk: "Zvernennya do URL portalu encyclopedia.example.org iz prefiksom /wiki/ zamist korenevoho shlyakhu /{Title}."
+    failure_cause_uk: "Na portali encyclopedia.example.org marshruty nalashtovani v koreni; /wiki/{Title} zavzhdy povertaye HTTP 404 (Gate 0 Rule 14)."
+    canonical_replacement_id: "cmd_gemini_env_python_scripts_publish_article_py"
+    canonical_cmd: "https://encyclopedia.example.org/<TITLE> (or WikiService api.php)"
+    tags: ["quarantine", "canonical_route_violation", "portal_wiki_prefix_404"]
+  }
+  mnt_c_disk_exhaustion &quar_mnt_c_disk_exhaustion ~S ~V @T3 @D: {
+    bad_pattern: "MNT_C_DISK_EXHAUSTION"
+    risk_class: "STORAGE_EXHAUSTION"
+    gate0_or_cwe: "Infrastructure storage hygiene"
+    fail_count: 115
+    sessions_count: 74
+    occurrences: 1385
+    context_uk: "Zapys velykykh mediafayliv, arkhiviv abo keshiv na dysk /mnt/c abo bez perevirky vilnoho mistsya."
+    failure_cause_uk: "Nestacha dyskovoho prostoru ENOSPC pryzvodyt do chastkovo zapysanykh poshkodzhenykh fayliv."
+    canonical_replacement_id: "cmd_du_target"
+    canonical_cmd: "Stage heavy outputs under workspace/brain scratch and verify `df -h` first"
+    tags: ["quarantine", "storage_exhaustion", "mnt_c_disk_exhaustion"]
+  }
+  raw_docx_xml_corruption &quar_raw_docx_xml_corruption ~S ~V @T2 @D: {
+    bad_pattern: "RAW_DOCX_XML_CORRUPTION"
+    risk_class: "DOCUMENT_CORRUPTION"
+    gate0_or_cwe: "Gate 0 Rule 6 (DOCX High-Level)"
+    fail_count: 9
+    sessions_count: 10
+    occurrences: 131
+    context_uk: "Pryame redahuvannya XML useredyni DOCX-arkhivu zamist vykorystannya python-docx."
+    failure_cause_uk: "Porushennya zv'yazkiv word/document.xml, styliv i prostoriv imen lamaye dokument (Gate 0 Rule 6)."
+    canonical_replacement_id: "cmd_gemini_env_python_m_editorial_corpus_merge_docs_docx"
+    canonical_cmd: "python-docx Document() high-level manipulation"
+    tags: ["quarantine", "document_corruption", "raw_docx_xml_corruption"]
+  }
+  shell_true_or_heredoc_injection &quar_shell_true_or_heredoc_injection ~S ~V @T3 @D: {
+    bad_pattern: "SHELL_TRUE_OR_HEREDOC_INJECTION"
+    risk_class: "CWE78_COMMAND_INJECTION"
+    gate0_or_cwe: "Gate 0 Rule 15 / CWE-78 (Zero shell_true_flag)"
+    fail_count: 76
+    sessions_count: 51
+    occurrences: 633
+    context_uk: "Vyklyk subprocess iz uvimknenym shell abo konstruyuvannya komand iz neekranovanykh ryadkiv."
+    failure_cause_uk: "Ryzyk in'yektsiyi komand (CWE-78) ta porushennya Gate 0 Rule 15."
+    canonical_replacement_id: "cmd_gemini_env_python_scratch_script"
+    canonical_cmd: "subprocess.run(list_of_args, shell=False, input=...)"
+    tags: [
+      "quarantine",
+      "cwe78_command_injection",
+      "shell_true_or_heredoc_injection"
+    ]
+  }
+  prod_ssh_sudo_mutation &quar_prod_ssh_sudo_mutation ~S ~V @T2 @D: {
+    bad_pattern: "PROD_SSH_SUDO_MUTATION"
+    risk_class: "REMOTE_MUTATION_VIOLATION"
+    gate0_or_cwe: "Gate 0 Rule 12 (Zero Remote Mutation)"
+    fail_count: 14
+    sessions_count: 18
+    occurrences: 66
+    context_uk: "Sproba pryamykh systemnykh zmin na viddalenomu serveri zamist WikiService API."
+    failure_cause_uk: "Porushennya Gate 0 Rule 12 (Zero Remote Mutation); ryzyk poshkodzhennya prodakshn-konfihuratsiyi."
+    canonical_replacement_id: "cmd_gemini_env_python_scripts_publish_article_py"
+    canonical_cmd: "WikiService (api.php) or deploy_author_template.py"
+    tags: ["quarantine", "remote_mutation_violation", "prod_ssh_sudo_mutation"]
+  }
+  qloom_over_8000b_ceiling &quar_qloom_over_8000b_ceiling ~S ~V @T2 @D: {
+    bad_pattern: "QLOOM_OVER_8000B_CEILING"
+    risk_class: "WIRE_CEILING_BREACH"
+    gate0_or_cwe: "Gate 0 Rule 21 (Hook Ceiling <= 8000 chars)"
+    fail_count: 18
+    sessions_count: 25
+    occurrences: 53
+    context_uk: "Heneratsiya .qloom paketa chy vyvodu khuka ponad stelyu 8000 symvoliv (DOU-62577)."
+    failure_cause_uk: "Perevyshchennya wire ceiling lamaye LAW_07 ta pryzvodyt do vidkhylennya abo obrizannya kontekstu (Rule 21)."
+    canonical_replacement_id: "cmd_gemini_env_python_ai_scripts_hook_guard_py"
+    canonical_cmd: "tqr.security.hook_guard / scripts/hook_guard.py verification"
+    tags: ["quarantine", "wire_ceiling_breach", "qloom_over_8000b_ceiling"]
+  }
+  mysql_raw_newline_corruption &quar_mysql_raw_newline_corruption ~S ~V @T2 @D: {
+    bad_pattern: "MYSQL_RAW_NEWLINE_CORRUPTION"
+    risk_class: "DATA_ENCODING_CORRUPTION"
+    gate0_or_cwe: "Gate 0 Rule 29 (MySQL Newline Unescape)"
+    fail_count: 0
+    sessions_count: 4
+    occurrences: 22
+    context_uk: "Peredacha neekranovanykh literaliv perenosu ryadka z mysql -N napryamu v MediaWiki API."
+    failure_cause_uk: "Poslidovnist \\n zberihayetsya yak bukvalnyy tekst zamist rozryvu ryadkiv u vikirozmittsi (Rule 29)."
+    canonical_replacement_id: "cmd_docker_exec_editorial_corpus_mw_db"
+    canonical_cmd: "text.replace(r'\\n', '\\n') before WikiService save"
+    tags: [
+      "quarantine",
+      "data_encoding_corruption",
+      "mysql_raw_newline_corruption"
+    ]
+  }
+  destructive_git_reset &quar_destructive_git_reset ~S ~V @T2 @D: {
+    bad_pattern: "DESTRUCTIVE_GIT_RESET"
+    risk_class: "VCS_DATA_LOSS_RISK"
+    gate0_or_cwe: "VCS safety / Bernstein disjointness"
+    fail_count: 4
+    sessions_count: 2
+    occurrences: 48
+    context_uk: "Zapusk zhorstkoho skydannya abo ochyshchennya robochoyi dyrektoriyi Git bez zberezhennya zmin."
+    failure_cause_uk: "Bezpovorotna vtrata nezafiksovanykh lokalnykh pravok abo chuzhykh zmin u spilnomu prostori."
+    canonical_replacement_id: "cmd_git_status"
+    canonical_cmd: "git status && git diff / git stash push"
+    tags: ["quarantine", "vcs_data_loss_risk", "destructive_git_reset"]
+  }
+  missing_module_or_pythonpath &quar_missing_module_or_pythonpath ~S ~V @T3 @D: {
+    bad_pattern: "MISSING_MODULE_OR_PYTHONPATH"
+    risk_class: "ENV_IMPORT_ERROR"
+    gate0_or_cwe: "Environment PYTHONPATH / working-dir discipline"
+    fail_count: 360
+    sessions_count: 102
+    occurrences: 360
+    context_uk: "Zapusk skrypta abo testiv bez vstanovlenoho PYTHONPATH abo z nepravylnoyi robochoyi dyrektoriyi."
+    failure_cause_uk: "Python zavershuyetsya z ModuleNotFoundError / ImportError cherez vidsutniy shlyakh do paketa."
+    canonical_replacement_id: "cmd_env_target"
+    canonical_cmd: "PYTHONPATH=${HOME}/src/editorial_corpus gemini-env-python <TARGET>"
+    tags: ["quarantine", "env_import_error", "missing_module_or_pythonpath"]
+  }
+  command_timeout_exceeded &quar_command_timeout_exceeded ~S ~V @T2 @D: {
+    bad_pattern: "COMMAND_TIMEOUT_EXCEEDED"
+    risk_class: "CWE400_UNBOUNDED_WAIT"
+    gate0_or_cwe: "Gate 0 Rule 16 (Explicit timeouts) & bounded search"
+    fail_count: 60
+    sessions_count: 20
+    occurrences: 60
+    context_uk: "Vykonannya merezhevoho abo poshukovoho vyklyku bez obmezhennya chasu chy oblasti poshuku."
+    failure_cause_uk: "Protses zavysaye do zhorstkoho pereryvannya za taymautom (Gate 0 Rule 16)."
+    canonical_replacement_id: "cmd_rg_n_target"
+    canonical_cmd: "Scoped command with timeout=15..30s or background task notification"
+    tags: ["quarantine", "cwe400_unbounded_wait", "command_timeout_exceeded"]
+  }
+  missing_file_or_bad_path &quar_missing_file_or_bad_path ~S ~V @T3 @D: {
+    bad_pattern: "MISSING_FILE_OR_BAD_PATH"
+    risk_class: "STAGE0_ENOENT_ERROR"
+    gate0_or_cwe: "Gate 0 Rule 35 (Stage-0 upfront path/binary verification)"
+    fail_count: 1106
+    sessions_count: 217
+    occurrences: 1106
+    context_uk: "Vyklyk utylity chy chytannya faylu za prypushchenym shlyakhom bez poperednoyi perevirky isnuvannya."
+    failure_cause_uk: "Pomylka ENOENT (No such file or directory) cherez ihnoruvannya Stage-0 rozvidky (Rule 35)."
+    canonical_replacement_id: "cmd_ls_la_target"
+    canonical_cmd: "Verify path existence via find/ls/Path.exists() before invocation"
+    tags: ["quarantine", "stage0_enoent_error", "missing_file_or_bad_path"]
+  }
+  permission_denied_access &quar_permission_denied_access ~S ~V @T3 @D: {
+    bad_pattern: "PERMISSION_DENIED_ACCESS"
+    risk_class: "EACCES_BOUNDARY_ERROR"
+    gate0_or_cwe: "Gate 0 Rule 8 / Rule 18"
+    fail_count: 130
+    sessions_count: 44
+    occurrences: 130
+    context_uk: "Dostup do zakhyshchenoho katalohu chy zapusk ne-vykonuvanoho skrypta."
+    failure_cause_uk: "Operatsiyna systema abo pravyla dostupu vidkhylyayut zapyt iz EACCES (Gate 0 Rule 8 / Rule 18)."
+    canonical_replacement_id: "cmd_chmod_target"
+    canonical_cmd: "Respect read-only/chmod-600 boundaries or check permissions"
+    tags: ["quarantine", "eacces_boundary_error", "permission_denied_access"]
+  }
+}
+
+=~ knot="quipu-56f7cf93d390" sha256="56f7cf93d3903f6c29ac0522c6abed134feb156d55751b53ba168fae5a8775bd" reconciled=true

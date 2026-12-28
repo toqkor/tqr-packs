@@ -1,0 +1,88 @@
+id: battery_factory_conveyor
+version: "2.0.0"
+protocol: harness-pack/v1.1
+kind: MeowQloomConveyor
+description: >-
+  Domain-agnostic 7-stage MEOW and QLOOM conveyor coordinating intake, spec,
+  Bernstein-disjoint wave planning, implementation, holdout QA, documentation
+  gates, and allowlisted release sealing across harness-pack/v1 repositories.
+owner_battery: battery-factory-flows
+fail_closed: true
+andon_quarantine_on_failure: true
+max_hook_chars: 8000
+waves:
+  - id: intake
+    order: 1
+    depends_on: []
+    read_set:
+      - pack.toml
+      - factory.yaml
+    write_set:
+      - state/intake.json
+    isolated_context: true
+  - id: spec
+    order: 2
+    depends_on:
+      - intake
+    read_set:
+      - state/intake.json
+    write_set:
+      - specs/plan.md
+    isolated_context: true
+  - id: qloom-wave
+    order: 3
+    depends_on:
+      - spec
+    read_set:
+      - specs/plan.md
+      - factory.yaml
+    write_set:
+      - state/qloom_dag.json
+    isolated_context: true
+  - id: implement
+    order: 4
+    depends_on:
+      - qloom-wave
+    read_set:
+      - specs/plan.md
+      - state/qloom_dag.json
+    write_set:
+      - src/
+      - examples/
+    isolated_context: true
+  - id: holdout-qa
+    order: 5
+    depends_on:
+      - implement
+    read_set:
+      - src/
+      - examples/
+    write_set:
+      - tests/
+      - state/qa_receipt.json
+    isolated_context: true
+  - id: doc-publish
+    order: 6
+    depends_on:
+      - holdout-qa
+    read_set:
+      - src/
+      - state/qa_receipt.json
+    write_set:
+      - docs/
+      - README.md
+      - SKILL.md
+      - CHANGELOG.md
+    isolated_context: true
+  - id: release
+    order: 7
+    depends_on:
+      - doc-publish
+    read_set:
+      - state/qa_receipt.json
+      - docs/
+      - README.md
+    write_set:
+      - genesis/
+      - PUBLISH_ALLOWLIST.toml
+    isolated_context: true

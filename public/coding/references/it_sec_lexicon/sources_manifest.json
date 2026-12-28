@@ -1,0 +1,157 @@
+{
+  "sources": [
+    {
+      "id": "src-kai-cyber-2026",
+      "title": "Hlobalne kibersuspilstvo: informatsiya, komunikatsiyi, bezpeka",
+      "publisher": "NU \u00abKyyivskyy aviatsiynyy instytut\u00bb",
+      "year": 2026,
+      "lang": "uk",
+      "url": "",
+      "sha256": "e3908a1d6550ce60af41e7f0074731b350fa9e857c396df25a58eefacbe373d2"
+    },
+    {
+      "id": "src-kpi-it-2018",
+      "title": "Anhlo-ukrayinskyy slovnyk terminiv z informatsiynykh tekhnolohiy ta kiberbezpeky",
+      "publisher": "ISZZI KPI im. Ihorya Sikorskoho",
+      "year": 2018,
+      "lang": "en-uk",
+      "url": "https://ela.kpi.ua/server/api/core/bitstreams/034d3344-9f8a-4697-a679-944144bd95de/content",
+      "sha256": "e691ee61e2647eb5c833106234b9725145aa1176a5cc4f6fd6c2eb50982824fd"
+    },
+    {
+      "id": "src-kpi-infocomm-2026",
+      "title": "Infokomunikatsiyni sensorni systemy ta merezhni standarty",
+      "publisher": "KPI im. Ihorya Sikorskoho",
+      "year": 2026,
+      "lang": "uk",
+      "url": "https://ela.kpi.ua/server/api/core/bitstreams/64214038-ad5f-46d0-92ac-41fa56d7530f/content",
+      "sha256": "225cfc4ca4de16418e595ac439766fc68dd958974f3e8ad3c683fc104c18cbdf"
+    },
+    {
+      "id": "src-kpi-crypto-2023",
+      "title": "Kryptohrafiya",
+      "publisher": "KPI im. Ihorya Sikorskoho",
+      "year": 2023,
+      "lang": "uk",
+      "url": "https://ela.kpi.ua/server/api/core/bitstreams/5faf3d32-f858-4eec-8f10-b059dc28d7e4/content",
+      "sha256": "f53d50c5d51d42c9b8eaa639743d73b130804d3d02343e2fb9bf9e0d0078b471"
+    },
+    {
+      "id": "src-kpi-infosec-2022",
+      "title": "Zakhyst informatsiyi v komp'yuternykh systemakh",
+      "publisher": "KPI im. Ihorya Sikorskoho",
+      "year": 2022,
+      "lang": "uk",
+      "url": "https://ela.kpi.ua/server/api/core/bitstreams/bde0c5c2-64fc-47e0-8296-02f4ff26e511/content",
+      "sha256": "ff4d3a1105e1d4591b73025cee1663f25563a4aff4a9ea700e672c97f8427548"
+    },
+    {
+      "id": "src-kpi-wireless-2026",
+      "title": "Kiberbezpeka ta novitni tekhnolohiyi zakhystu informatsiyi v bezdrotovykh merezhakh",
+      "publisher": "KPI im. Ihorya Sikorskoho",
+      "year": 2026,
+      "lang": "uk",
+      "url": "https://ela.kpi.ua/server/api/core/bitstreams/6b7a1b7a-bb2d-41ad-8afe-d225eacb3699/content",
+      "sha256": "04b68dc829df91a249a394bdf5a6cd3ee519c11fb67e4fa7060dc14f0625e6b4"
+    },
+    {
+      "id": "src-nist-ir-7298",
+      "title": "Glossary of Key Information Security Terms (NIST IR 7298 Rev. 3)",
+      "publisher": "NIST",
+      "year": 2019,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7298r3.pdf",
+      "sha256": "180aa946ad759a8a814985be2b405b5fdd2eb64dc02b111bc560ffc0dd09c296"
+    },
+    {
+      "id": "src-nist-csf-2",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)",
+      "publisher": "NIST",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c"
+    },
+    {
+      "id": "src-nist-sp-800-207",
+      "title": "Zero Trust Architecture (NIST SP 800-207)",
+      "publisher": "NIST",
+      "year": 2020,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+      "sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d"
+    },
+    {
+      "id": "src-nist-fips-203",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM) (NIST FIPS 203)",
+      "publisher": "NIST",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+      "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac"
+    },
+    {
+      "id": "src-nist-sp-800-61r3",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST SP 800-61r3)",
+      "publisher": "NIST",
+      "year": 2025,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d"
+    },
+    {
+      "id": "src-ietf-rfc-9499",
+      "title": "DNS Terminology (RFC 9499)",
+      "publisher": "IETF",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://www.rfc-editor.org/rfc/rfc9499.pdf",
+      "sha256": "8aab4bc8fb6295fbd030c098b771a9eff9067aba57e50879dca5e8c2ed323e7c"
+    },
+    {
+      "id": "src-ietf-rfc-9000",
+      "title": "QUIC: A UDP-Based Multiplexed and Secure Transport (RFC 9000)",
+      "publisher": "IETF",
+      "year": 2021,
+      "lang": "en",
+      "url": "https://www.rfc-editor.org/rfc/rfc9000.pdf",
+      "sha256": "24f411581702fea968f554264a629a80aa5a03a2a959733063391575256edcc7"
+    },
+    {
+      "id": "src-nist-sp-800-190",
+      "title": "Application Container Security Guide (NIST SP 800-190)",
+      "publisher": "NIST",
+      "year": 2017,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf",
+      "sha256": "0ebad52c4a3aba971b3a707b056e57238d1c4ad8f212dffd461ff9f5fed1bdb6"
+    },
+    {
+      "id": "src-nist-sp-800-218",
+      "title": "Secure Software Development Framework (SSDF) Version 1.1 (NIST SP 800-218)",
+      "publisher": "NIST",
+      "year": 2022,
+      "lang": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "sha256": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22"
+    },
+    {
+      "id": "src-cncf-sec-2022",
+      "title": "Cloud Native Security Whitepaper v2",
+      "publisher": "CNCF TAG Security",
+      "year": 2022,
+      "lang": "en",
+      "url": "https://www.cncf.io/wp-content/uploads/2022/06/CNCF_cloud-native-security-whitepaper-May2022-v2.pdf",
+      "sha256": "a83b2db37694afb8f2f076e775fc5f4157d39fe38e9b076bc5593d6f290e8e4a"
+    },
+    {
+      "id": "src-arxiv-6g-2024",
+      "title": "Security, Trust and Privacy Challenges in AI-driven 6G Networks",
+      "publisher": "arXiv",
+      "year": 2024,
+      "lang": "en",
+      "url": "https://arxiv.org/pdf/2409.10337",
+      "sha256": "33299e8c927aada94f1c2b4fc545ed690d1835ee8a976a040e453007efc28a77"
+    }
+  ]
+}

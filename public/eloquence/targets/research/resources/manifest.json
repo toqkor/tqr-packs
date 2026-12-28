@@ -1,0 +1,28 @@
+{
+  "target": "research",
+  "resources": [
+    {
+      "filename": "bourne_ten_simple_rules_getting_published_2005.pdf",
+      "title": "Ten Simple Rules for Getting Published",
+      "author": "Philip E. Bourne",
+      "year": 2005,
+      "source_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.0010057&type=printable",
+      "pages": 2,
+      "bytes": 105178,
+      "sha256": "2e59f988f388e04eea06273ce51615e40a6a9df8df588702ba9726255c6706a1",
+      "notes": "Foundational PLOS Computational Biology guide to research paper impact, peer review, and publication."
+    },
+    {
+      "filename": "pautasso_ten_simple_rules_literature_review_2013.pdf",
+      "title": "Ten Simple Rules for Writing a Literature Review",
+      "author": "Marco Pautasso",
+      "year": 2013,
+      "source_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003149&type=printable",
+      "pages": 4,
+      "bytes": 184027,
+      "sha256": "c8b15037bfc77e25368ee210837f321eceb4869f12c1774ed139215167746b59",
+      "notes": "PLOS Computational Biology guide to scoping, searching, synthesizing, and critiquing research literature."
+    }
+  ],
+  "updated_at": "2026-11-29T20:22:18Z"
+}

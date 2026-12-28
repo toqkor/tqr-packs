@@ -1,0 +1,28 @@
+{
+  "target": "website",
+  "resources": [
+    {
+      "filename": "cmu_usability_guidelines_report.pdf",
+      "title": "Usability Guidelines and Web Writing Report",
+      "author": "Carnegie Mellon University TCINC",
+      "year": 2008,
+      "source_url": "https://www.cmu.edu/tcinc/reports/ACS-MalcomOng.pdf",
+      "pages": 15,
+      "bytes": 673827,
+      "sha256": "8b83e3f059d5031118457fc67eb87031e681e3f8e90f94f12d361e64c2cdb2e1",
+      "notes": "CMU technical communication report evaluating web usability guidelines."
+    },
+    {
+      "filename": "plain_federal_plain_language_guidelines_2011.pdf",
+      "title": "Federal Plain Language Guidelines (Rev. 1)",
+      "author": "PLAIN (Plain Language Action and Information Network)",
+      "year": 2011,
+      "source_url": "https://centerforplainlanguage.org/wp-content/uploads/2025/12/FederalPLGuidelines.pdf",
+      "pages": 118,
+      "bytes": 1665526,
+      "sha256": "8a3d4b07eec19e2dd5a850892deacec7c55cea9171ab883a93cd72afc9235ba6",
+      "notes": "Canonical US federal guidelines on scannable web writing, active voice, and user-centered microcopy."
+    }
+  ],
+  "updated_at": "2026-11-29T20:23:31Z"
+}

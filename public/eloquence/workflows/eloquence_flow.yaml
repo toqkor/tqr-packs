@@ -1,0 +1,32 @@
+id: eloquence_doc_publication_flow
+version: "2.0.0"
+protocol: harness-pack/v1.1
+pack: eloquence
+description: >-
+  Documentation publication pipeline uniting Diataxis register isolation,
+  Williams cohesion, 21-category anti-AI-slop linting, ASD-STE100 procedural
+  scoring, and SHA-256 QUIPU attestation.
+stages:
+  - id: classify_diataxis
+    kind: intake
+    next: cohesion_and_passive
+    description: Classify prose strictly into tutorial, howto, reference, or explanation.
+  - id: cohesion_and_passive
+    kind: deterministic
+    next: anti_slop_21
+    description: Measure Williams sentence overlap cohesion and flag passive constructions.
+  - id: anti_slop_21
+    kind: deterministic
+    next: ste100_clarity
+    description: Scan 21 anti-AI-slop categories and em-dash occurrences deterministically.
+  - id: ste100_clarity
+    kind: deterministic
+    next: quipu_seal
+    description: Score ASD-STE100 sentence length, single-action clarity, and approved vocabulary.
+  - id: quipu_seal
+    kind: exit
+    description: Emit deterministic SHA-256 QUIPU receipt for publication gating.
+invariants:
+  - passive_voice_hits == 0
+  - em_dash_count == 0
+  - eloquence_score >= 80.0

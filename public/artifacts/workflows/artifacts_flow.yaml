@@ -1,0 +1,25 @@
+name: artifacts_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: artifacts
+description: Index SDD epic documents, enforce author != verifier metadata rules, and seal a SHA-256 Merkle ledger.
+stages:
+  - id: index
+    order: 1
+    action: build_artifact_ledger
+    outputs:
+      - artifact_count
+      - entries
+  - id: validate
+    order: 2
+    action: validate_artifact_bundle
+    gates:
+      - required_stages_present
+      - author_ne_verifier
+      - valid_frontmatter_dates
+  - id: seal
+    order: 3
+    action: verify_ledger_integrity
+    outputs:
+      - merkle_root
+      - integrity_valid

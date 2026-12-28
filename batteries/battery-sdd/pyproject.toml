@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tqr-battery-sdd"
+version = "2.5.0"
+description = "Spec-Driven Development templates, ISO-29148 EARS criteria, and 5-layer rationale"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "TQR Contributors" },
+]
+keywords = [
+  "ai-agents",
+  "ears",
+  "harness-pack",
+  "iso-29148",
+  "sdd",
+  "specifications",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.entry-points."harness.packs.v1"]
+"battery-sdd" = "tqr_battery_sdd.plugin:BatterySddPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tqr_battery_sdd", "tqr_battery_sdd.*"]
+
+[tool.setuptools.package-data]
+tqr_battery_sdd = ["py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+  ".eggs",
+  ".git",
+  ".mypy_cache",
+  ".pytest_cache",
+  ".ruff_cache",
+  "build",
+  "dist",
+]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PIE", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/**" = ["B011"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib -ra -q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_unreachable = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+exclude = ["tests/"]

@@ -1,0 +1,11 @@
+# Engineering
+
+* [Classic AI-Driven TDD & Senior Code-Review Remediation Playbook](classic-tdd-and-review-remediation-playbook.md) - World-class operational playbook combining Kent Beck, Uncle Bob ub-mode, Michael Feathers, RealPython AI-Driven TDD, and Bernstein parallel waves with email_service-apiv3-python PR #179 telemetry.
+* [Runbook: How to Use Coding, Security & Cognitive Skills](how-to-use-coding-and-security-skills.md) - Operational playbook detailing triggers, input/output contracts, step-by-step procedures, and execution examples for TQR skills.
+* [RB-ENG-10: Methodology Selection and System Design Playbook](methodology-selection-and-system-design-playbook.md) - Decision matrices for development methodology, architecture patterns, storage engines, concurrency models, and Python vs Rust vs Bash vs C selection.
+* [RB-ENG-11: OSS Portfolio Batch Upgrade & 7-Gate Verification Playbook](oss-portfolio-batch-upgrade-playbook.md) - Repeatable TQR playbook for upgrading multi-repo Python + Pure Safe Rust OSS portfolios with 5-tier testing, #![forbid(unsafe_code)] subpackages, Tiered Apache-2.0/MIT licensing, Eloquence docs, and GitHub About sync.
+* [Runbook: PEP 561 Typing Marker & Package Exports](pep561-and-typing-marker.md) - Creating py.typed, typed package distribution, and wheel packaging validation.
+* [Runbook: Modern Pre-commit & CI Quality Gate](precommit-and-linting-toolchain.md) - Automated pre-commit hooks, ruff, mypy, bandit, and quality gate configuration.
+* [Runbook: Python Project Scaffolding & Layout](python-project-scaffolding.md) - Modern src-layout, pyproject.toml standards, .gitignore, README, and Towncrier setup.
+* [Runbook: Unvendoring & Debugging Compiled Libraries (conda-build)](unvendoring-compiled-libraries-conda.md) - Deterministic procedure for unvendoring native C/C++ libraries, mapping host/run DSO deps, and proving linkage checks fail loudly.
+* [RB-ENG-12: WSL Native ECDSA P-384 SSH/GPG Commit, Tag & Stacked-PR Signing Runbook](wsl-ecdsa-p384-commit-and-stack-signing-runbook.md) - Cross-repository WSL ECDSA P-384 SSH/GPG commit & tag signing, GitHub noreply --global identity setup, keychain persistence, atomic rebase --force-rebase --update-refs -S, and zsh-safe HTTPS origin force-pushing.

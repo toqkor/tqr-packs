@@ -1,0 +1,61 @@
+schema: "qloom/2.0"
+weave_id: "software_factory_pipeline"
+title: "Domain-Agnostic 7-Stage ofs/v1 Conveyor Weave"
+version: "2.0.0"
+status: "draft"
+waves:
+  - wave: 1
+    stage: "intake"
+    tasks:
+      - task_id: "validate-pack-manifest"
+        read_set: ["pack.toml", "pyproject.toml"]
+        write_set: []
+        gate: "pack_manifest_valid"
+  - wave: 2
+    stage: "spec"
+    depends_on: ["validate-pack-manifest"]
+    tasks:
+      - task_id: "validate-ofs-spec"
+        read_set: ["factory.yaml", "docs/SPECIFICATION.md"]
+        write_set: []
+        gate: "ofs_v1_valid"
+  - wave: 3
+    stage: "qloom-wave"
+    depends_on: ["validate-ofs-spec"]
+    tasks:
+      - task_id: "verify-bernstein-dag"
+        read_set: ["factory.yaml"]
+        write_set: []
+        gate: "bernstein_disjoint"
+  - wave: 4
+    stage: "implement"
+    depends_on: ["verify-bernstein-dag"]
+    tasks:
+      - task_id: "build-disjoint-slices"
+        read_set: ["docs/", "standards/"]
+        write_set: ["src/"]
+        gate: "implementation_complete"
+  - wave: 5
+    stage: "holdout-qa"
+    depends_on: ["build-disjoint-slices"]
+    tasks:
+      - task_id: "run-qa-matrix"
+        read_set: ["src/", "tests/"]
+        write_set: []
+        gate: "pytest_ruff_mypy_green"
+  - wave: 6
+    stage: "doc-publish"
+    depends_on: ["run-qa-matrix"]
+    tasks:
+      - task_id: "verify-docs-receipt"
+        read_set: ["PUBLISH_ALLOWLIST.toml", "PUBLISH_RECEIPT.json"]
+        write_set: []
+        gate: "rostra_pass_eloquence_80"
+  - wave: 7
+    stage: "release"
+    depends_on: ["verify-docs-receipt"]
+    tasks:
+      - task_id: "seal-egress-evidence"
+        read_set: ["PUBLISH_ALLOWLIST.toml", "PUBLISH_RECEIPT.json", "factory.yaml"]
+        write_set: []
+        gate: "allow_egress_zero_drift"

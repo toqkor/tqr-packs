@@ -1,0 +1,8 @@
+[package]
+name = "rust_and_posix_blueprints"
+version = "0.1.0"
+edition = "2021"
+description = "Reference blueprint for Rust typestate, repr(transparent) newtypes, and panic-safe C FFI."
+
+[lib]
+crate-type = ["rlib", "cdylib"]

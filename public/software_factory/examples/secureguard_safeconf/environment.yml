@@ -1,0 +1,19 @@
+name: security
+channels: [defaults]
+dependencies:
+  - python=3.13
+  - pydantic=2.*
+  - hypothesis=6.*
+  - cryptography=44.*
+  - argon2-cffi
+  - pyjwt
+  - structlog
+  - pydantic=2.*
+  - pyyaml
+  - ruff
+  - mypy
+  - pre-commit
+  - pytest
+  - hypothesis
+  - pip:
+      - bandit

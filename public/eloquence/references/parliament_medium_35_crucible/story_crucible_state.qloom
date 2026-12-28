@@ -1,0 +1,51 @@
+~= QLOOM/2.0 id="parliament.medium35.storytelling" tier=L4 state=VERIFYING parent="qloom-000000000000" epoch=3 admin=summary tag="westminster_act"
+
+@charter {
+  goal: "Ratify Hybrid S2+S3 storytelling upgrades for medium_03..37 with synchronized non-brass covers and Amendments A1-A6."
+  lock NO_UNQUALIFIED_ABSOLUTES: forbid "guarantees_eliminates_proves_without_bounds"
+  lock OPSEC_ZERO_LEAK: forbid "internal_names_pii_localhost_raw_md_links"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=15.0
+  mandate PROOF_LOCK: must "Preserve exact CLI outputs, repo names, tables, and eloquence 100.0."
+}
+
+@lattice {
+  relation artifacts(id:id, tier:tier, path:str) {
+    art_hansard | T0 | "parliament/hansard_storytelling_act.md"
+    art_verdict | T0 | "parliament/verdict_and_article_feedback.json"
+    art_quipu | T0 | "parliament/story_voting_ledger.quipu"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=3 {
+    c_m1 | verified | T0 | "Motion M1 Hybrid S2+S3 (18 S3 visual sync, 17 S2 prose polish) passed 3-0 AYE." | ->art_verdict | _
+    c_m2 | verified | T0 | "Motion M2 Upper-House Amendments A1-A6 passed 3-0 AYE." | ->art_hansard | _
+    c_m3 | verified | T0 | "Motion M3 Crossbench Reader Joy clause (quiet<=4, 4 mini-acts, clean links) passed 3-0 AYE." | ->art_quipu | _
+  }
+}
+
+@weave mode=share {
+  node w_authors spin=S face=R weight=thick state=MUTATION_PREPARE deps=[] R={"verdict_and_article_feedback.json"} W={"medium_03..37.md"} -> pending
+  node w_artists spin=S face=R weight=medium state=MUTATION_PREPARE deps=[] R={"verdict_and_article_feedback.json"} W={"18_non_brass_covers.jpg"} -> pending
+  node w_verify spin=Z face=R weight=fine state=VERIFYING deps=[w_authors, w_artists] R={"medium_03..37.md", "18_non_brass_covers.jpg"} W={} -> pending
+}
+
+@contracts {
+  clause C_ELOQUENCE_GATE {
+    requires: [->c_m2, ->w_verify]
+    ensures: "Enforce eloquence==100.0, lead<=30w, block<=85w, passive<=2, adj_dup==0, zero OPSEC leaks."
+    witness_argv: ["python", "verify_all_38_medium.py"]
+    timeout_s: 120
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_bwm tier=T2 sha256="8cdad331e347bd843f877871ce3c5322cb311731419cf19d5eecf556ae08b422" bytes=2048 origin="taxis_bwm_6_criteria" uri="vault://blobs/v_bwm" wrap="bwm_weights"
+}
+
+@pulse {
+  focus: ->w_verify
+  filament: "[QLOOM::FILAMENT] [-1:w_authors] ==> @[0:w_verify|VERIFYING] ==> [+1:w_artists] | s3=18 | s2=17 | conflicts=0 | dung=0 | check=OK"
+  next: ["Execute 5 disjoint author edits.", "Rebuild 18 non-brass cover diptychs across 3 artists.", "Run final Stage-4 eloquence, OPSEC, and SVG verification."]
+  blockers: []
+}
+
+=~ knot="qloom-a48005dca65c" sha256="a48005dca65caadd379d9877880f9fd953788937a293066a75f4b93769d0d8a8" reconciled=true

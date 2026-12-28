@@ -1,0 +1,32 @@
+schema: "quipu/2.0"
+ledger_id: "public-software-factory-lines"
+title: "Public Software Factory Production Lines Registry"
+status: "draft"
+generated_by: "agent:w11-pub-corpora-a"
+generated_at: "2026-12-25T12:50:00Z"
+verified: []
+cords:
+  - cord_id: "packs-public-fleet"
+    ofs_version: "ofs/v1"
+    archetype: "harness-pack-public"
+    stages:
+      - "intake"
+      - "spec"
+      - "qloom-wave"
+      - "implement"
+      - "holdout-qa"
+      - "doc-publish"
+      - "release"
+    allow_public_release: true
+    private_quarantined: false
+    egress_surfaces:
+      - "allowlist"
+      - "secrets"
+      - "clean_room"
+      - "docs_receipt"
+  - cord_id: "software-factory-self"
+    ofs_version: "ofs/v1"
+    archetype: "harness-pack-public"
+    factory_spec: "factory.yaml"
+    allow_public_release: true
+    private_quarantined: false

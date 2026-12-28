@@ -1,0 +1,23 @@
+name: commands_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: commands
+description: Advise curated CLI/MCP recipes, screen commands against 17 quarantine rules, and verify prefix-matchability.
+stages:
+  - id: advise
+    order: 1
+    action: commands_advise
+    outputs:
+      - recipes
+  - id: quarantine-check
+    order: 2
+    action: commands_quarantine_check
+    gates:
+      - zero_quarantine_matches
+      - prefix_matchable_shape
+  - id: approve
+    order: 3
+    action: gate0_verify
+    outputs:
+      - decision
+      - within_hook_budget

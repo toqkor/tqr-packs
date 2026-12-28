@@ -1,0 +1,47 @@
+~= QLOOM/2.0 id="commands.weave.env_tdd" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="env_harness_tdd"
+
+@charter {
+  goal: "Run isolated environment diagnostics, harness doctor checks, and TDD test gates."
+  lock NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate SAFE_ARGV: must "Execute ruff, mypy, and pytest inside the active virtual environment."
+}
+
+@lattice {
+  relation inputs(id:id, tier:tier, path:str) ^count=2 {
+    art_cfg | T0 | "/workspace/project/pyproject.toml"
+    art_tst | T0 | "/workspace/project/tests/"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=1 {
+    c_main | verified | T0 | "Active virtual environment passes doctor, lint, type, and unit test gates." | ->art_cfg | _
+  }
+}
+
+@weave mode=share {
+  node t_doctor spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/project/pyproject.toml"} W={} -> done
+  node t_lint spin=S face=R weight=medium state=MUTATION_PREPARE deps=[t_doctor] R={"/workspace/project/src/"} W={"/workspace/project/state/lint_report.json"} -> active
+  node t_pytest spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_lint] R={"/workspace/project/tests/"} W={"/workspace/project/state/pytest_report.json"} -> pending
+}
+
+@contracts {
+  clause C_VERIFY {
+    requires: [->c_main, ->t_lint]
+    ensures: "Confirm deterministic pass with zero quarantine violations."
+    witness_argv: ["pytest", "-q", "tests"]
+    timeout_s: 120
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_log_sample tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=128 origin="local_probe" uri="vault://commands/env_harness_tdd" wrap="probe_excerpt"
+}
+
+@pulse {
+  focus: ->t_lint
+  filament: "[QLOOM::FILAMENT] [-1:t_doctor] ==> @[0:t_lint|MUTATION_PREPARE] ==> [+1:t_pytest] | save=89.0% | check=OK"
+  next: ["Run doctor and static lint gates.", "Execute pytest suite to verify green tests."]
+  blockers: []
+}
+
+=~ knot="qloom-50c556232fd0" sha256="50c556232fd0f2ac532c1a1dfb105ba9831a4959603b5d9922b89703e54e5842" reconciled=true

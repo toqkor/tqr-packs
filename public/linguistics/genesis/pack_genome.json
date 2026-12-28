@@ -1,0 +1,675 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/linguistics-governance.md"
+    ],
+    "skills": [
+      "skills/asd-ste100/SKILL.md",
+      "skills/asd-ste100/references/writing-rules.md",
+      "skills/asd-ste100/scripts/lint.py",
+      "skills/linguistics-methodology/SKILL.md",
+      "skills/linguistics/SKILL.md"
+    ],
+    "workflows": [
+      "workflows/linguistics_flow.yaml"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "linguistics",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_data_vaults",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 3,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1 domain pack for English CNL, orthography, and Markov drift.",
+      "exports": [
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION",
+        "AILexiconEngine",
+        "CSSELexiconEngine",
+        "FederatedLexiconEngine",
+        "ITSecLexiconEngine",
+        "LexiconEntry",
+        "LinguisticsPackPlugin",
+        "TermDossier",
+        "check_cnl_ste100",
+        "check_orthography_and_typography",
+        "check_orthography_with_bridge",
+        "detect_markov_terminology_drift",
+        "normalize_convergence_text",
+        "probe_orthography_bridge",
+        "query_linguistics_vault",
+        "verify_convergence"
+      ],
+      "functions": [],
+      "module": "tqr_domain_linguistics",
+      "rel_path": "src/tqr_domain_linguistics/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Canonical ASCII-English technical lexicon record.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "cls",
+                  "type": null
+                },
+                {
+                  "name": "data",
+                  "type": "dict[str, Any]"
+                },
+                {
+                  "name": "default_corpus",
+                  "type": "str"
+                }
+              ],
+              "decorators": [
+                "classmethod"
+              ],
+              "docstring": "",
+              "is_async": false,
+              "name": "from_dict",
+              "returns": "LexiconEntry"
+            }
+          ],
+          "name": "LexiconEntry"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Structured technical terminology dossier returned by lexicon lookup.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "max_chars",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "render_markdown",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "TermDossier"
+        },
+        {
+          "bases": [
+            "_BaseLexiconEngine"
+          ],
+          "decorators": [],
+          "docstring": "Canonical AI / ML / LLM / Agentic Workflows lexicon engine.",
+          "methods": [],
+          "name": "AILexiconEngine"
+        },
+        {
+          "bases": [
+            "_BaseLexiconEngine"
+          ],
+          "decorators": [],
+          "docstring": "Canonical IT, Communications, and Information Security lexicon engine.",
+          "methods": [],
+          "name": "ITSecLexiconEngine"
+        },
+        {
+          "bases": [
+            "_BaseLexiconEngine"
+          ],
+          "decorators": [],
+          "docstring": "Canonical Computer Science, Software Engineering, and Technical Writing lexicon engine.",
+          "methods": [],
+          "name": "CSSELexiconEngine"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "3-way federated technical lexicon across AI, IT-Sec, and CS-SE corpora.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "ai_engine",
+                  "type": "AILexiconEngine | None"
+                },
+                {
+                  "name": "itsec_engine",
+                  "type": "ITSecLexiconEngine | None"
+                },
+                {
+                  "name": "csse_engine",
+                  "type": "CSSELexiconEngine | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "corpora",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "limit",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "search",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "query",
+                  "type": "str"
+                },
+                {
+                  "name": "corpus",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "lookup",
+              "returns": "TermDossier"
+            }
+          ],
+          "name": "FederatedLexiconEngine"
+        }
+      ],
+      "constants": [
+        "MAX_DOSSIER_CHARS"
+      ],
+      "docstring": "Clean-room 3-Way Federated Technical Lexicon Engine (AI, IT-Sec, CS-SE) with RO XDG FTS5/JSON and BM25+prefix scoring.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "corpus",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Load hydrated LexiconEntry mapping for 'ai', 'it_sec', 'cs_se', or 'all'.",
+          "is_async": false,
+          "name": "load_three_way_lexicon",
+          "returns": "dict[str, LexiconEntry]"
+        }
+      ],
+      "module": "tqr_domain_linguistics.lexicon_3way",
+      "rel_path": "src/tqr_domain_linguistics/lexicon_3way.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin for English CNL, orthography, typography, and Markov drift.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the `orthography` CLI subcommand (`check`, `cnl`, `drift`, `--json`).",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose linguistics_check and linguistics_drift over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Mount /api/v1/packs/linguistics/{status,orthography,drift}.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Linguistics Workbench UI tab descriptor.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Declare read-only linguistic FTS5 data vault.",
+              "is_async": false,
+              "name": "register_data_vaults",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the linguistics wing and canonical 8-field public Palace tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host IDE skills, governance rules, and workflows.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register declarative linguistics workflow formula.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "LinguisticsPackPlugin"
+        }
+      ],
+      "constants": [
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "__all__"
+      ],
+      "docstring": "Self-contained harness-pack/v1 plugin for English CNL, orthography, and Markov drift.",
+      "exports": [
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "LinguisticsPackPlugin",
+        "check_cnl_ste100",
+        "check_orthography_and_typography",
+        "check_orthography_with_bridge",
+        "detect_markov_terminology_drift",
+        "normalize_convergence_text",
+        "probe_orthography_bridge",
+        "query_linguistics_vault",
+        "verify_convergence"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "max_sentence_words",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Check English Controlled Natural Language sentence length and active voice.",
+          "is_async": false,
+          "name": "check_cnl_ste100",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run deterministic English orthography and typography checks.",
+          "is_async": false,
+          "name": "check_orthography_and_typography",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "baseline_text",
+              "type": "str"
+            },
+            {
+              "name": "target_text",
+              "type": "str"
+            },
+            {
+              "name": "threshold",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compute first-order Markov bigram Jensen-Shannon divergence between two texts.",
+          "is_async": false,
+          "name": "detect_markov_terminology_drift",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            },
+            {
+              "name": "legacy_root",
+              "type": "Path | None"
+            },
+            {
+              "name": "indexes_dir",
+              "type": "Path | None"
+            },
+            {
+              "name": "config",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Query the read-only eloquence_library_fts index via VaultMountService with fallback.",
+          "is_async": false,
+          "name": "query_linguistics_vault",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "registry",
+              "type": "Any | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Dynamically discover mounted ContextCodec plugins via tqr.sdk without hardcoding codecs.",
+          "is_async": false,
+          "name": "discover_context_codecs",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Probe optional orthography sibling bridge via tqr.bridges.siblings with stdlib fallback.",
+          "is_async": false,
+          "name": "probe_orthography_bridge",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "force_fallback",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run orthography check delegating optionally through tqr.bridges.siblings.",
+          "is_async": false,
+          "name": "check_orthography_with_bridge",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Normalize text deterministically and verify P(P(x)) == P(x) idempotence (L_cyc = 1).",
+          "is_async": false,
+          "name": "normalize_convergence_text",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "anchor",
+              "type": "str"
+            },
+            {
+              "name": "candidate",
+              "type": "str"
+            },
+            {
+              "name": "max_expansion_ratio",
+              "type": "float"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify idempotence, word expansion ratio, and EXCEPT/UNLESS depth preservation.",
+          "is_async": false,
+          "name": "verify_convergence",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_linguistics.plugin",
+      "rel_path": "src/tqr_domain_linguistics/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "English Controlled Natural Language (CNL/ASD-STE100) checker, deterministic orthography and typography rule engine, and Markov terminology-drift detector.",
+    "entry_module": "tqr_domain_linguistics.plugin:LinguisticsPackPlugin",
+    "manifest_sha256": "a833ff34721f86158d10c8c91a11a680e544bb2bc08b7526340fd71a3f5aeac7",
+    "max_hook_chars": 8000,
+    "name": "linguistics",
+    "plugin_class": "LinguisticsPackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.3.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "linguistics": "tqr_domain_linguistics.plugin:LinguisticsPackPlugin"
+      }
+    },
+    "name": "tqr-domain-linguistics",
+    "requires_python": ">=3.11",
+    "version": "2.3.0"
+  },
+  "schema_version": "2.3.0"
+}

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tqr-battery-os-dashboard"
+version = "2.5.0"
+description = "Starter battery providing white-labeled OS telemetry widget descriptors, Workbench view registration, and FastAPI status routes."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "TQR Contributors" },
+]
+keywords = [
+  "ai-agents",
+  "battery",
+  "dashboard",
+  "fastapi",
+  "harness-pack",
+  "telemetry",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+server = [
+  "fastapi>=0.110.0",
+]
+dev = [
+  "fastapi>=0.110.0",
+  "httpx>=0.27.0",
+  "mypy>=1.14.0",
+  "pytest>=8.0.0",
+  "ruff>=0.11.0",
+]
+
+[project.entry-points."harness.packs.v1"]
+"battery-os-dashboard" = "tqr_battery_os_dashboard.plugin:OsDashboardBatteryPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tqr_battery_os_dashboard", "tqr_battery_os_dashboard.*"]
+
+[tool.setuptools.package-data]
+tqr_battery_os_dashboard = ["py.typed", "static/*", "static/views/*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PIE", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib -ra -q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_unreachable = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+exclude = ["tests/"]

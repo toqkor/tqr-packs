@@ -1,0 +1,21 @@
+~= QUIPU/2.0 id="science.corpus.provenance.v2" mode=sealed
+
+pack: "science"
+protocol: "harness-pack/v1.1"
+tier: "public"
+canon_count: 10
+read_only_corpus_mount: "vaults/science"
+canons: @table(canon_id:str, domain:str, standard:str, edition:str, gate_type:str, anchor:str) ^count=10 {
+  "SCI-R001" | "epistemology" | "Popperian Falsifiability" | "active" | "mandatory" | "/workspace/science/ccm/README.md"
+  "SCI-R012" | "causal_inference" | "VanderWeele E-Value Sensitivity" | "2017+" | "mandatory" | "/workspace/science/ccm/standards/overview.md"
+  "SCI-R024" | "statistics" | "TOST Equivalence & Abstention" | "active" | "mandatory" | "/workspace/science/ccm/standards/overview.md"
+  "SCI-R041" | "evidence_synthesis" | "PRISMA 2020 Systematic Review" | "2020" | "edition_guard" | "/workspace/science/methodologies/agent_instructions_science.md"
+  "SCI-R055" | "clinical_trials" | "CONSORT 2025 Reporting" | "2025" | "edition_guard" | "/workspace/science/methodologies/agent_instructions_science.md"
+  "SCI-R068" | "nosology" | "WHO ICD-11 Classification" | "ICD-11" | "edition_guard" | "/workspace/science/rules/science-governance.md"
+  "SCI-R072" | "psychology" | "APA DSM-5-TR Diagnostic Manual" | "DSM-5-TR" | "edition_guard" | "/workspace/science/rules/science-governance.md"
+  "SCI-R095" | "research_software" | "FAIR4RS Digital Object Provenance" | "1.0" | "attestation" | "/workspace/science/ccm/README.md"
+  "SCI-R118" | "memory_retention" | "FSRS v5 Spaced Repetition Decay" | "v5" | "telemetry" | "/workspace/science/ccm/README.md"
+  "SCI-R140" | "reproducibility" | "Author != Verifier Replication Gate" | "active" | "mandatory" | "/workspace/science/rules/science-governance.md"
+}
+
+=~ knot="quipu-79a77cf7cc0d" sha256="79a77cf7cc0d30ff21b19851c57c0484c1922359fa36e642ad4d5f0d951c1bcc" reconciled=true

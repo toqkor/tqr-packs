@@ -1,0 +1,47 @@
+~= QLOOM/2.0 id="commands.weave.quarantine_recovery" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="quarantine_recovery"
+
+@charter {
+  goal: "Detect quarantined shell patterns and replace them with safe prefix-matchable commands."
+  lock NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate SAFE_ARGV: must "Halt unsafe shell constructs and recover cleanly through deterministic argv recipes."
+}
+
+@lattice {
+  relation inputs(id:id, tier:tier, path:str) ^count=2 {
+    art_q17 | T0 | "/workspace/commands/quipu/commands_quarantine.quipu"
+    art_g0 | T0 | "/workspace/commands/rules/commands-governance.md"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=1 {
+    c_main | verified | T0 | "All 17 shell quarantine checks enforce CWE-78 and CWE-295 safety on run_command." | ->art_q17 | _
+  }
+}
+
+@weave mode=share {
+  node t_scan spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/commands/quipu/commands_quarantine.quipu"} W={} -> done
+  node t_rewrite spin=S face=R weight=medium state=MUTATION_PREPARE deps=[t_scan] R={"/workspace/commands/rules/commands-governance.md"} W={"/workspace/commands/state/safe_plan.json"} -> active
+  node t_audit spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_rewrite] R={"/workspace/commands/state/safe_plan.json"} W={"/workspace/commands/state/audit_receipt.json"} -> pending
+}
+
+@contracts {
+  clause C_VERIFY {
+    requires: [->c_main, ->t_rewrite]
+    ensures: "Confirm deterministic pass with zero quarantine violations."
+    witness_argv: ["tqr", "gate0", ".", "--json"]
+    timeout_s: 120
+    rollback_argv: ["tqr", "doctor", "--json"]
+  }
+}
+
+@vault {
+  blob v_log_sample tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=128 origin="local_probe" uri="vault://commands/quarantine_recovery" wrap="probe_excerpt"
+}
+
+@pulse {
+  focus: ->t_rewrite
+  filament: "[QLOOM::FILAMENT] [-1:t_scan] ==> @[0:t_rewrite|MUTATION_PREPARE] ==> [+1:t_audit] | save=89.0% | check=OK"
+  next: ["Scan candidate commands against 17 quarantine rules.", "Emit safe direct-argv replacements and verify Gate-0."]
+  blockers: []
+}
+
+=~ knot="qloom-7b8f0e96681e" sha256="7b8f0e96681e0d5a52f3ea7cc77a572693acf2a6c5c913da99f7ebf4397adf33" reconciled=true

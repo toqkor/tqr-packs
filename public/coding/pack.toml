@@ -1,0 +1,16 @@
+pack_protocol = "harness-pack/v1.1"
+name = "coding"
+version = "2.5.0"
+tier = "public"
+core_api_range = ">=2.0.0,<3.0.0"
+entry_module = "tqr_domain_coding.plugin:CodingPackPlugin"
+plugin_class = "CodingPackPlugin"
+private_quarantined = false
+allow_public_release = true
+max_hook_chars = 8000
+ccm_router = "ccm/README.md"
+factory_spec = "factory.yaml"
+skills_dir = "skills"
+rules_dir = "rules"
+workflows_dir = "workflows"
+description = "Python and Rust AST complexity and CRAP risk analyzer, clean-code CS lexicon CLI, and refactoring safety checker."

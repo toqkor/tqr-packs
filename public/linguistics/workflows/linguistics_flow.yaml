@@ -1,0 +1,28 @@
+id: linguistics_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: linguistics
+description: >-
+  Deterministic English linguistic governance workflow combining orthography
+  and typography validation, CNL/ASD-STE100 sentence checks, and Markov bigram
+  terminology-drift detection.
+stages:
+  - id: orthography_check
+    kind: intake
+    next: cnl_check
+    description: Enforce spelling canon, duplicate-word detection, and clean ASCII typography.
+  - id: cnl_check
+    kind: deterministic
+    next: markov_drift
+    description: Verify CNL sentence length ceilings and active-voice compliance.
+  - id: markov_drift
+    kind: deterministic
+    next: seal_report
+    description: Compute Jensen-Shannon divergence over first-order bigram transitions.
+  - id: seal_report
+    kind: exit
+    description: Emit deterministic SHA-256 linguistic receipt and pass/fail status.
+invariants:
+  - orthography_findings == 0
+  - passive_voice_hits == 0
+  - markov_js_divergence < 0.35

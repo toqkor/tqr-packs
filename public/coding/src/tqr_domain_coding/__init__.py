@@ -1,0 +1,83 @@
+"""Public harness-pack/v1 domain pack for AST complexity, CRAP risk, and CS lexicon."""
+
+from __future__ import annotations
+
+from tqr_domain_coding.code_context_graph import (
+    ACCURACY_TIERS,
+    CODE_GRAPH_EDGE_KINDS,
+    CodeContextGraph,
+    validate_codegraph_census,
+)
+from tqr_domain_coding.plugin import (
+    CODING_PALACE_TUNNELS,
+    CS_LEXICON,
+    MAX_HOOK_CHARS,
+    PACK_NAME,
+    PACK_PROTOCOL,
+    PACK_VERSION,
+    CodingPackPlugin,
+    FunctionMetric,
+    LexiconEntry,
+    analyze_python_source,
+    analyze_rust_source,
+    check_refactoring_safety,
+    classify_crap_band,
+    compute_crap_score,
+    list_lexicon_terms,
+    lookup_lexicon_term,
+    search_codegraph_vault,
+)
+from tqr_domain_coding.review_gates import (
+    MAX_SLICE_NON_TEST_LOC,
+    REVIEW_GATE_RULES,
+    UndoFixResult,
+    UndoTheFixVerifier,
+    audit_python_review_gates,
+    audit_slice_loc,
+    check_ast_complexity_delta,
+)
+from tqr_domain_coding.symlease import (
+    SymbolSignature,
+    SymLeaseCoordinator,
+    classify_source_delta,
+    detect_rw_antidependency_cycles,
+    extract_rust_symbol_signatures,
+    extract_symbol_signatures,
+)
+
+__all__ = [
+    "ACCURACY_TIERS",
+    "CODE_GRAPH_EDGE_KINDS",
+    "CODING_PALACE_TUNNELS",
+    "CS_LEXICON",
+    "MAX_HOOK_CHARS",
+    "MAX_SLICE_NON_TEST_LOC",
+    "PACK_NAME",
+    "PACK_PROTOCOL",
+    "PACK_VERSION",
+    "REVIEW_GATE_RULES",
+    "CodeContextGraph",
+    "CodingPackPlugin",
+    "FunctionMetric",
+    "LexiconEntry",
+    "SymLeaseCoordinator",
+    "SymbolSignature",
+    "UndoFixResult",
+    "UndoTheFixVerifier",
+    "analyze_python_source",
+    "analyze_rust_source",
+    "audit_python_review_gates",
+    "audit_slice_loc",
+    "check_ast_complexity_delta",
+    "check_refactoring_safety",
+    "classify_crap_band",
+    "classify_source_delta",
+    "compute_crap_score",
+    "detect_rw_antidependency_cycles",
+    "extract_rust_symbol_signatures",
+    "extract_symbol_signatures",
+    "list_lexicon_terms",
+    "lookup_lexicon_term",
+    "search_codegraph_vault",
+    "validate_codegraph_census",
+]

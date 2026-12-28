@@ -1,0 +1,80 @@
+site_name: Senior Dev Playbook
+site_description: "Python, Software Engineering, Security, Refactoring -- atomic reference"
+docs_dir: .
+site_dir: ../_site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - tags
+
+nav:
+  - Home: README.md
+  - Python Development:
+      - Overview: python-development/_index.md
+      - Context managers: python-development/context-managers.md
+      - Gradual typing: python-development/type-hints-gradual.md
+      - Generators & iterators: python-development/generators-iterators.md
+      - asyncio fundamentals: python-development/asyncio-fundamentals.md
+      - Dataclasses vs Pydantic: python-development/dataclasses-vs-pydantic.md
+  - Software Engineering:
+      - Overview: software-engineering/_index.md
+      - Single Responsibility: software-engineering/single-responsibility.md
+      - Dependency Injection: software-engineering/dependency-injection.md
+      - Hexagonal Architecture: software-engineering/hexagonal-architecture.md
+      - Repository Pattern: software-engineering/repository-pattern.md
+      - Strategy Pattern: software-engineering/strategy-pattern.md
+  - Security Engineering:
+      - Overview: security-engineering/_index.md
+      - SQL injection: security-engineering/sql-injection.md
+      - Secrets management: security-engineering/secrets-management.md
+      - Insecure deserialization: security-engineering/insecure-deserialization-pickle.md
+      - Dependency pinning: security-engineering/dependency-pinning-hashes.md
+      - Input validation: security-engineering/input-validation.md
+  - Refactoring & Code Quality:
+      - Overview: refactoring-code-quality/_index.md
+      - Extract Function: refactoring-code-quality/extract-function.md
+      - Long Method smell: refactoring-code-quality/long-method-smell.md
+      - Replace Conditional with Polymorphism: refactoring-code-quality/replace-conditional-with-polymorphism.md
+      - Cognitive complexity: refactoring-code-quality/cognitive-complexity.md
+      - Characterization tests: refactoring-code-quality/characterization-tests.md

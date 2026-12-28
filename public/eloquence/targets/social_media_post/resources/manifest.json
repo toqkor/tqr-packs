@@ -1,0 +1,28 @@
+{
+  "target": "social_media_post",
+  "resources": [
+    {
+      "filename": "anderson_chris_uspishni_vystupy_na_ted_2017.pdf",
+      "title": "Uspishni vystupy na TED",
+      "author": "Chris Anderson",
+      "year": 2017,
+      "source_url": "${TQR_PACKS_ROOT}/eloquence/references/resources/anderson_chris_uspishni_vystupy_na_ted_2017.pdf",
+      "pages": 258,
+      "bytes": 1001580,
+      "sha256": "92a62d5468f2f8205a900fc7057fd1f91c6d5c5abe461cc9ba203f87311ca304",
+      "notes": "Ukrainian edition of TED's official guide to idea-focused hooks, narrative tension, and memorable framing."
+    },
+    {
+      "filename": "fcn_communicators_writing_guide.pdf",
+      "title": "Writing and Communication Guide",
+      "author": "Federal Communicators Network (UNT Libraries Archive)",
+      "year": 1998,
+      "source_url": "https://govinfo.library.unt.edu/npr/library/papers/bkgrd/communicators.pdf",
+      "pages": 66,
+      "bytes": 1231803,
+      "sha256": "99545f4601d8a9a4bc4cf1b8e112bdf6fe193181aa3970c904d3691c1725b57f",
+      "notes": "Plain-language public messaging guide on active voice, hook-first structure, and cutting bureaucratic jargon."
+    }
+  ],
+  "updated_at": "2026-11-29T20:23:02Z"
+}

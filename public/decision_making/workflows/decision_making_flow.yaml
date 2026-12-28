@@ -1,0 +1,31 @@
+id: decision_making_flow
+version: "2.0.0"
+protocol: harness-pack/v1
+pack: decision_making
+description: >-
+  Deterministic decision-adjudication pipeline combining Dung grounded
+  argumentation, TOPSIS and VIKOR multi-criteria ranking, and door-type
+  reversibility gating.
+stages:
+  - id: frame_options
+    kind: intake
+    next: classify_door
+    description: Normalize candidate options, criteria weights, and attack graph edges.
+  - id: classify_door
+    kind: branch
+    next: dung_grounded
+    description: Classify action reversibility into ONE_WAY_DOOR or TWO_WAY_DOOR.
+  - id: dung_grounded
+    kind: deterministic
+    next: mcda_score
+    description: Compute conflict-free Dung grounded extension via fixed-point iteration.
+  - id: mcda_score
+    kind: deterministic
+    next: seal_decision
+    description: Compute TOPSIS closeness and VIKOR compromise indices across alternatives.
+  - id: seal_decision
+    kind: exit
+    description: Emit deterministic SHA-256 decision receipt and human-gate flag.
+invariants:
+  - conflict_free_extension == true
+  - one_way_door_requires_human_approval == true

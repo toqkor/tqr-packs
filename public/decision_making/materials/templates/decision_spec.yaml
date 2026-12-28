@@ -1,0 +1,66 @@
+# TQR Decision Specification Template (OKF v0.3 / domain:decision_making)
+decision_id: "DEC-YYYY-MM-DD-001"
+title: "Short imperative decision title"
+status: "draft" # draft | crucible_passed | approved | rejected | killed
+owner: "agent:or-human-id"
+
+classification:
+  cynefin_domain: "complicated" # clear | complicated | complex | chaotic
+  uncertainty_level: "L2"       # L1 | L2 | L3 | L4
+  door_type: "TWO_WAY_DOOR"     # TWO_WAY_DOOR | ONE_WAY_DOOR
+  compute_budget: "B2"          # B0 | B1 | B2 | B3
+  vsm_level: "S3"               # S1 | S2 | S3 | S4 | S5
+
+causal_model:
+  intervention_do: "do(X = ...) -> expected effect on Y"
+  confounders_checked:
+    - "Selection bias / omitted variable 1"
+  batna: "Walk-away alternative & quantified reservation value"
+
+ergodicity_and_tail_risk:
+  ruin_probability_estimate: 0.001
+  max_tolerable_ruin: 0.01
+  cvar_95_limit: "Bounded downside <= X"
+  kelly_fraction: 0.25
+  conformal_alpha: 0.10
+
+criteria:
+  - name: "Impact"
+    direction: "max" # max | min
+    bwm_role: "best" # best | worst | normal
+  - name: "Cost_and_Complexity"
+    direction: "min"
+    bwm_role: "normal"
+  - name: "Tail_Risk"
+    direction: "min"
+    bwm_role: "worst"
+
+options:
+  - id: "opt_a"
+    name: "Option A"
+    reversible: true
+    fire_filters_passed: true
+  - id: "opt_b"
+    name: "Option B"
+    reversible: true
+    fire_filters_passed: true
+  - id: "opt_c"
+    name: "Invention Bypass (A03)"
+    reversible: true
+    fire_filters_passed: true
+
+premortem:
+  failure_modes:
+    - mode: "Primary causal failure mode"
+      leading_indicator: "Observable metric"
+      kill_threshold: "Metric < threshold for N days"
+
+governance:
+  enterprise_signoffs:
+    senior_manager: "pending" # corp-ceo-chief-of-staff
+    tech_lead: "pending"      # corp-vp-engineering
+    product_owner: "pending"  # corp-cpo-product
+    project_manager: "pending" # corp-director-pmo
+    qa_veto: "pending"        # corp-vp-qa-reliability
+  human_approver: "required_only_for_ONE_WAY_DOOR"
+  eu_ai_act_logged: true

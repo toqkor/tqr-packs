@@ -1,0 +1,56 @@
+~= QLOOM/2.0 id="commands.weave.quarantine_recovery" tier=L2 state=SANDBOX_COMPUTE parent="qloom-000000000000" epoch=1 admin=working tag="weave-06-quarantine" hub="tqr-commands"
+
+@charter {
+  goal: "Detect all 17 quarantined command patterns and route to canonical recoveries."
+  lock G0_NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock G0_WIRE_CEILING: budget tokens<=1875 chars<=7500 retries<=3 tol_pct<=5.0
+  mandate M_CONCISE_CLARITY: must "Use concise active English and verify outputs with deterministic checks."
+  mandate M_DOMAIN_RULE: must "Replace unsafe inline, HTTP 403, sandbox, and CWE-78 patterns immediately."
+}
+
+@lattice {
+  relation canonical_cmds(id:id, tier:tier, category:str, cmd:str, bypass:bool) ^count=4 {
+    c_rec_scratch | T0 | "C10_SCRATCH_AUTOMATION_PATTERNS" | "gemini-env-python <SCRATCH_SCRIPT>" | true
+    c_rec_curl | T1 | "C08_DATABASE_NETWORK_API" | "curl -s <TARGET> <URL>" | true
+    c_rec_hook | T0 | "C04_TEST_LINT_QUALITY" | "gemini-env-python .ai/scripts/hook_guard.py" | true
+    c_rec_ls | T0 | "C02_REPO_SEARCH_INSPECTION" | "ls -la <TARGET>" | false
+  }
+  relation blocked_patterns(id:id, tier:tier, blob:ref, pattern_id:str, replacement:ref) ^count=5 {
+    q_inline_py | T2 | ->v_commands_quarantine | "INLINE_PYTHON_MULTILINE_GATE0" | ->c_rec_scratch
+    q_shell_inj | T3 | ->v_commands_quarantine | "SHELL_TRUE_OR_HEREDOC_INJECTION" | ->c_rec_scratch
+    q_http_403 | T2 | ->v_commands_quarantine | "HTTP_403_MISSING_UA_HEADERS" | ->c_rec_curl
+    q_hook_8k | T2 | ->v_commands_quarantine | "QLOOM_OVER_8000B_CEILING" | ->c_rec_hook
+    q_enoent_16 | T2 | ->v_commands_quarantine | "MISSING_FILE_OR_BAD_PATH" | ->c_rec_ls
+  }
+}
+
+@weave mode=share {
+  node n_scan_quarantine spin=Z face=R weight=fine state=CRITIQUE_GATE deps=[] R={"quipu/commands_quarantine.quipu"} W={} -> done
+  node n_map_recovery spin=Z face=R weight=medium state=REASONING deps=[n_scan_quarantine] R={"quipu/commands_atlas.quipu"} W={} -> active
+  node n_apply_guard spin=S face=R weight=fine state=CRITIQUE_GATE deps=[n_map_recovery] R={".ai/scripts/hook_guard.py"} W={"scratch/quarantine_audit.json"} -> pending
+  node n_skip_shell_true spin=Z face=V weight=fine state=CRITIQUE_GATE deps=[n_scan_quarantine] R={"quipu/commands_quarantine.quipu"} W={} -> skipped
+}
+
+@contracts {
+  clause C_QUAR_GUARD {
+    requires: [->c_rec_scratch, ->c_rec_hook, ->c_rec_ls, ->n_apply_guard]
+    ensures: "Enforce canonical replacements for all 17 quarantined command patterns."
+    witness_argv: ["python3", "~/src/tqr/scripts/hook_guard.py"]
+    timeout_s: 60
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_commands_atlas tier=T2 sha256="5bfa48977e2fbab3b755adf2ce28686490930c700feeee29f4a3ffbe8174deb6" bytes=318180 origin="commands_atlas.quipu" uri="quipu://commands/commands_atlas.quipu" wrap="quipu_atlas"
+  blob v_commands_quarantine tier=T2 sha256="e27983cde43fc244c2ab376723360fa27003a154a2bfff5471a4408d0f4f4dc7" bytes=16996 origin="commands_quarantine.quipu" uri="quipu://commands/commands_quarantine.quipu" wrap="quipu_quarantine"
+}
+
+@pulse {
+  focus: ->n_scan_quarantine
+  filament: "[QLOOM::WEAVE] commands.weave.quarantine_recovery | focus=n_scan_quarantine | mode=share"
+  next: ["Consult commands_quarantine.quipu when a Gate 0 pattern triggers.", "Pivot to canonical scratch, WikiService, or hook_guard commands."]
+  blockers: []
+}
+
+=~ knot="qloom-38045b1ea18a" sha256="38045b1ea18a4a37804118a10afff99672f3406201fb8a005d0617d49e354038" reconciled=true

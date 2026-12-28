@@ -1,0 +1,1071 @@
+{
+  "assets": {
+    "docs": [
+      "docs/CONFIGURATION.md",
+      "docs/ONBOARDING_AND_QUICKSTART.md",
+      "docs/SPECIFICATION.md",
+      "docs/TROUBLESHOOTING_AND_DEBUGGING.md",
+      "docs/USAGE_AND_EXAMPLES.md"
+    ],
+    "rules": [
+      "rules/directives-governance.md"
+    ],
+    "skills": [
+      "skills/directives-phrasebook/SKILL.md",
+      "skills/directives/SKILL.md",
+      "skills/verbwire-stdio/SKILL.md"
+    ],
+    "workflows": [
+      "workflows/directives_flow.yaml"
+    ]
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-pack-public",
+    "kind": "SoftwareFactory",
+    "name": "directives",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_command_advisor",
+    "register_context_codecs",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_palace_wings",
+    "register_workbench_views",
+    "register_workflows"
+  ],
+  "module_count": 5,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public harness-pack/v1.1 domain pack for typed uppercase control directives and phrasebook.",
+      "exports": [
+        "ANSI_ESCAPE_RE",
+        "CODEC_HEADER",
+        "CODEC_ID",
+        "CODEC_VERSION",
+        "DIRECTIVES_COMMAND_ADVISOR",
+        "DIRECTIVES_PALACE_TUNNELS",
+        "DIRECTIVE_LEXICON",
+        "DIRECTIVE_PHRASEBOOK",
+        "DIRECTIVE_REGISTRY",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "PHRASEBOOK_SCENARIOS",
+        "SENTINEL",
+        "SHA256_PREFIX_RE",
+        "SINGLE_WORD_MIN_RATIO",
+        "TOKEN_PATTERN",
+        "Direction",
+        "DirectiveCategory",
+        "DirectiveKind",
+        "DirectiveSpec",
+        "DirectivesPackPlugin",
+        "ParamSpec",
+        "PhrasebookEntry",
+        "ScalarType",
+        "VerbWireCasStore",
+        "VerbWireExecutionResult",
+        "__version__",
+        "audit_lexicon_integrity",
+        "decode_frame",
+        "encode_frame",
+        "estimate_bpe_tokens",
+        "extract_stream_frames",
+        "hookimpl",
+        "lexicon_stats",
+        "list_directives",
+        "lookup_directive",
+        "normalize_directive_text",
+        "render_prompt_reference",
+        "run_verbwire_command",
+        "screen_verbwire_argv",
+        "search_phrasebook",
+        "slice_spilled_output",
+        "spill_output_to_frame",
+        "strip_ansi",
+        "summarize_tool_output",
+        "transduce_prose",
+        "validate_typed_value",
+        "verify_dialogue"
+      ],
+      "functions": [],
+      "module": "tqr_domain_directives",
+      "rel_path": "src/tqr_domain_directives/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Flow direction for a control directive across Agent, Harness, and Script.",
+          "methods": [],
+          "name": "Direction"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Syntactic and behavioral class of a control directive.",
+          "methods": [],
+          "name": "DirectiveKind"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Twelve orthogonal functional categories organizing the directive lexicon.",
+          "methods": [],
+          "name": "DirectiveCategory"
+        },
+        {
+          "bases": [
+            "StrEnum"
+          ],
+          "decorators": [],
+          "docstring": "Strict scalar value types for typed key=value slots on wire frames.",
+          "methods": [],
+          "name": "ScalarType"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Typed slot definition attached to a DirectiveSpec.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize ParamSpec into a deterministic JSON-compatible mapping.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "ParamSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Immutable specification of one typed uppercase control directive.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "property"
+              ],
+              "docstring": "Return the number of underscore-separated lexical parts.",
+              "is_async": false,
+              "name": "word_count",
+              "returns": "int"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize DirectiveSpec into a deterministic JSON-compatible dictionary.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "DirectiveSpec"
+        }
+      ],
+      "constants": [
+        "DIRECTIVE_LEXICON",
+        "DIRECTIVE_REGISTRY",
+        "SINGLE_WORD_MIN_RATIO",
+        "TOKEN_PATTERN",
+        "__all__"
+      ],
+      "docstring": "Typed single-word uppercase control directive and command-verb lexicon.",
+      "exports": [
+        "DIRECTIVE_LEXICON",
+        "DIRECTIVE_REGISTRY",
+        "SINGLE_WORD_MIN_RATIO",
+        "TOKEN_PATTERN",
+        "Direction",
+        "DirectiveCategory",
+        "DirectiveKind",
+        "DirectiveSpec",
+        "ParamSpec",
+        "ScalarType",
+        "audit_lexicon_integrity",
+        "lexicon_stats",
+        "list_directives",
+        "lookup_directive"
+      ],
+      "functions": [
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Verify lexical, uniqueness, single-word ratio, and FSM reply invariants.",
+          "is_async": false,
+          "name": "audit_lexicon_integrity",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "category",
+              "type": "str | None"
+            },
+            {
+              "name": "kind",
+              "type": "str | None"
+            },
+            {
+              "name": "direction",
+              "type": "str | None"
+            },
+            {
+              "name": "single_word_only",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "List directives filtered deterministically by category, kind, direction, or width.",
+          "is_async": false,
+          "name": "list_directives",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "category",
+              "type": "str | None"
+            },
+            {
+              "name": "kind",
+              "type": "str | None"
+            },
+            {
+              "name": "direction",
+              "type": "str | None"
+            },
+            {
+              "name": "single_word_only",
+              "type": "bool"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Look up an exact directive token, alias replacement, or ranked keyword matches.",
+          "is_async": false,
+          "name": "lookup_directive",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Compute summary statistics by category, kind, direction, and word count.",
+          "is_async": false,
+          "name": "lexicon_stats",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_directives.lexicon",
+      "rel_path": "src/tqr_domain_directives/lexicon.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "One idiomatic mapping from verbose natural language to typed directive frames.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize PhrasebookEntry into a deterministic JSON-compatible dictionary.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "PhrasebookEntry"
+        }
+      ],
+      "constants": [
+        "CODEC_HEADER",
+        "CODEC_ID",
+        "CODEC_VERSION",
+        "DIRECTIVE_PHRASEBOOK",
+        "PHRASEBOOK_SCENARIOS",
+        "SENTINEL",
+        "__all__"
+      ],
+      "docstring": "Bidirectional control phrasebook, typed @@TOKEN wire codec, and CAS spill helpers.",
+      "exports": [
+        "CODEC_HEADER",
+        "CODEC_ID",
+        "CODEC_VERSION",
+        "DIRECTIVE_PHRASEBOOK",
+        "PHRASEBOOK_SCENARIOS",
+        "SENTINEL",
+        "PhrasebookEntry",
+        "decode_frame",
+        "encode_frame",
+        "estimate_bpe_tokens",
+        "extract_stream_frames",
+        "normalize_directive_text",
+        "render_prompt_reference",
+        "search_phrasebook",
+        "slice_spilled_output",
+        "spill_output_to_frame",
+        "transduce_prose",
+        "validate_typed_value",
+        "verify_dialogue"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Deterministic lightweight token count estimator for compression metrics.",
+          "is_async": false,
+          "name": "estimate_bpe_tokens",
+          "returns": "int"
+        },
+        {
+          "args": [
+            {
+              "name": "raw_value",
+              "type": "Any"
+            },
+            {
+              "name": "scalar_type",
+              "type": "ScalarType"
+            },
+            {
+              "name": "enum_values",
+              "type": "Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate and coerce a wire parameter value against one of 11 ScalarTypes.",
+          "is_async": false,
+          "name": "validate_typed_value",
+          "returns": "tuple[bool, Any, str | None]"
+        },
+        {
+          "args": [
+            {
+              "name": "token",
+              "type": "str"
+            },
+            {
+              "name": "params",
+              "type": "Mapping[str, Any] | None"
+            },
+            {
+              "name": "validate",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Encode a directive token and typed slots into a canonical @@TOKEN line.",
+          "is_async": false,
+          "name": "encode_frame",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "line",
+              "type": "str"
+            },
+            {
+              "name": "validate",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Decode and type-validate a single @@TOKEN wire frame line.",
+          "is_async": false,
+          "name": "decode_frame",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "stream_text",
+              "type": "str"
+            },
+            {
+              "name": "validate",
+              "type": "bool"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Extract only start-of-line @@TOKEN frames from mixed stdout/stderr streams.",
+          "is_async": false,
+          "name": "extract_stream_frames",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "raw_output",
+              "type": "str"
+            },
+            {
+              "name": "verdict_token",
+              "type": "str"
+            },
+            {
+              "name": "target",
+              "type": "str"
+            },
+            {
+              "name": "exit_code",
+              "type": "int"
+            },
+            {
+              "name": "duration_ms",
+              "type": "int | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Compress verbose CLI output into a 1-line typed frame with SHA-256 CAS pointer.",
+          "is_async": false,
+          "name": "spill_output_to_frame",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "raw_output",
+              "type": "str"
+            },
+            {
+              "name": "start_line",
+              "type": "int"
+            },
+            {
+              "name": "end_line",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Return an exact bounded 1-indexed line window from a spilled output payload.",
+          "is_async": false,
+          "name": "slice_spilled_output",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Canonicalize a .dirc directive document idempotently (P(P(x)) == P(x)).",
+          "is_async": false,
+          "name": "normalize_directive_text",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "lines_or_text",
+              "type": "str | Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify frame syntax, typed slots, and FSM reply transitions across a dialogue.",
+          "is_async": false,
+          "name": "verify_dialogue",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "direction",
+              "type": "str | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Transduce verbose natural-language command/status prose into typed @@TOKEN frames.",
+          "is_async": false,
+          "name": "transduce_prose",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "categories",
+              "type": "Sequence[str] | None"
+            },
+            {
+              "name": "max_chars",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Render an ultra-compact LLM system-prompt directive table within max_chars.",
+          "is_async": false,
+          "name": "render_prompt_reference",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "query",
+              "type": "str"
+            },
+            {
+              "name": "scenario",
+              "type": "str | None"
+            },
+            {
+              "name": "direction",
+              "type": "str | None"
+            },
+            {
+              "name": "limit",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Search the 80-entry bidirectional control phrasebook by scenario, direction, or intent.",
+          "is_async": false,
+          "name": "search_phrasebook",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_domain_directives.phrasebook",
+      "rel_path": "src/tqr_domain_directives/phrasebook.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 plugin for typed single-word control directives and phrasebook.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Attach the `directives` CLI subcommand tree onto the root parser.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose directives_lookup, directives_transduce, and directives_phrasebook.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the control-directives-v1 wire codec on PackGateway.",
+              "is_async": false,
+              "name": "register_context_codecs",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Mount /api/v1/packs/directives/{status,lexicon,phrasebook,transduce,verify}.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Directives Workbench navigation view.",
+              "is_async": false,
+              "name": "register_workbench_views",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register the directives wing and 6 canonical 8-field Palace tunnels.",
+              "is_async": false,
+              "name": "register_palace_wings",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register curated prefix-matchable directives CLI recipes.",
+              "is_async": false,
+              "name": "register_command_advisor",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host IDE skills, governance rules, and workflows.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register declarative directives workflow formula.",
+              "is_async": false,
+              "name": "register_workflows",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "DirectivesPackPlugin"
+        }
+      ],
+      "constants": [
+        "DIRECTIVES_COMMAND_ADVISOR",
+        "DIRECTIVES_PALACE_TUNNELS",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "__all__"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for typed single-word control directives.",
+      "exports": [
+        "CODEC_ID",
+        "CODEC_VERSION",
+        "DIRECTIVES_COMMAND_ADVISOR",
+        "DIRECTIVES_PALACE_TUNNELS",
+        "DIRECTIVE_LEXICON",
+        "DIRECTIVE_PHRASEBOOK",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_SLUG",
+        "PACK_VERSION",
+        "DirectivesPackPlugin",
+        "hookimpl"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "fn",
+              "type": "_F"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Attach harness_pack_v1 pluggy hookimpl metadata with pure-stdlib fallback.",
+          "is_async": false,
+          "name": "hookimpl",
+          "returns": "_F"
+        }
+      ],
+      "module": "tqr_domain_directives.plugin",
+      "rel_path": "src/tqr_domain_directives/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Typed result of wrapping one subprocess execution with VerbWire.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize into a JSON-safe dictionary.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "VerbWireExecutionResult"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Content-addressed SHA-256 SPILL/SLICE store (memory or atomic disk directory).",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "root_dir",
+                  "type": "Path | str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "content",
+                  "type": "str"
+                },
+                {
+                  "name": "verdict_token",
+                  "type": "str"
+                },
+                {
+                  "name": "target",
+                  "type": "str"
+                },
+                {
+                  "name": "exit_code",
+                  "type": "int"
+                },
+                {
+                  "name": "duration_ms",
+                  "type": "int"
+                },
+                {
+                  "name": "max_inline_lines",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Store raw stream losslessly by SHA-256 and emit compact @@SPILL frame.",
+              "is_async": false,
+              "name": "spill",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "sha256_prefix",
+                  "type": "str"
+                },
+                {
+                  "name": "start",
+                  "type": "int"
+                },
+                {
+                  "name": "end",
+                  "type": "int"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Retrieve an exact 1-indexed lossless line window with @@CHUNK framing.",
+              "is_async": false,
+              "name": "slice",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Return bounded CAS store inventory statistics.",
+              "is_async": false,
+              "name": "status",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "VerbWireCasStore"
+        }
+      ],
+      "constants": [
+        "ANSI_ESCAPE_RE",
+        "CONTROL_CHAR_RE",
+        "SHA256_PREFIX_RE",
+        "__all__"
+      ],
+      "docstring": "VerbWire typed stdio directive wrapper and content-addressed SPILL/SLICE store.",
+      "exports": [
+        "ANSI_ESCAPE_RE",
+        "SHA256_PREFIX_RE",
+        "VerbWireCasStore",
+        "VerbWireExecutionResult",
+        "run_verbwire_command",
+        "screen_verbwire_argv",
+        "strip_ansi",
+        "summarize_tool_output"
+      ],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Remove ANSI CSI terminal escape sequences deterministically.",
+          "is_async": false,
+          "name": "strip_ansi",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "argv",
+              "type": "Sequence[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Fail-closed Gate-0 validation of an explicit subprocess argument vector.",
+          "is_async": false,
+          "name": "screen_verbwire_argv",
+          "returns": "tuple[bool, str]"
+        },
+        {
+          "args": [
+            {
+              "name": "argv",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "returncode",
+              "type": "int"
+            },
+            {
+              "name": "stdout",
+              "type": "str"
+            },
+            {
+              "name": "stderr",
+              "type": "str"
+            },
+            {
+              "name": "elapsed_ms",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Map raw CLI exit code and output into a canonical verdict token and typed slots.",
+          "is_async": false,
+          "name": "summarize_tool_output",
+          "returns": "tuple[str, dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "argv",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "cas_store",
+              "type": "VerbWireCasStore | None"
+            },
+            {
+              "name": "cwd",
+              "type": "Path | str | None"
+            },
+            {
+              "name": "timeout_sec",
+              "type": "float"
+            },
+            {
+              "name": "max_inline_lines",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Execute one explicit subprocess with shell=False and emit typed VerbWire frames.",
+          "is_async": false,
+          "name": "run_verbwire_command",
+          "returns": "VerbWireExecutionResult"
+        }
+      ],
+      "module": "tqr_domain_directives.verbwire",
+      "rel_path": "src/tqr_domain_directives/verbwire.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Typed single-word uppercase control directives, wire framing parser, and compact agent-script phrasebook.",
+    "entry_module": "tqr_domain_directives.plugin:DirectivesPackPlugin",
+    "manifest_sha256": "9dd3f96d3344d518ad47b243e8ca41a5f3d3c9f866518b3f9491368068d8baf1",
+    "max_hook_chars": 8000,
+    "name": "directives",
+    "plugin_class": "DirectivesPackPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "public",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "directives": "tqr_domain_directives.plugin:DirectivesPackPlugin"
+      }
+    },
+    "name": "tqr-domain-directives",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

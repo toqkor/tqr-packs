@@ -1,0 +1,28 @@
+{
+  "target": "book",
+  "resources": [
+    {
+      "filename": "aesoph_bccampus_self_publishing_guide_2018.pdf",
+      "title": "Self-Publishing Guide: A Reference for Writing and Self-Publishing an Open Textbook",
+      "author": "Lauri M. Aesoph",
+      "year": 2018,
+      "source_url": "https://opentextbc.ca/selfpublishguide/open/download?type=pdf",
+      "pages": 223,
+      "bytes": 3345980,
+      "sha256": "d096dc4b4bf877e600e70857157794de7c28a1d2c1ff326c3914adf2aaeefe82",
+      "notes": "BCcampus Open Education reference for textbook scope, structure, editing, and publishing."
+    },
+    {
+      "filename": "knuth_larrabee_roberts_mathematical_writing_1989.pdf",
+      "title": "Mathematical Writing",
+      "author": "Donald E. Knuth, Tracy Larrabee, Paul M. Roberts",
+      "year": 1989,
+      "source_url": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
+      "pages": 119,
+      "bytes": 555031,
+      "sha256": "9bf404c2c75633a1f39aae97af0b2e9335ce6d83cf386c84906654589b4e82e6",
+      "notes": "Stanford CS209 lecture notes on mathematical and technical book/monograph writing."
+    }
+  ],
+  "updated_at": "2026-11-29T20:23:32Z"
+}

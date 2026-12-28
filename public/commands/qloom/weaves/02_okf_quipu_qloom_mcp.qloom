@@ -1,0 +1,47 @@
+~= QLOOM/2.0 id="commands.weave.okf_protocols" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="okf_quipu_qloom_mcp"
+
+@charter {
+  goal: "Verify OKF frontmatter, QUIPU seals, QLOOM Bernstein weaves, and MCP tool catalogs."
+  lock NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate SAFE_ARGV: must "Validate protocol documents before projecting host plugins or publishing artifacts."
+}
+
+@lattice {
+  relation inputs(id:id, tier:tier, path:str) ^count=2 {
+    art_okf | T0 | "/workspace/okf/index.md"
+    art_mcp | T0 | "/workspace/mcp/tools_manifest.json"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=1 {
+    c_main | verified | T0 | "OKF documents, QUIPU seals, QLOOM DAGs, and MCP schemas pass strict checks." | ->art_okf | _
+  }
+}
+
+@weave mode=share {
+  node t_okf spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/okf/index.md"} W={} -> done
+  node t_seal spin=S face=R weight=medium state=MUTATION_PREPARE deps=[t_okf] R={"/workspace/okf/registries/"} W={"/workspace/okf/state/seal_report.json"} -> active
+  node t_mcp spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_seal] R={"/workspace/mcp/tools_manifest.json"} W={"/workspace/okf/state/mcp_report.json"} -> pending
+}
+
+@contracts {
+  clause C_VERIFY {
+    requires: [->c_main, ->t_seal]
+    ensures: "Confirm deterministic pass with zero quarantine violations."
+    witness_argv: ["tqr-mcp", "--list-tools"]
+    timeout_s: 120
+    rollback_argv: ["tqr", "pack", "list", "--json"]
+  }
+}
+
+@vault {
+  blob v_log_sample tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=128 origin="local_probe" uri="vault://commands/okf_quipu_qloom_mcp" wrap="probe_excerpt"
+}
+
+@pulse {
+  focus: ->t_seal
+  filament: "[QLOOM::FILAMENT] [-1:t_okf] ==> @[0:t_seal|MUTATION_PREPARE] ==> [+1:t_mcp] | save=89.0% | check=OK"
+  next: ["Verify OKF and QUIPU seal invariants.", "Confirm MCP tool names stay within 48 characters."]
+  blockers: []
+}
+
+=~ knot="qloom-d5a13af4f535" sha256="d5a13af4f5351896490e1266b598f32ecce0936a865e7736ec40656303b41e26" reconciled=true

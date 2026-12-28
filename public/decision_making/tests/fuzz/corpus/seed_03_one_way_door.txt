@@ -1,0 +1,1 @@
+public|irreversible|48.0|external|compliance|ruin=0.05|tolerable=0.01

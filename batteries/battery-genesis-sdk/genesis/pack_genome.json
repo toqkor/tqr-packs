@@ -1,0 +1,224 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-genesis-sdk.md",
+      "rules/cascade-context-and-progressive-disclosure.md",
+      "rules/semver-and-protocol-compatibility.md"
+    ],
+    "skills": [
+      "skills/acquire-codebase-knowledge/SKILL.md",
+      "skills/agent-md-refactor/SKILL.md",
+      "skills/battery-genesis-sdk/SKILL.md",
+      "skills/context-cascade-architect/SKILL.md",
+      "skills/corpus-domain-curator/SKILL.md",
+      "skills/custom-agents/SKILL.md",
+      "skills/wf-harness-governance/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-genesis-sdk",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_factory_lines",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 2,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Starter battery for HarnessPack v1 scaffolding previews and conformance pre-checks.",
+      "exports": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "FORBIDDEN_MODULE_PREFIXES",
+        "VALID_TIERS",
+        "GenesisSdkBatteryPlugin",
+        "check_manifest_conformance",
+        "scaffold_pack_preview"
+      ],
+      "functions": [],
+      "module": "tqr_battery_genesis_sdk",
+      "rel_path": "src/tqr_battery_genesis_sdk/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1.1 starter battery for pack scaffolding and conformance pre-checks.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_genesis_scaffold_preview over JSON-RPC 2.0 MCP.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 2 Genesis SDK pack onboarding and genome conformance skill chains.",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose host skill and conditional rule assets bounded under 8000 characters.",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-genesis-sdk Open Factory Spec production line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "GenesisSdkBatteryPlugin"
+        }
+      ],
+      "constants": [
+        "BATTERY_NAME",
+        "BATTERY_VERSION",
+        "CANONICAL_PROTOCOLS",
+        "CORE_FORBIDDEN_PACK_PREFIXES",
+        "FACTORY_STAGES",
+        "FORBIDDEN_MODULE_PREFIXES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "VALID_TIERS"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for pack scaffolding and conformance pre-checks.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "manifest",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Validate a pack.toml dictionary against harness-pack/v1 and CLEAN-002 invariants.",
+          "is_async": false,
+          "name": "check_manifest_conformance",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "tier",
+              "type": "str"
+            },
+            {
+              "name": "version",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            },
+            {
+              "name": "brand_slug",
+              "type": "str"
+            },
+            {
+              "name": "private_quarantined",
+              "type": "bool | None"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Generate a zero-mutation in-memory scaffold preview for a harness-pack/v1 repository.",
+          "is_async": false,
+          "name": "scaffold_pack_preview",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_genesis_sdk.plugin",
+      "rel_path": "src/tqr_battery_genesis_sdk/plugin.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "HarnessPack harness-pack/v1.1 manifest scaffolder (including quarantined private batteries) and clean-room conformance pre-check helper.",
+    "entry_module": "tqr_battery_genesis_sdk.plugin:GenesisSdkBatteryPlugin",
+    "manifest_sha256": "8ddda994540ba1d813d30e1055e543d066a5b6dff378317c1c65ebaa6040c837",
+    "max_hook_chars": 8000,
+    "name": "battery-genesis-sdk",
+    "plugin_class": "GenesisSdkBatteryPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.4.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-genesis-sdk": "tqr_battery_genesis_sdk.plugin:GenesisSdkBatteryPlugin"
+      }
+    },
+    "name": "tqr-battery-genesis-sdk",
+    "requires_python": ">=3.11",
+    "version": "2.4.0"
+  },
+  "schema_version": "2.3.0"
+}

@@ -1,0 +1,16 @@
+pack_protocol = "harness-pack/v1.1"
+name = "quality"
+version = "2.3.0"
+tier = "public"
+core_api_range = ">=2.0.0,<3.0.0"
+entry_module = "tqr_domain_quality.plugin:QualityPackPlugin"
+plugin_class = "QualityPackPlugin"
+private_quarantined = false
+allow_public_release = true
+max_hook_chars = 8000
+ccm_router = "ccm/README.md"
+factory_spec = "factory.yaml"
+skills_dir = "skills"
+rules_dir = "rules"
+workflows_dir = "workflows"
+description = "Public quality engineering pack delivering deterministic SPC, FMEA Action Priority, AIAG MSA, CoQ PAF, Kingman flow metrics, and ISO 9001:2015+Amd 1:2024 edition guards."

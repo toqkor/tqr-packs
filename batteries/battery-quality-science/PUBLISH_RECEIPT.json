@@ -1,0 +1,24 @@
+{
+  "allow_public_release": true,
+  "allowlist_manifest": "PUBLISH_ALLOWLIST.toml",
+  "eloquence_score": 100.0,
+  "files_scanned": 34,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "layers": {
+    "allowlist": true,
+    "clean_room": true,
+    "private_and_cyrillic": true,
+    "rostra_eloquence": true,
+    "secrets_entropy": true
+  },
+  "pack_protocol": "harness-pack/v1.1",
+  "passed": true,
+  "private_quarantined": false,
+  "repo": "battery-quality-science",
+  "rostra_verdict": "PASS",
+  "schema_version": "1.0",
+  "tier": "public",
+  "version": "2.5.0",
+  "zero_cyrillic": true,
+  "zero_secrets": true
+}

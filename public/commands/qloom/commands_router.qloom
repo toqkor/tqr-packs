@@ -1,0 +1,50 @@
+~= QLOOM/2.0 id="commands.router.v2" tier=L4 state=MUTATION_PREPARE parent="none" epoch=1 admin=working tag="commands_router"
+
+@charter {
+  goal: "Route CLI operations through verified prefix-matchable weaves and quarantine gates."
+  lock NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock WIRE_BUDGET: budget tokens<=2000 chars<=8000 retries<=3 tol_pct<=5.0
+  mandate PREFIX_HYGIENE: must "Invoke direct binaries with literal arguments and zero shell chaining."
+}
+
+@lattice {
+  relation weaves(id:id, tier:tier, path:str, scope:str) ^count=4 {
+    w_env | T0 | "/workspace/commands/qloom/weaves/01_env_harness_tdd.qloom" | "env_tdd"
+    w_okf | T0 | "/workspace/commands/qloom/weaves/02_okf_quipu_qloom_mcp.qloom" | "okf_protocols"
+    w_git | T0 | "/workspace/commands/qloom/weaves/03_git_containers_sysadmin.qloom" | "git_containers"
+    w_rec | T0 | "/workspace/commands/qloom/weaves/04_quarantine_recovery.qloom" | "quarantine_recovery"
+  }
+  relation claims(id:id, mod:mod, tier:tier, claim:str, source:ref, supersedes:ref?) ^count=2 {
+    c_q17 | verified | T0 | "All 17 shell quarantine rules scope PreToolUse strictly to run_command." | ->w_rec | _
+    c_pfx | verified | T0 | "Direct binary argv vectors preserve prefix-matchable approval shapes." | ->w_env | _
+  }
+}
+
+@weave mode=share {
+  node t_inspect spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[] R={"/workspace/commands/quipu/commands_quarantine.quipu"} W={} -> done
+  node t_select spin=Z face=R weight=fine state=SANDBOX_COMPUTE deps=[t_inspect] R={"/workspace/commands/qloom/weaves/"} W={} -> active
+  node t_verify spin=S face=R weight=medium state=CRITIQUE_GATE deps=[t_select] R={"/workspace/commands/quipu/commands_quarantine.quipu"} W={"/workspace/commands/state/router_report.json"} -> pending
+}
+
+@contracts {
+  clause C_QUARANTINE_SYNC {
+    requires: [->c_q17, ->t_select]
+    ensures: "Confirm all 17 quarantine rules and 4 command weaves validate cleanly."
+    witness_argv: ["tqr", "doctor", "--json"]
+    timeout_s: 60
+    rollback_argv: ["tqr", "config", "validate", "--json"]
+  }
+}
+
+@vault {
+  blob v_atlas_note tier=T2 sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" bytes=256 origin="public_atlas" uri="vault://commands/atlas_note" wrap="atlas_summary"
+}
+
+@pulse {
+  focus: ->t_select
+  filament: "[QLOOM::FILAMENT] [-1:t_inspect] ==> @[0:t_select|SANDBOX_COMPUTE] ==> [+1:t_verify] | save=88.0% | check=OK"
+  next: ["Select matching command weave.", "Run prefix-matchable verification argv."]
+  blockers: []
+}
+
+=~ knot="qloom-48b330726074" sha256="48b3307260747091d3d6593d4d3e61dd2bb2e634dfdf5c0fbbac6cb1d8245ee2" reconciled=true

@@ -1,0 +1,962 @@
+{
+  "assets": {
+    "docs": [
+      "docs/REFERENCE_AND_TROUBLESHOOTING.md"
+    ],
+    "rules": [
+      "rules/battery-gate0-security.md",
+      "rules/privacy-and-sensitive-data.md",
+      "rules/rule-of-two-and-agent-security.md",
+      "rules/supply-chain-and-lockfile-integrity.md"
+    ],
+    "skills": [
+      "skills/agent-owasp-compliance/SKILL.md",
+      "skills/battery-gate0-security/SKILL.md",
+      "skills/code-security/AGENTS.md",
+      "skills/code-security/README.md",
+      "skills/code-security/SKILL.md",
+      "skills/code-security/rules/_sections.md",
+      "skills/code-security/rules/_template.md",
+      "skills/code-security/rules/authentication-jwt.md",
+      "skills/code-security/rules/best-practice.md",
+      "skills/code-security/rules/code-injection.md",
+      "skills/code-security/rules/command-injection.md",
+      "skills/code-security/rules/correctness.md",
+      "skills/code-security/rules/csrf.md",
+      "skills/code-security/rules/docker.md",
+      "skills/code-security/rules/github-actions.md",
+      "skills/code-security/rules/insecure-crypto.md",
+      "skills/code-security/rules/insecure-deserialization.md",
+      "skills/code-security/rules/insecure-transport.md",
+      "skills/code-security/rules/kubernetes.md",
+      "skills/code-security/rules/maintainability.md",
+      "skills/code-security/rules/memory-safety.md",
+      "skills/code-security/rules/path-traversal.md",
+      "skills/code-security/rules/performance.md",
+      "skills/code-security/rules/prototype-pollution.md",
+      "skills/code-security/rules/race-condition.md",
+      "skills/code-security/rules/regex-dos.md",
+      "skills/code-security/rules/secrets.md",
+      "skills/code-security/rules/sql-injection.md",
+      "skills/code-security/rules/ssrf.md",
+      "skills/code-security/rules/terraform-aws.md",
+      "skills/code-security/rules/terraform-azure.md",
+      "skills/code-security/rules/terraform-gcp.md",
+      "skills/code-security/rules/unsafe-functions.md",
+      "skills/code-security/rules/xss.md",
+      "skills/code-security/rules/xxe.md",
+      "skills/llm-security/AGENTS.md",
+      "skills/llm-security/README.md",
+      "skills/llm-security/SKILL.md",
+      "skills/llm-security/rules/_sections.md",
+      "skills/llm-security/rules/data-poisoning.md",
+      "skills/llm-security/rules/excessive-agency.md",
+      "skills/llm-security/rules/misinformation.md",
+      "skills/llm-security/rules/output-handling.md",
+      "skills/llm-security/rules/prompt-injection.md",
+      "skills/llm-security/rules/sensitive-disclosure.md",
+      "skills/llm-security/rules/supply-chain.md",
+      "skills/llm-security/rules/system-prompt-leakage.md",
+      "skills/llm-security/rules/unbounded-consumption.md",
+      "skills/llm-security/rules/vector-embedding.md",
+      "skills/python-defense-in-depth/SKILL.md",
+      "skills/security-gate/SKILL.md",
+      "skills/semver-gate/SKILL.md",
+      "skills/signed-audit-trails-recipe/SKILL.md",
+      "skills/signed-audit-trails-recipe/references/cedar-policy.md",
+      "skills/signed-audit-trails-recipe/references/ci-cd.md",
+      "skills/signed-audit-trails-recipe/references/hook-wiring.md",
+      "skills/signed-audit-trails-recipe/references/receipt-format.md",
+      "skills/supply-chain-security/SKILL.md",
+      "skills/threat-modeling-stride/SKILL.md"
+    ],
+    "workflows": []
+  },
+  "factory": {
+    "allow_public_release": true,
+    "apiVersion": "ofs/v1",
+    "archetype": "harness-battery-public",
+    "kind": "SoftwareFactory",
+    "name": "battery-gate0-security",
+    "private_quarantined": false,
+    "wire_protocol": "harness-pack/v1.1"
+  },
+  "federated_pack_genesis": true,
+  "hookimpl_methods": [
+    "register_cli_commands",
+    "register_factory_lines",
+    "register_fastapi_routers",
+    "register_gate0_rules",
+    "register_host_assets",
+    "register_mcp_tools",
+    "register_skill_chains"
+  ],
+  "module_count": 6,
+  "modules": [
+    {
+      "classes": [],
+      "constants": [
+        "__all__"
+      ],
+      "docstring": "Public API for the battery-gate0-security harness-pack/v1 starter battery.",
+      "exports": [
+        "MAX_HOOK_CHARS",
+        "REQUIRED_SECURITY_MD_SECTIONS",
+        "BatteryGate0SecurityPlugin",
+        "audit_python_ast",
+        "audit_text_and_ast",
+        "check_hook_budget",
+        "classify_security_finding_validation",
+        "evaluate_two_plane_execpolicy",
+        "get_gate0_regex_rules",
+        "parse_component_security_md",
+        "verify_live_deny_path_contract"
+      ],
+      "functions": [],
+      "module": "tqr_battery_gate0_security",
+      "rel_path": "src/tqr_battery_gate0_security/__init__.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Declarative specification for one Defense-in-Depth security invariant.",
+          "methods": [],
+          "name": "InvariantSpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Single finding emitted by the Defense-in-Depth scanner.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize finding as a redacted dictionary.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, Any]"
+            }
+          ],
+          "name": "SecurityFinding"
+        },
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "Multi-plane Defense-in-Depth security scanner.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "strict_medium",
+                  "type": "bool"
+                },
+                {
+                  "name": "run_external_tools",
+                  "type": "bool"
+                },
+                {
+                  "name": "profile",
+                  "type": "str"
+                },
+                {
+                  "name": "skip_invariants",
+                  "type": "Collection[str]"
+                },
+                {
+                  "name": "include_pqc_advisory",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "",
+              "is_async": false,
+              "name": "__init__",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Clear accumulated findings.",
+              "is_async": false,
+              "name": "reset",
+              "returns": "None"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target",
+                  "type": "Path | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Resolve effective scan profile for a target.",
+              "is_async": false,
+              "name": "effective_profile",
+              "returns": "str"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "resolved_profile",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Return active invariant specifications for the resolved profile and skips.",
+              "is_async": false,
+              "name": "active_invariants",
+              "returns": "tuple[InvariantSpec, ...]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Scan Python source code string via AST and text rules.",
+              "is_async": false,
+              "name": "scan_python_text",
+              "returns": "list[SecurityFinding]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "file_path",
+                  "type": "Path"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Read and scan a Python file on disk.",
+              "is_async": false,
+              "name": "scan_python_file",
+              "returns": "list[SecurityFinding]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "webroot",
+                  "type": "Path"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Audit a web root directory for Rule 18 exposed backups and AI configs.",
+              "is_async": false,
+              "name": "scan_webroot",
+              "returns": "list[SecurityFinding]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "file_path",
+                  "type": "Path"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Dispatch single file scan by extension and filename.",
+              "is_async": false,
+              "name": "scan_file",
+              "returns": "list[SecurityFinding]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target",
+                  "type": "Path"
+                },
+                {
+                  "name": "exclude_dirs",
+                  "type": "frozenset[str]"
+                },
+                {
+                  "name": "webroot_mode",
+                  "type": "bool"
+                },
+                {
+                  "name": "auto_detect_webroots",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Recursively scan a file or directory target.",
+              "is_async": false,
+              "name": "scan_path",
+              "returns": "list[SecurityFinding]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target",
+                  "type": "Path"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Atomically fix INV-26 (Trojan/BiDi codepoints).",
+              "is_async": false,
+              "name": "auto_remediate",
+              "returns": "int"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Count findings grouped by severity level.",
+              "is_async": false,
+              "name": "summary_counts",
+              "returns": "dict[str, int]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Return True when findings breach blocking severity gate.",
+              "is_async": false,
+              "name": "has_blocking_findings",
+              "returns": "bool"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "target",
+                  "type": "str"
+                },
+                {
+                  "name": "signer",
+                  "type": "str | None"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Build SHA-256 attested receipt for scan results.",
+              "is_async": false,
+              "name": "generate_receipt",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "hook_safe",
+                  "type": "bool"
+                },
+                {
+                  "name": "as_json",
+                  "type": "bool"
+                }
+              ],
+              "decorators": [],
+              "docstring": "Format redacted scan results as JSON or text, optionally capped to 8000 chars.",
+              "is_async": false,
+              "name": "format_report",
+              "returns": "str"
+            }
+          ],
+          "name": "DefenseInDepthScanner"
+        }
+      ],
+      "constants": [
+        "BARE_METHOD_ATTRS",
+        "INVARIANT_REGISTRY",
+        "MAX_HOOK_CHARS",
+        "VALID_PROFILES"
+      ],
+      "docstring": "Defense-in-Depth Security Scanner for TQR.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Redact common API tokens and private key headers from diagnostic strings.",
+          "is_async": false,
+          "name": "redact_sensitive_text",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Check whether text contains hardcoded secret or private-key patterns.",
+          "is_async": false,
+          "name": "check_gate_0_secrets",
+          "returns": "tuple[bool, str]"
+        },
+        {
+          "args": [
+            {
+              "name": "body",
+              "type": "str"
+            },
+            {
+              "name": "max_chars",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Truncate text cleanly to <= max_chars.",
+          "is_async": false,
+          "name": "enforce_hook_budget",
+          "returns": "tuple[str, bool]"
+        },
+        {
+          "args": [
+            {
+              "name": "profile_id",
+              "type": "str"
+            },
+            {
+              "name": "invariants",
+              "type": "list[InvariantSpec] | tuple[InvariantSpec, ...]"
+            },
+            {
+              "name": "detector",
+              "type": "Any"
+            },
+            {
+              "name": "target_discoverer",
+              "type": "Any"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Register an external security profile dynamically.",
+          "is_async": false,
+          "name": "register_security_profile",
+          "returns": "None"
+        },
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return tuple of registered scan profile identifiers.",
+          "is_async": false,
+          "name": "get_valid_profiles",
+          "returns": "tuple[str, ...]"
+        },
+        {
+          "args": [
+            {
+              "name": "target",
+              "type": "Path"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Detect whether `target` belongs to a webroot project or generic codebase.",
+          "is_async": false,
+          "name": "detect_project_profile",
+          "returns": "str"
+        },
+        {
+          "args": [
+            {
+              "name": "root",
+              "type": "Path"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Load ignored directory/file entries from `<root>/.secgateignore`.",
+          "is_async": false,
+          "name": "load_secgate_ignores",
+          "returns": "frozenset[str]"
+        },
+        {
+          "args": [
+            {
+              "name": "root",
+              "type": "Path"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Discover curated scan targets and webroot flags for any project root.",
+          "is_async": false,
+          "name": "discover_scan_targets",
+          "returns": "list[tuple[Path, bool]]"
+        },
+        {
+          "args": [
+            {
+              "name": "file_path",
+              "type": "str"
+            },
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "lines",
+              "type": "list[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Opt-in read-only scan for 256-bit ECC & sub-3072 RSA primitives.",
+          "is_async": false,
+          "name": "scan_pqc_advisory_text",
+          "returns": "list[SecurityFinding]"
+        }
+      ],
+      "module": "tqr_battery_gate0_security.did_scanner",
+      "rel_path": "src/tqr_battery_gate0_security/did_scanner.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [],
+      "docstring": "NASA JPL Power-of-10 / 12-Rule Python AST Gate.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "source",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit Python source code against NASA Power-of-10 / 12-Rule AST invariants.",
+          "is_async": false,
+          "name": "audit_nasa_power_of_ten",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_gate0_security.nasa_power_of_ten",
+      "rel_path": "src/tqr_battery_gate0_security/nasa_power_of_ten.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "Declarative baseline entry for a common software security weakness.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [],
+              "docstring": "Serialize entry into JSON-compatible primitive fields.",
+              "is_async": false,
+              "name": "to_dict",
+              "returns": "dict[str, object]"
+            }
+          ],
+          "name": "CommonVulnerabilitySpec"
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True, slots=True)"
+          ],
+          "docstring": "OWASP Agentic Security Initiative (ASI) Top 10 (2026) control entry.",
+          "methods": [],
+          "name": "OwaspAsiControl"
+        }
+      ],
+      "constants": [
+        "COMMON_VULNERABILITY_CATALOG",
+        "OWASP_ASI_CATALOG"
+      ],
+      "docstring": "Public Common Vulnerability & OWASP Agentic ASI-01..ASI-10 Auditor.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "evidence_text",
+              "type": "str"
+            },
+            {
+              "name": "active_invariants",
+              "type": "tuple[str, ...] | list[str]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Audit text or active invariant coverage against OWASP Agentic ASI-01..ASI-10.",
+          "is_async": false,
+          "name": "audit_owasp_asi",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_gate0_security.owasp_asi",
+      "rel_path": "src/tqr_battery_gate0_security/owasp_asi.py",
+      "wave": 4
+    },
+    {
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [],
+          "docstring": "HarnessPack v1 plugin supplying Gate-0 regex rules and AST security auditing.",
+          "methods": [
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register linear-time regex rule dicts into tqr-core's Gate-0 scanner.",
+              "is_async": false,
+              "name": "register_gate0_rules",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose battery_gate0_audit and sec_did_audit to composable MCP servers.",
+              "is_async": false,
+              "name": "register_mcp_tools",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                },
+                {
+                  "name": "subparsers",
+                  "type": "Any"
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register `sec-did-audit` CLI subcommand.",
+              "is_async": false,
+              "name": "register_cli_commands",
+              "returns": "list[str]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose optional FastAPI router under `/api/v1/packs/battery-gate0-security`.",
+              "is_async": false,
+              "name": "register_fastapi_routers",
+              "returns": "list[tuple[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Expose 3 Gate-0 security and supply-chain skill chains (2 eloquence-gated, 1 internal).",
+              "is_async": false,
+              "name": "register_skill_chains",
+              "returns": "list[dict[str, Any]]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register bounded host skill and conditional rule assets (<= 8000 chars each).",
+              "is_async": false,
+              "name": "register_host_assets",
+              "returns": "dict[str, Any]"
+            },
+            {
+              "args": [
+                {
+                  "name": "self",
+                  "type": null
+                }
+              ],
+              "decorators": [
+                "hookimpl"
+              ],
+              "docstring": "Register battery-gate0-security Open Factory Spec line metadata.",
+              "is_async": false,
+              "name": "register_factory_lines",
+              "returns": "list[dict[str, Any]]"
+            }
+          ],
+          "name": "BatteryGate0SecurityPlugin"
+        }
+      ],
+      "constants": [
+        "FACTORY_STAGES",
+        "MAX_HOOK_CHARS",
+        "PACK_NAME",
+        "PACK_PROTOCOL",
+        "PACK_VERSION"
+      ],
+      "docstring": "Self-contained harness-pack/v1.1 plugin for Gate-0 pre-flight text/AST invariants.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [],
+          "decorators": [],
+          "docstring": "Return declarative Gate-0 regex rule dicts compatible with tqr.protocols.gate0.",
+          "is_async": false,
+          "name": "get_gate0_regex_rules",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "payload",
+              "type": "str"
+            },
+            {
+              "name": "max_chars",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify a hook payload stays strictly within 1..8000 characters.",
+          "is_async": false,
+          "name": "check_hook_budget",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "source",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Inspect Python source via stdlib AST for unsafe calls, shell flags, and bare excepts.",
+          "is_async": false,
+          "name": "audit_python_ast",
+          "returns": "list[dict[str, Any]]"
+        },
+        {
+          "args": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "mode",
+              "type": "str"
+            },
+            {
+              "name": "max_chars",
+              "type": "int"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Run Gate-0 hook budget, regex rules, and optional Python AST audit.",
+          "is_async": false,
+          "name": "audit_text_and_ast",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_gate0_security.plugin",
+      "rel_path": "src/tqr_battery_gate0_security/plugin.py",
+      "wave": 4
+    },
+    {
+      "classes": [],
+      "constants": [
+        "REQUIRED_SECURITY_MD_SECTIONS",
+        "VALID_SANDBOX_MODES"
+      ],
+      "docstring": "Component SECURITY.md parser, two-plane execpolicy evaluator, and deny-path verifier.",
+      "exports": [],
+      "functions": [
+        {
+          "args": [
+            {
+              "name": "markdown_text",
+              "type": "str"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Parse and validate a component-level SECURITY.md threat model document.",
+          "is_async": false,
+          "name": "parse_component_security_md",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "command_argv",
+              "type": "Sequence[str]"
+            },
+            {
+              "name": "sandbox_mode",
+              "type": "str"
+            },
+            {
+              "name": "rules",
+              "type": "Sequence[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Evaluate two-plane execution security (sandbox mode + prefix execution policy).",
+          "is_async": false,
+          "name": "evaluate_two_plane_execpolicy",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "finding",
+              "type": "Mapping[str, Any]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Classify a security finding across Threat Model -> Static Hypothesis -> Sandbox PoC stages.",
+          "is_async": false,
+          "name": "classify_security_finding_validation",
+          "returns": "dict[str, Any]"
+        },
+        {
+          "args": [
+            {
+              "name": "probes",
+              "type": "Sequence[Mapping[str, Any]]"
+            }
+          ],
+          "decorators": [],
+          "docstring": "Verify that live negative/deny-path probes fail closed with zero secret leakage.",
+          "is_async": false,
+          "name": "verify_live_deny_path_contract",
+          "returns": "dict[str, Any]"
+        }
+      ],
+      "module": "tqr_battery_gate0_security.threat_and_execpolicy",
+      "rel_path": "src/tqr_battery_gate0_security/threat_and_execpolicy.py",
+      "wave": 4
+    }
+  ],
+  "pack": {
+    "allow_public_release": true,
+    "core_api_range": ">=2.0.0,<3.0.0",
+    "description": "Gate-0 pre-flight invariants, <=8000-char hook guard, and secret hygiene",
+    "entry_module": "tqr_battery_gate0_security.plugin:BatteryGate0SecurityPlugin",
+    "manifest_sha256": "e7281b1196b40c6f3452445bf6eed31cf27deacecb119f3305b6339bd7f7f097",
+    "max_hook_chars": 8000,
+    "name": "battery-gate0-security",
+    "plugin_class": "BatteryGate0SecurityPlugin",
+    "private_quarantined": false,
+    "protocol": "harness-pack/v1.1",
+    "tier": "battery",
+    "version": "2.5.0"
+  },
+  "pyproject": {
+    "dependencies": [],
+    "entry_points": {
+      "harness.packs.v1": {
+        "battery-gate0-security": "tqr_battery_gate0_security.plugin:BatteryGate0SecurityPlugin"
+      }
+    },
+    "name": "tqr-battery-gate0-security",
+    "requires_python": ">=3.11",
+    "version": "2.5.0"
+  },
+  "schema_version": "2.3.0"
+}

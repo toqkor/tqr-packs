@@ -1,0 +1,16 @@
+pack_protocol = "harness-pack/v1.1"
+name = "evals_governance"
+version = "2.5.0"
+tier = "public"
+core_api_range = ">=2.0.0,<3.0.0"
+entry_module = "tqr_domain_evals_governance.plugin:EvalsGovernancePackPlugin"
+plugin_class = "EvalsGovernancePackPlugin"
+private_quarantined = false
+allow_public_release = true
+max_hook_chars = 8000
+ccm_router = "ccm/README.md"
+factory_spec = "factory.yaml"
+skills_dir = "skills"
+rules_dir = "rules"
+workflows_dir = "workflows"
+description = "Sealed holdout eval SHA-256 integrity verifier, canary drift monitor, and Goodhart proxy-gaming plus AI risk-tier rubric evaluator enforcing author != verifier."

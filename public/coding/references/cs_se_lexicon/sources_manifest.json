@@ -1,0 +1,328 @@
+{
+  "sources": [
+    {
+      "id": "src-ahmad-2020",
+      "title": "40 Algorithms Every Programmer Should Know",
+      "publisher": "Packt",
+      "year": 2020,
+      "lang": "en",
+      "url": "",
+      "sha256": "c4d5ced1be53153ceb0a804c76dcecb04b28660f4d16bf13d39199d55d49b431"
+    },
+    {
+      "id": "src-bash-abs-2014",
+      "title": "Advanced Bash-Scripting Guide",
+      "publisher": "TLDP",
+      "year": 2014,
+      "lang": "en",
+      "url": "",
+      "sha256": "1f1e35bea2619908283a8be1427ff2c45f95025553bddaebd10a316fcfb5862e"
+    },
+    {
+      "id": "src-bash-notes-2018",
+      "title": "Bash Notes for Professionals",
+      "publisher": "GoalKicker",
+      "year": 2018,
+      "lang": "en",
+      "url": "",
+      "sha256": "6e87ed88a28701ac0032b1aed7bdcbfb515af1ff54658b4c137034aea53034d0"
+    },
+    {
+      "id": "src-cormen-clrs-2009",
+      "title": "Introduction to Algorithms (CLRS 3rd Ed.)",
+      "publisher": "MIT Press",
+      "year": 2009,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-cormen-unlocked-2013",
+      "title": "Algorithms Unlocked",
+      "publisher": "MIT Press",
+      "year": 2013,
+      "lang": "en",
+      "url": "",
+      "sha256": "0dc7c362f7af6bef16fffd6f8d20c83b9fa080cec08ccad0f2cc6ba329eb049c"
+    },
+    {
+      "id": "src-dev-plain-text-2026",
+      "title": "DEV_plain_text Consolidated Technical Corpus & GitHub Catalogs",
+      "publisher": "TQR / C:\\DEV",
+      "year": 2026,
+      "lang": "uk",
+      "url": "",
+      "sha256": "88a85ba4d5a8126f66bcb7180c7369422a52d933dde64a7b9c1d775dca5e575b"
+    },
+    {
+      "id": "src-diataxis-2024",
+      "title": "Diataxis Technical Documentation Framework",
+      "publisher": "Daniele Procida",
+      "year": 2024,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-gjengset-2021",
+      "title": "Rust for Rustaceans",
+      "publisher": "No Starch Press (Jon Gjengset)",
+      "year": 2021,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-gof-1994",
+      "title": "Design Patterns (GoF)",
+      "publisher": "Addison-Wesley",
+      "year": 1994,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-heineman-2016",
+      "title": "Algorithms in a Nutshell",
+      "publisher": "O'Reilly Media",
+      "year": 2016,
+      "lang": "en",
+      "url": "",
+      "sha256": "ce611eed477f2980866e934bfb4788fcd521e8623a706161b6eef2782268490a"
+    },
+    {
+      "id": "src-hellerstein-2007",
+      "title": "Architecture of a Database System",
+      "publisher": "Foundations and Trends in Databases",
+      "year": 2007,
+      "lang": "en",
+      "url": "",
+      "sha256": "470c15015924a0bb38fbcf94016b4b39f4a44a79afab6e0ee251894afedb89fc"
+    },
+    {
+      "id": "src-henney-2010",
+      "title": "97 Things Every Programmer Should Know",
+      "publisher": "O'Reilly Media",
+      "year": 2010,
+      "lang": "en",
+      "url": "",
+      "sha256": "2b7ca12c6661092ee94d16f60a6bc7ad0aee97082ef575c10621d7469ef5de5a"
+    },
+    {
+      "id": "src-horton-2013",
+      "title": "Beginning C (5th Ed.)",
+      "publisher": "Apress",
+      "year": 2013,
+      "lang": "en",
+      "url": "",
+      "sha256": "fe076cc512f16ad1e89df4ec3f49fa53e2b5f268797fae7d4f29c7c05317afd3"
+    },
+    {
+      "id": "src-hunt-thomas-2019",
+      "title": "The Pragmatic Programmer (20th Anniversary Ed.)",
+      "publisher": "Addison-Wesley",
+      "year": 2019,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-hyde-2020",
+      "title": "Write Great Code, Vol. 2",
+      "publisher": "No Starch Press",
+      "year": 2020,
+      "lang": "en",
+      "url": "",
+      "sha256": "f54bb46a828d39a7434ea4e0908213145d346fe6d51a253836cd61e85e9ecd0c"
+    },
+    {
+      "id": "src-kleppmann-2017",
+      "title": "Designing Data-Intensive Applications",
+      "publisher": "O'Reilly Media",
+      "year": 2017,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-knr-1988",
+      "title": "The C Programming Language (2nd Ed.)",
+      "publisher": "Prentice Hall",
+      "year": 1988,
+      "lang": "en",
+      "url": "",
+      "sha256": "2a6acd17d96d6d94c904d14381afb80af45b24025c1095655e404869178b1556"
+    },
+    {
+      "id": "src-kp-1984",
+      "title": "The Unix Programming Environment / Practice of Programming",
+      "publisher": "Prentice Hall / Addison-Wesley",
+      "year": 1999,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-linden-1994",
+      "title": "Expert C Programming: Deep C Secrets",
+      "publisher": "Prentice Hall",
+      "year": 1994,
+      "lang": "en",
+      "url": "",
+      "sha256": "d441ef1f152e2a044a817f220c05020e69a2634e2cd036540ee0bd90f1951361"
+    },
+    {
+      "id": "src-martin-clean-arch-2017",
+      "title": "Clean Architecture",
+      "publisher": "Prentice Hall",
+      "year": 2017,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-meyer-oosc-1997",
+      "title": "Object-Oriented Software Construction (2nd Ed.)",
+      "publisher": "Prentice Hall",
+      "year": 1997,
+      "lang": "en",
+      "url": "",
+      "sha256": "4e169a224317d51493885303812b03d12250b2f7bccaf16c5eafa31fd2f8e109"
+    },
+    {
+      "id": "src-meyer-touch-2009",
+      "title": "Touch of Class: Learning to Program Well",
+      "publisher": "Springer",
+      "year": 2009,
+      "lang": "en",
+      "url": "",
+      "sha256": "13e8fcd7f3c6332d386073bceedda9fd72c14e30900646d0f3f14ee7eae2793b"
+    },
+    {
+      "id": "src-ousterhout-2018",
+      "title": "A Philosophy of Software Design",
+      "publisher": "Yaknyam Press (John Ousterhout)",
+      "year": 2018,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-prinz-2015",
+      "title": "C in a Nutshell (O'Reilly)",
+      "publisher": "O'Reilly Media",
+      "year": 2015,
+      "lang": "en",
+      "url": "",
+      "sha256": "2976ac2c34dd6ccbd3f1dc7bee67fbef151b0cb1eb8290f2d0a71558c2137212"
+    },
+    {
+      "id": "src-ramalho-2022",
+      "title": "Fluent Python (2nd Ed.)",
+      "publisher": "O'Reilly Media",
+      "year": 2022,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-rosen-2019",
+      "title": "Discrete Mathematics and Its Applications (8th Ed.)",
+      "publisher": "McGraw-Hill",
+      "year": 2019,
+      "lang": "en",
+      "url": "",
+      "sha256": "a6cc791ea4b46a1d9c882be1b8205a5bc23f9a04b2da12214f67cd23c32f7257"
+    },
+    {
+      "id": "src-rust-by-ex-2020",
+      "title": "Rust by Example",
+      "publisher": "Rust Project",
+      "year": 2020,
+      "lang": "en",
+      "url": "",
+      "sha256": "a8895d0ad34ce3ce34352e47d5bdcef51faf7b54dab6439349e7244e0c65f425"
+    },
+    {
+      "id": "src-rust-prog-2018",
+      "title": "Programming Rust",
+      "publisher": "O'Reilly Media",
+      "year": 2018,
+      "lang": "en",
+      "url": "",
+      "sha256": "7c439641733bb24548831a0fd06ba3cc03aaebdfb35f86798965215f0ce0df9c"
+    },
+    {
+      "id": "src-shaw-2015",
+      "title": "Learn C the Hard Way",
+      "publisher": "Addison-Wesley",
+      "year": 2015,
+      "lang": "en",
+      "url": "",
+      "sha256": "40885efa68474d67768a9c16fdfbc014b9158b85e210f169e9cf4831c61192b1"
+    },
+    {
+      "id": "src-sicp-1996",
+      "title": "Structure and Interpretation of Computer Programs",
+      "publisher": "MIT Press",
+      "year": 1996,
+      "lang": "en",
+      "url": "",
+      "sha256": "b032dec6d002b8beb52d0afbdb6bc2dc69bc8f7e21d490fbbb9c72f302e20a2a"
+    },
+    {
+      "id": "src-contributor-dev",
+      "title": "Medium Python Articles & Awesome Python Learning Corpus",
+      "publisher": "GitHub / C:\\DEV",
+      "year": 2026,
+      "lang": "uk",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-stevens-apue-2013",
+      "title": "Advanced Programming in the UNIX Environment (3rd Ed.)",
+      "publisher": "Addison-Wesley",
+      "year": 2013,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "src-swebok-2014",
+      "title": "Guide to the Software Engineering Body of Knowledge (SWEBOK)",
+      "publisher": "IEEE Computer Society",
+      "year": 2014,
+      "lang": "en",
+      "url": "",
+      "sha256": "8c6bc138a74a8827d9f1bd55c006cb0af755590941590734be51521b8c789b52"
+    },
+    {
+      "id": "src-sweigart-2019",
+      "title": "Automate the Boring Stuff with Python (2nd Ed.)",
+      "publisher": "No Starch Press",
+      "year": 2019,
+      "lang": "en",
+      "url": "",
+      "sha256": "f7a2b11e49f8791832dcaf257de0e6a402bbe154145dd45f938a01024b276461"
+    },
+    {
+      "id": "src-tanenbaum-2013",
+      "title": "Structured Computer Organization",
+      "publisher": "Pearson / Prentice Hall",
+      "year": 2013,
+      "lang": "en",
+      "url": "",
+      "sha256": "3f4ce32d2ab1cca1aa6b5b1587765c307ea912ed46cfd2c6502b6f65494088c3"
+    },
+    {
+      "id": "src-williams-2014",
+      "title": "Style: Lessons in Clarity and Grace",
+      "publisher": "Pearson (Joseph M. Williams)",
+      "year": 2014,
+      "lang": "en",
+      "url": "",
+      "sha256": ""
+    }
+  ]
+}

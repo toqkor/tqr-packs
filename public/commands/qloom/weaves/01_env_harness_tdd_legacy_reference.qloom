@@ -1,0 +1,55 @@
+~= QLOOM/2.0 id="commands.weave.env_harness_tdd" tier=L2 state=SANDBOX_COMPUTE parent="qloom-000000000000" epoch=1 admin=working tag="weave-01-env-tdd" hub="tqr-commands"
+
+@charter {
+  goal: "Run conda gemini-env scripts, ruff, mypy, and pytest in TDD waves."
+  lock G0_NO_SHELL_INTERP: forbid "cwe78_shell_interpolation"
+  lock G0_WIRE_CEILING: budget tokens<=1875 chars<=7500 retries<=3 tol_pct<=5.0
+  mandate M_CONCISE_CLARITY: must "Use concise active English and verify outputs with deterministic checks."
+  mandate M_DOMAIN_RULE: must "Write scratch Python files instead of inline -c scripts."
+}
+
+@lattice {
+  relation canonical_cmds(id:id, tier:tier, category:str, cmd:str, bypass:bool) ^count=4 {
+    c_scratch | T0 | "C10_SCRATCH_AUTOMATION_PATTERNS" | "gemini-env-python <SCRATCH_SCRIPT>" | true
+    c_ruff | T0 | "C04_TEST_LINT_QUALITY" | "gemini-env-ruff <TARGET>" | true
+    c_mypy | T0 | "C04_TEST_LINT_QUALITY" | "gemini-env-mypy <TARGET>" | true
+    c_pytest | T0 | "C04_TEST_LINT_QUALITY" | "gemini-env-pytest -q <TARGET>" | true
+  }
+  relation blocked_patterns(id:id, tier:tier, blob:ref, pattern_id:str, replacement:ref) ^count=3 {
+    q_inline | T2 | ->v_commands_quarantine | "INLINE_PYTHON_MULTILINE_GATE0" | ->c_scratch
+    q_sandbox | T2 | ->v_commands_quarantine | "SANDBOX_READONLY_OR_MISSING_CONDA" | ->c_scratch
+    q_pypath | T2 | ->v_commands_quarantine | "MISSING_MODULE_OR_PYTHONPATH" | ->c_pytest
+  }
+}
+
+@weave mode=share {
+  node n_stage_env spin=Z face=R weight=fine state=DOC_RESOLUTION deps=[] R={"pyproject.toml"} W={} -> done
+  node n_write_scratch spin=S face=R weight=medium state=MUTATION_PREPARE deps=[n_stage_env] R={"pyproject.toml"} W={"scratch/task.py"} -> active
+  node n_lint_types spin=Z face=R weight=fine state=CRITIQUE_GATE deps=[n_write_scratch] R={"src/", "scratch/task.py"} W={} -> pending
+  node n_run_pytest spin=S face=R weight=medium state=CRITIQUE_GATE deps=[n_lint_types] R={"tests/"} W={"artifacts/test_report.json"} -> pending
+  node n_skip_inline_c spin=Z face=V weight=fine state=CRITIQUE_GATE deps=[n_stage_env] R={"quipu/commands_quarantine.quipu"} W={} -> skipped
+}
+
+@contracts {
+  clause C_TDD_GREEN {
+    requires: [->c_scratch, ->c_ruff, ->c_pytest, ->n_run_pytest]
+    ensures: "Run ruff check and pytest via gemini-env with zero inline scripts."
+    witness_argv: ["python3", "-m", "pytest", "-q"]
+    timeout_s: 120
+    rollback_argv: ["git", "status", "--short"]
+  }
+}
+
+@vault {
+  blob v_commands_atlas tier=T2 sha256="5bfa48977e2fbab3b755adf2ce28686490930c700feeee29f4a3ffbe8174deb6" bytes=318180 origin="commands_atlas.quipu" uri="quipu://commands/commands_atlas.quipu" wrap="quipu_atlas"
+  blob v_commands_quarantine tier=T2 sha256="e27983cde43fc244c2ab376723360fa27003a154a2bfff5471a4408d0f4f4dc7" bytes=16996 origin="commands_quarantine.quipu" uri="quipu://commands/commands_quarantine.quipu" wrap="quipu_quarantine"
+}
+
+@pulse {
+  focus: ->n_stage_env
+  filament: "[QLOOM::WEAVE] commands.weave.env_harness_tdd | focus=n_stage_env | mode=share"
+  next: ["Run ruff and mypy before pytest.", "Keep all multi-line scripts in scratch files."]
+  blockers: []
+}
+
+=~ knot="qloom-54af35c2e4ca" sha256="54af35c2e4ca469e7c0363ef6fac6c610625c9417529f94113c2fc61c7b45eec" reconciled=true
