@@ -1,6 +1,6 @@
 # tqr-domain-coding
 
-[![Version: 2.3.0](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
+[![Version: 2.5.0](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
 [![Protocol: harness-pack/v1.1](https://img.shields.io/badge/protocol-harness--pack%2Fv1.1-10b981.svg)](pack.toml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -8,21 +8,40 @@
 
 **`tqr-domain-coding`** ships a public `harness-pack/v1` domain pack for static code quality analysis. It measures Python and Rust AST complexity, computes exact CRAP risk scores, guards refactoring signatures, and mounts the `cs-lexicon` CLI subcommand dynamically onto `tqr-core`.
 
+## The Problem
+
 This pack stops code decay early by parsing Python ASTs and Rust source blocks locally with zero external runtime dependencies. It highlights defensive smells and pairs diagnostics with a curated computer science lexicon.
 
----
+## Quickstart
 
-## When NOT to Use
+```bash
+# 1. Run the zero-mutation quickstart demo
+python3 examples/01_quickstart_demo.py
 
-* **Compiler type or borrow checks:** Pair this pack with `mypy --strict` and `cargo clippy` for complete static type and lifetime verification.
+# 2. Execute unit, CLI, MCP, and ASGI tests
+pytest -q tests/test_pack.py
 
-* **Live CPU or memory profiling:** Run `cProfile`, `py-spy`, or `perf` when measuring production latency and heap allocations.
+# 3. Query the mounted CLI subcommand through tqr-core
+tqr cs-lexicon lookup crap --json
+tqr cs-lexicon list --json
+```
 
-* **Automatic source formatting:** Run `ruff format` or `rustfmt` for formatting changes; this pack performs read-only analysis only.
+### Minimal Python Example
 
----
+```python
+from tqr_domain_coding import analyze_python_source, lookup_lexicon_term
 
-## Architecture and Capabilities
+report = analyze_python_source(
+    "def double_positive(n: int) -> int:\n    return n * 2 if n > 0 else 0\n",
+    coverage_map={"double_positive": 1.0},
+)
+entry = lookup_lexicon_term("crap")
+print(report["max_crap_score"], entry["term"] if entry else None)
+```
+
+## Key Capabilities
+
+### Architecture and Capabilities
 
 ```text
   tqr-core PackRegistry (harness-pack/v1)
@@ -53,38 +72,15 @@ This pack stops code decay early by parsing Python ASTs and Rust source blocks l
 | **Workbench Tab** | `pack-coding` (`#view=pack-coding`) | Displays status inside `<Display Name> OS` at `<bind_host>:8010/os` |
 | **Palace Wing** | `coding` | Exposes dynamic tunnels toward `commands` and `quality` |
 
----
+## When NOT to Use
 
-## Quickstart in 60 Seconds
+* **Compiler type or borrow checks:** Pair this pack with `mypy --strict` and `cargo clippy` for complete static type and lifetime verification.
 
-```bash
-# 1. Run the zero-mutation quickstart demo
-python3 examples/01_quickstart_demo.py
+* **Live CPU or memory profiling:** Run `cProfile`, `py-spy`, or `perf` when measuring production latency and heap allocations.
 
-# 2. Execute unit, CLI, MCP, and ASGI tests
-pytest -q tests/test_pack.py
+* **Automatic source formatting:** Run `ruff format` or `rustfmt` for formatting changes; this pack performs read-only analysis only.
 
-# 3. Query the mounted CLI subcommand through tqr-core
-tqr cs-lexicon lookup crap --json
-tqr cs-lexicon list --json
-```
-
-### Minimal Python Example
-
-```python
-from tqr_domain_coding import analyze_python_source, lookup_lexicon_term
-
-report = analyze_python_source(
-    "def double_positive(n: int) -> int:\n    return n * 2 if n > 0 else 0\n",
-    coverage_map={"double_positive": 1.0},
-)
-entry = lookup_lexicon_term("crap")
-print(report["max_crap_score"], entry["term"] if entry else None)
-```
-
----
-
-## Documentation Navigation
+## Docs & License
 
 ### Tutorials and Configuration
 
@@ -101,9 +97,5 @@ print(report["max_crap_score"], entry["term"] if entry else None)
 | [Normative Specification](docs/SPECIFICATION.md) | Spec | CRAP formula, smell rules, and refactor contracts |
 | [Troubleshooting](docs/TROUBLESHOOTING_AND_DEBUGGING.md) | How-To | Fixes for CLI mounts, parse errors, and CRAP alerts |
 | [CCM Router](ccm/README.md), [Skill](SKILL.md), [Changelog](CHANGELOG.md) | Governance | L1 cascade routing, agent instructions, release log |
-
----
-
-## License
 
 MIT License. Read [LICENSE](LICENSE) for full terms.

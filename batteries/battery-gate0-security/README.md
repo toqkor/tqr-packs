@@ -1,6 +1,6 @@
 # battery-gate0-security
 
-[![Version: 2.0.0](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
+[![Version: 2.5.0](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
 [![Protocol: harness-pack/v1](https://img.shields.io/badge/protocol-harness--pack%2Fv1.1-10b981.svg)](pack.toml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -8,15 +8,11 @@
 
 **`battery-gate0-security`** extends `tqr-core` with Gate-0 pre-flight text rules, pure-stdlib Python AST security checks, and strict `<= 8000`-character hook budget enforcement.
 
+## The Problem
+
 AI coding agents occasionally emit dynamic code execution calls, unsafe subprocess invocations, or oversized hook payloads that break client terminals. This starter battery intercepts those hazards deterministically before tools run. It registers linear-time regex rules through `register_gate0_rules()`, inspects Python syntax trees without executing untrusted input, and exposes `battery_gate0_audit` over MCP.
 
-## When NOT to Use
-
-* **Full network intrusion detection or runtime sandboxing:** Static text and AST checks complement OS containers and firewall rules rather than replacing kernel isolation.
-* **Binary vulnerability scanning (ELF, Mach-O, or container layers):** Pair this Python stdlib scanner with dedicated SBOM and CVE tools for compiled dependencies.
-* **Domain-specific secret classifications:** Store proprietary key prefixes inside local quarantined packs rather than this public-safe starter battery.
-
-## Onboarding in 30 Seconds
+## Quickstart
 
 `tqr-core` loads `battery-gate0-security` dynamically from `~/src/tqr/tqr-packs/batteries/battery-gate0-security/` via `pack.toml` and wires its rules into `tqr-hook` and `gate0_check`.
 
@@ -32,7 +28,9 @@ tqr pack list
 tqr-mcp --list-tools
 ```
 
-## Configuration Keys (`pack.toml`)
+## Key Capabilities
+
+### Configuration Keys (`pack.toml`)
 
 | Key | Value | Purpose |
 | :--- | :--- | :--- |
@@ -42,7 +40,7 @@ tqr-mcp --list-tools
 | `entry_module` | `tqr_battery_gate0_security.plugin:BatteryGate0SecurityPlugin` | Points `PackRegistry.discover()` to the plugin class |
 | `max_hook_chars` | `8000` | Enforces the hard character cap on emitted hooks |
 
-## `HarnessPackSpec` Contract Summary
+### `HarnessPackSpec` Contract Summary
 
 | Hook Method | Contribution |
 | :--- | :--- |
@@ -51,7 +49,7 @@ tqr-mcp --list-tools
 | `register_host_assets()` | Exposes `skills/battery-gate0-security/SKILL.md` and `rules/battery-gate0-security.md` (`<= 8000` chars) |
 | `register_factory_lines()` | Registers `battery-gate0-security-line` pointing to `factory.yaml` |
 
-## Quick Example
+### Quick Example
 
 ```python
 from tqr_battery_gate0_security.plugin import audit_text_and_ast, check_hook_budget
@@ -62,3 +60,13 @@ print(report["passed"], budget["within_budget"])
 ```
 
 Read [SKILL.md](SKILL.md) for agent operational rules and [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.md) for rule definitions and troubleshooting. Check [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## When NOT to Use
+
+* **Full network intrusion detection or runtime sandboxing:** Static text and AST checks complement OS containers and firewall rules rather than replacing kernel isolation.
+* **Binary vulnerability scanning (ELF, Mach-O, or container layers):** Pair this Python stdlib scanner with dedicated SBOM and CVE tools for compiled dependencies.
+* **Domain-specific secret classifications:** Store proprietary key prefixes inside local quarantined packs rather than this public-safe starter battery.
+
+## Docs & License
+
+MIT License. Read [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md) for terms and release history.

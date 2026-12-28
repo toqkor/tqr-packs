@@ -8,53 +8,11 @@
 
 **`tqr-domain-artifacts`** ships a public `harness-pack/v1` domain pack that validates Spec-Driven Development (SDD) epic bundles, enforces `author != verifier` provenance, and seals files into deterministic SHA-256 Merkle ledgers.
 
+## The Problem
+
 Engineering teams lose review velocity when specifications, plans, checklists, and walkthroughs drift apart across branches. This pack prevents silent drift because it verifies lifecycle stages, checks YAML provenance, and computes reproducible Merkle digests using only the Python standard library.
 
----
-
-## When NOT to Use
-
-* **Single-file scratch notes:** Skip bundle indexing when a short temporary note needs no lifecycle tracking or SHA-256 ledger receipt.
-
-* **Binary media archives:** This pack reads UTF-8 text artifacts for hashing and metadata validation; store images, videos, or weights in object storage instead.
-
-* **Core microkernel changes:** Edit `tqr-core` directly when updating Flat-XDG config schemas, `PackRegistry`, or base Gate-0 rules.
-
----
-
-## Architecture and Capabilities
-
-```text
-  tqr-core PackRegistry (harness-pack/v1)
-        |
-        +--> tqr_domain_artifacts.plugin:ArtifactsPackPlugin
-               |-- MCP Tool:   artifacts_inspect
-               |-- FastAPI:    /api/v1/packs/artifacts/{status,validate}
-               |-- Workbench:  #view=pack-artifacts
-               |-- Palace:     wing artifacts -> tunnels [okf, software_factory]
-               |-- Assets:     skills/artifacts/SKILL.md + rules/artifacts-governance.md
-               |-- Factory:    factory.yaml + workflows/artifacts_flow.yaml
-```
-
-### Runtime Surfaces
-
-| Surface | Identifier | Behavior |
-| :--- | :--- | :--- |
-| **MCP Tool** | `artifacts_inspect` | Validates inline bundles or directories and computes a Merkle ledger |
-| **Status API** | `GET /api/v1/packs/artifacts/status` | Reports pack version, protocol, and supported stages |
-| **Validate API** | `POST /api/v1/packs/artifacts/validate` | Checks bundle stages, provenance rules, and expected digests |
-
-### Control-Plane Surfaces
-
-| Surface | Identifier | Behavior |
-| :--- | :--- | :--- |
-| **Workbench Tab** | `pack-artifacts` (`#view=pack-artifacts`) | Displays status inside `<Display Name> OS` at `<bind_host>:8010/os` |
-| **Palace Wing** | `artifacts` | Exposes dynamic tunnels toward `okf` and `software_factory` |
-| **Factory & Flow** | `artifacts-line` / `artifacts_flow` | Declares `ofs/v1` gates and index-validate-seal workflow stages |
-
----
-
-## Quickstart in 60 Seconds
+## Quickstart
 
 Run the zero-mutation demo or link this pack dynamically into `tqr-core`:
 
@@ -84,9 +42,47 @@ ledger = build_artifact_ledger(bundle)
 print(report.valid, ledger["merkle_root"])
 ```
 
----
+## Key Capabilities
 
-## Documentation Navigation
+### Architecture and Capabilities
+
+```text
+  tqr-core PackRegistry (harness-pack/v1)
+        |
+        +--> tqr_domain_artifacts.plugin:ArtifactsPackPlugin
+               |-- MCP Tool:   artifacts_inspect
+               |-- FastAPI:    /api/v1/packs/artifacts/{status,validate}
+               |-- Workbench:  #view=pack-artifacts
+               |-- Palace:     wing artifacts -> tunnels [okf, software_factory]
+               |-- Assets:     skills/artifacts/SKILL.md + rules/artifacts-governance.md
+               |-- Factory:    factory.yaml + workflows/artifacts_flow.yaml
+```
+
+### Runtime Surfaces
+
+| Surface | Identifier | Behavior |
+| :--- | :--- | :--- |
+| **MCP Tool** | `artifacts_inspect` | Validates inline bundles or directories and computes a Merkle ledger |
+| **Status API** | `GET /api/v1/packs/artifacts/status` | Reports pack version, protocol, and supported stages |
+| **Validate API** | `POST /api/v1/packs/artifacts/validate` | Checks bundle stages, provenance rules, and expected digests |
+
+### Control-Plane Surfaces
+
+| Surface | Identifier | Behavior |
+| :--- | :--- | :--- |
+| **Workbench Tab** | `pack-artifacts` (`#view=pack-artifacts`) | Displays status inside `<Display Name> OS` at `<bind_host>:8010/os` |
+| **Palace Wing** | `artifacts` | Exposes dynamic tunnels toward `okf` and `software_factory` |
+| **Factory & Flow** | `artifacts-line` / `artifacts_flow` | Declares `ofs/v1` gates and index-validate-seal workflow stages |
+
+## When NOT to Use
+
+* **Single-file scratch notes:** Skip bundle indexing when a short temporary note needs no lifecycle tracking or SHA-256 ledger receipt.
+
+* **Binary media archives:** This pack reads UTF-8 text artifacts for hashing and metadata validation; store images, videos, or weights in object storage instead.
+
+* **Core microkernel changes:** Edit `tqr-core` directly when updating Flat-XDG config schemas, `PackRegistry`, or base Gate-0 rules.
+
+## Docs & License
 
 ### Tutorials and Configuration
 
@@ -103,9 +99,5 @@ print(report.valid, ledger["merkle_root"])
 | [Normative Specification](docs/SPECIFICATION.md) | Spec | Stage classifier, provenance rules, and Merkle contract |
 | [Troubleshooting](docs/TROUBLESHOOTING_AND_DEBUGGING.md) | How-To | Symptom-first fixes for stage and digest errors |
 | [CCM Router](ccm/README.md), [Skill](SKILL.md), [Changelog](CHANGELOG.md) | Governance | L1 cascade routing, agent instructions, release log |
-
----
-
-## License
 
 MIT License. Read [LICENSE](LICENSE) for full terms.

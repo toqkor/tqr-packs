@@ -7,15 +7,11 @@
 
 **`battery-genesis-sdk`** delivers zero-mutation `harness-pack/v1` manifest scaffolding previews and clean-room conformance pre-checks before pack authors write files or compile federated pack genomes.
 
+## The Problem
+
 New packs often fail publication firewalls because module names violate `CLEAN-002`, private tiers leave `allow_public_release` active, or hook ceilings exceed `8000` characters. This starter battery generates compliant manifest previews in memory and validates candidate `pack.toml` dictionaries before a single file lands on disk.
 
-## When NOT to Use
-
-* **Compiling the core genome blueprints directly:** Run `tqr-genesis/scripts/compile_genome.py` for full AST extraction and drift checks. This battery focuses on pre-flight pack scaffolding and manifest conformance.
-
-* **Writing production files silently without review:** `scaffold_pack_preview()` returns strings in memory with `mutated_disk = false` so operators inspect diffs before writing repositories.
-
-## Onboarding in 30 Seconds
+## Quickstart
 
 Run the zero-mutation preview fixture or call `battery_genesis_scaffold_preview` through `tqr-mcp`.
 
@@ -30,7 +26,9 @@ tqr-mcp --list-tools
 
 Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.md) for conformance rules and fixes, or inspect [SKILL.md](SKILL.md) for agent steps.
 
-## Configuration Keys
+## Key Capabilities
+
+### Configuration Keys
 
 | Key | Type | Default | Role |
 | :--- | :--- | :--- | :--- |
@@ -38,7 +36,7 @@ Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.
 | `pack.max_hook_chars` | `int` | `8000` | Enforces maximum host asset and hook length |
 | `identity.slug` | `str` | `"tqr"` | Controls default brand prefix inside scaffold previews |
 
-## HarnessPackSpec Contract Summary
+### HarnessPackSpec Contract Summary
 
 `GenesisSdkBatteryPlugin` implements two `harness-pack/v1` hooks using Python standard library modules only.
 
@@ -47,7 +45,7 @@ Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.
 | `register_mcp_tools` | `battery_genesis_scaffold_preview` | Emits dry-run pack manifests or checks `pack.toml` dicts |
 | `register_host_assets` | `skills/`, `rules/` | Registers host skill and rule guidance under `8000` chars |
 
-## Quick Example
+### Quick Example
 
 ```python
 from tqr_battery_genesis_sdk import scaffold_pack_preview
@@ -57,6 +55,12 @@ assert preview["conformance"]["valid"] is True
 assert preview["mutated_disk"] is False
 ```
 
-## License
+## When NOT to Use
+
+* **Compiling the core genome blueprints directly:** Run `tqr-genesis/scripts/compile_genome.py` for full AST extraction and drift checks. This battery focuses on pre-flight pack scaffolding and manifest conformance.
+
+* **Writing production files silently without review:** `scaffold_pack_preview()` returns strings in memory with `mutated_disk = false` so operators inspect diffs before writing repositories.
+
+## Docs & License
 
 MIT License. Read [LICENSE](LICENSE) for full terms.

@@ -7,27 +7,9 @@
 
 **`tqr-domain-decision-making`** supplies a public `harness-pack/v1` domain pack for deterministic Dung grounded argumentation, TOPSIS and VIKOR multi-criteria matrix scoring, and `ONE_WAY_DOOR` versus `TWO_WAY_DOOR` reversibility gating.
 
+## The Problem
+
 Unstructured team debates hide trade-off weights and let irreversible changes slip past review. This pack removes guesswork, because it solves attack graphs to a unique conflict-free fixed point, scores alternatives quantitatively, and halts high-risk actions before execution.
-
-## When Not to Use
-
-* **Single trivial parameter edits:** Skip formal MCDA matrices when one reversible local flag needs no multi-criterion comparison.
-* **Stochastic Monte Carlo portfolio modeling:** This pack runs pure deterministic algebra with zero external numeric libraries. Run a dedicated simulation stack when probability distributions drive outcomes.
-
-## Core Capabilities
-
-1. **Dung Grounded Argumentation Solver (`solve_dung_grounded`):** Computes the unique conflict-free fixed-point extension over directed attack graphs, returning accepted, rejected, and undecided sets with a SHA-256 receipt.
-2. **TOPSIS and VIKOR Matrix Scorer (`score_mcda_topsis_vikor`):** Normalizes weighted benefit and cost criteria, computes Euclidean ideal distances (`topsis_closeness`), and calculates utility-regret compromise scores (`vikor_q`).
-3. **Door Reversibility Classifier (`classify_door_reversibility`):** Separates reversible local changes (`TWO_WAY_DOOR`) from irreversible or public-blast actions (`ONE_WAY_DOOR`) that require human approval.
-
-## Pack Surfaces and Hooks
-
-| Hook | Surface | Contract |
-| :--- | :--- | :--- |
-| `register_mcp_tools` | JSON-RPC 2.0 MCP | `decision_adjudicate`, `decision_mcda_rank` |
-| `register_fastapi_routers` | OS HTTP API | `/api/v1/packs/decision-making/{status,adjudicate,mcda}` |
-| `register_workbench_views` | OS Workbench | `pack-decision-making` (`#view=pack-decision-making`) |
-| `register_palace_wings` | Knowledge Palace | Wing `decision_making`, tunnels `eloquence`, `evals_governance` |
 
 ## Quickstart
 
@@ -41,7 +23,29 @@ tqr pack list --json
 
 If you start the Workbench server on `<bind_host>:8010/os`, inspect `/api/v1/packs/decision-making/status` to confirm live dynamic mounting.
 
-## Documentation Map
+## Key Capabilities
+
+### Core Capabilities
+
+1. **Dung Grounded Argumentation Solver (`solve_dung_grounded`):** Computes the unique conflict-free fixed-point extension over directed attack graphs, returning accepted, rejected, and undecided sets with a SHA-256 receipt.
+2. **TOPSIS and VIKOR Matrix Scorer (`score_mcda_topsis_vikor`):** Normalizes weighted benefit and cost criteria, computes Euclidean ideal distances (`topsis_closeness`), and calculates utility-regret compromise scores (`vikor_q`).
+3. **Door Reversibility Classifier (`classify_door_reversibility`):** Separates reversible local changes (`TWO_WAY_DOOR`) from irreversible or public-blast actions (`ONE_WAY_DOOR`) that require human approval.
+
+### Pack Surfaces and Hooks
+
+| Hook | Surface | Contract |
+| :--- | :--- | :--- |
+| `register_mcp_tools` | JSON-RPC 2.0 MCP | `decision_adjudicate`, `decision_mcda_rank` |
+| `register_fastapi_routers` | OS HTTP API | `/api/v1/packs/decision-making/{status,adjudicate,mcda}` |
+| `register_workbench_views` | OS Workbench | `pack-decision-making` (`#view=pack-decision-making`) |
+| `register_palace_wings` | Knowledge Palace | Wing `decision_making`, tunnels `eloquence`, `evals_governance` |
+
+## When Not to Use
+
+* **Single trivial parameter edits:** Skip formal MCDA matrices when one reversible local flag needs no multi-criterion comparison.
+* **Stochastic Monte Carlo portfolio modeling:** This pack runs pure deterministic algebra with zero external numeric libraries. Run a dedicated simulation stack when probability distributions drive outcomes.
+
+## Docs & License
 
 | Guide | Register | Scope |
 | :--- | :--- | :--- |

@@ -1,6 +1,6 @@
 # tqr-domain-commands
 
-[![Version: 2.3.0](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
+[![Version: 2.5.0](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
 [![Protocol: harness-pack/v1.1](https://img.shields.io/badge/protocol-harness--pack%2Fv1.1-10b981.svg)](pack.toml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -8,21 +8,37 @@
 
 **`tqr-domain-commands`** ships a public `harness-pack/v1` domain pack for safe command execution. It curates deterministic CLI and MCP command recipes, checks prefix-matchable approval shapes, and injects 17 unsafe shell quarantine rules into `tqr-core`'s Gate-0 engine.
 
+## The Problem
+
 Ad-hoc terminal commands trigger preventable failures, approval friction, and security hazards such as destructive Git resets, remote script pipes, or world-writable permissions. This pack removes guesswork because it recommends verified recipes first and blocks all 17 hazardous patterns deterministically before execution.
 
----
+## Quickstart
 
-## When NOT to Use
+```bash
+# 1. Run the zero-mutation quickstart demo
+python3 examples/01_quickstart_demo.py
 
-* **Operating-system sandboxing:** Combine these regex quarantine rules with container isolation, seccomp, and POSIX permissions rather than relying on text scanning alone.
+# 2. Execute unit, Gate-0 hook, MCP, and ASGI tests
+pytest -q tests/test_pack.py
 
-* **Multi-file shell formatting:** Run `shfmt` and `shellcheck` on standalone POSIX scripts; this pack targets agent-invoked commands and Gate-0 hook screening.
+# 3. Verify dynamic discovery from tqr-core
+tqr pack list --json
+```
 
-* **Core microkernel changes:** Edit `tqr-core` directly when changing base Gate-0 engine code or the `8000`-char hook ceiling.
+### Minimal Python Example
 
----
+```python
+from tqr_domain_commands import advise_commands, check_prefix_matchable, check_quarantine_patterns
 
-## Architecture and Capabilities
+recipes = advise_commands("audit firewall", limit=2)
+prefix = check_prefix_matchable("pytest -q tests")
+verdict = check_quarantine_patterns("git reset --hard HEAD")
+print(recipes[0]["command"], prefix["prefix_matchable"], verdict["passed"])
+```
+
+## Key Capabilities
+
+### Architecture and Capabilities
 
 ```text
   tqr-core PackRegistry (harness-pack/v1)
@@ -53,35 +69,15 @@ Ad-hoc terminal commands trigger preventable failures, approval friction, and se
 | **Workbench Tab** | `pack-commands` (`#view=pack-commands`) | Displays status inside `<Display Name> OS` at `<bind_host>:8010/os` |
 | **Palace Wing** | `commands` | Exposes dynamic tunnels toward `coding` and `software_factory` |
 
----
+## When NOT to Use
 
-## Quickstart in 60 Seconds
+* **Operating-system sandboxing:** Combine these regex quarantine rules with container isolation, seccomp, and POSIX permissions rather than relying on text scanning alone.
 
-```bash
-# 1. Run the zero-mutation quickstart demo
-python3 examples/01_quickstart_demo.py
+* **Multi-file shell formatting:** Run `shfmt` and `shellcheck` on standalone POSIX scripts; this pack targets agent-invoked commands and Gate-0 hook screening.
 
-# 2. Execute unit, Gate-0 hook, MCP, and ASGI tests
-pytest -q tests/test_pack.py
+* **Core microkernel changes:** Edit `tqr-core` directly when changing base Gate-0 engine code or the `8000`-char hook ceiling.
 
-# 3. Verify dynamic discovery from tqr-core
-tqr pack list --json
-```
-
-### Minimal Python Example
-
-```python
-from tqr_domain_commands import advise_commands, check_prefix_matchable, check_quarantine_patterns
-
-recipes = advise_commands("audit firewall", limit=2)
-prefix = check_prefix_matchable("pytest -q tests")
-verdict = check_quarantine_patterns("git reset --hard HEAD")
-print(recipes[0]["command"], prefix["prefix_matchable"], verdict["passed"])
-```
-
----
-
-## Documentation Navigation
+## Docs & License
 
 ### Tutorials and Configuration
 
@@ -98,9 +94,5 @@ print(recipes[0]["command"], prefix["prefix_matchable"], verdict["passed"])
 | [Normative Specification](docs/SPECIFICATION.md) | Spec | All 17 quarantine rule IDs and prefix rules |
 | [Troubleshooting](docs/TROUBLESHOOTING_AND_DEBUGGING.md) | How-To | Fixes for hook blocks, prefix hazards, and discovery |
 | [CCM Router](ccm/README.md), [Skill](SKILL.md), [Changelog](CHANGELOG.md) | Governance | L1 cascade routing, agent instructions, release log |
-
----
-
-## License
 
 MIT License. Read [LICENSE](LICENSE) for full terms.

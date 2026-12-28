@@ -8,19 +8,38 @@
 
 **`tqr-domain-directives`** ships a public `harness-pack/v1.1` domain pack defining a `240`-entry typed single-word uppercase control directive lexicon, a collision-proof `@@TOKEN key=val` wire codec, and an `80`-entry bidirectional Agent-Harness-Script phrasebook.
 
+## The Problem
+
 Verbose natural-language tool logs and prose status messages waste agent context windows and create parsing ambiguity on `stdout`/`stderr`. This pack replaces prose chatter with concise uppercase command verbs, verdicts, states, and gates validated against `11` scalar types and finite-state reply contracts.
 
----
+## Quickstart
 
-## When NOT to Use
+```bash
+# 1. Run the zero-mutation quickstart demo
+python3 examples/01_quickstart_demo.py
 
-* **Human essays or editorial documentation:** Write plain natural language via `tqr-domain-eloquence` when humans read long-form narratives.
-* **Binary high-frequency IPC:** Use length-prefixed binary frames when sub-microsecond serialization speed matters more than plain-ASCII terminal inspection.
-* **POSIX OS signal delivery:** Use the standard `signal` module for kernel interrupts (`SIGINT`, `SIGTERM`); this pack governs text-stream agent directives.
+# 2. Execute unit and bare-core integration suites
+python3 -m unittest discover -s tests -v
 
----
+# 3. Verify dynamic discovery from tqr-core
+tqr directives stats --json
+```
 
-## Architecture and Capabilities
+### Minimal Python Example
+
+```python
+from tqr_domain_directives import decode_frame, encode_frame, search_phrasebook, transduce_prose
+
+frame = encode_frame("PASS", {"target": "tests/", "count": 64, "ms": 180})
+decoded = decode_frame(frame)
+compressed = transduce_prose("All 64 tests under tests/ passed in 180 ms with zero errors.")
+idioms = search_phrasebook("drift", scenario="drift_and_heal", limit=3)
+print(frame, decoded["valid"], compressed["token_savings_pct"], idioms["count"])
+```
+
+## Key Capabilities
+
+### Architecture and Capabilities
 
 ```text
   tqr-core PackRegistry (harness-pack/v1.1)
@@ -48,34 +67,13 @@ Verbose natural-language tool logs and prose status messages waste agent context
 | **REST Routes** | `/api/v1/packs/directives/*` | Serves status, lexicon, phrasebook, transduce, and dialogue verify endpoints |
 | **Workbench Tab** | `pack-directives` | Displays live pack status inside `<Display Name> OS` at `<bind_host>:8010/os` |
 
----
+## When NOT to Use
 
-## Quickstart in 60 Seconds
+* **Human essays or editorial documentation:** Write plain natural language via `tqr-domain-eloquence` when humans read long-form narratives.
+* **Binary high-frequency IPC:** Use length-prefixed binary frames when sub-microsecond serialization speed matters more than plain-ASCII terminal inspection.
+* **POSIX OS signal delivery:** Use the standard `signal` module for kernel interrupts (`SIGINT`, `SIGTERM`); this pack governs text-stream agent directives.
 
-```bash
-# 1. Run the zero-mutation quickstart demo
-python3 examples/01_quickstart_demo.py
-
-# 2. Execute unit and bare-core integration suites
-python3 -m unittest discover -s tests -v
-
-# 3. Verify dynamic discovery from tqr-core
-tqr directives stats --json
-```
-
-### Minimal Python Example
-
-```python
-from tqr_domain_directives import decode_frame, encode_frame, search_phrasebook, transduce_prose
-
-frame = encode_frame("PASS", {"target": "tests/", "count": 64, "ms": 180})
-decoded = decode_frame(frame)
-compressed = transduce_prose("All 64 tests under tests/ passed in 180 ms with zero errors.")
-idioms = search_phrasebook("drift", scenario="drift_and_heal", limit=3)
-print(frame, decoded["valid"], compressed["token_savings_pct"], idioms["count"])
-```
-
-## Documentation Map
+## Docs & License
 
 - [Onboarding and Quickstart](docs/ONBOARDING_AND_QUICKSTART.md)
 - [Configuration](docs/CONFIGURATION.md)

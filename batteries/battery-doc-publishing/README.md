@@ -7,15 +7,11 @@
 
 **`battery-doc-publishing`** provides a deterministic Diataxis register classifier, a dialectical ADR rubric checker, an ASD-STE100 active-voice prose linter, and the `battery_doc_publication_flow` workflow for `harness-pack/v1.1` packs.
 
+## The Problem
+
 Public technical docs lose clarity when tutorials mix with API tables or ADRs skip trade-offs. Drafts also lose clarity when authors keep passive constructions and filler phrases. This battery audits every Markdown file deterministically so teams catch register drift and prose defects before publication.
 
-## When NOT to Use
-
-* **Creative fiction or personal narrative essays:** Skip ASD-STE100 procedural checks when expressive prose uses long sentences, passive phrasing, or decorative punctuation.
-
-* **Binary office document conversion:** This battery audits UTF-8 Markdown text and YAML workflow contracts. Use dedicated converters for PDF or spreadsheet pipelines.
-
-## Onboarding in 30 Seconds
+## Quickstart
 
 Run the zero-mutation ADR audit example or enable the battery inside your workspace.
 
@@ -30,7 +26,9 @@ tqr-mcp --list-tools
 
 Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.md) for rubric criteria and failure fixes, or inspect [SKILL.md](SKILL.md) for agent operating steps.
 
-## Configuration Keys
+## Key Capabilities
+
+### Configuration Keys
 
 | Key | Type | Default | Role |
 | :--- | :--- | :--- | :--- |
@@ -38,7 +36,7 @@ Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.
 | `pack.workflows_dir` | `str` | `"workflows"` | Locates `pack_doc_publication_flow.yaml` |
 | `pack.max_hook_chars` | `int` | `8000` | Enforces the Gate-0 host asset ceiling |
 
-## HarnessPackSpec Contract Summary
+### HarnessPackSpec Contract Summary
 
 `DocPublishingBatteryPlugin` implements five `harness-pack/v1.1` hooks with zero third-party runtime dependencies.
 
@@ -50,7 +48,7 @@ Read [docs/REFERENCE_AND_TROUBLESHOOTING.md](docs/REFERENCE_AND_TROUBLESHOOTING.
 | `register_host_assets` | `skills/`, `rules/`, `workflows/` | Exposes host doc guidance under `8000` characters |
 | `register_factory_lines` | `battery-doc-publishing-line` | Registers OFS `factory.yaml` production line |
 
-## Quick Example
+### Quick Example
 
 ```python
 from tqr_battery_doc_publishing import classify_diataxis_register, lint_technical_prose
@@ -60,6 +58,12 @@ lint = lint_technical_prose("Operators run pytest before tagging a release.")
 assert reg["register"] == "reference" and lint["passed"] is True
 ```
 
-## License
+## When NOT to Use
+
+* **Creative fiction or personal narrative essays:** Skip ASD-STE100 procedural checks when expressive prose uses long sentences, passive phrasing, or decorative punctuation.
+
+* **Binary office document conversion:** This battery audits UTF-8 Markdown text and YAML workflow contracts. Use dedicated converters for PDF or spreadsheet pipelines.
+
+## Docs & License
 
 MIT License. Read [LICENSE](LICENSE) for full terms.
