@@ -1,8 +1,8 @@
 ---
 type: Runbook
 title: "Runbook: 5-Stage Autonomous Decision Engine"
-description: "JTBD diagnosis, Via Negativa filter, TRIZ contradictions, IFR asymptote, Self-Discover, Dialectical, Conformal, Agentless."
-tags: [cognitive-os, decision-engine, triz, ifr]
+description: "JTBD diagnosis, Via Negativa filter, structured contradiction resolution, IFR asymptote, Self-Discover, Dialectical, Conformal, Agentless."
+tags: [cognitive-os, decision-engine, contradiction-resolution, ifr]
 status: stable
 generated: { by: "process:tqr-import-pipeline", at: "2026-10-20T07:40:00Z" }
 verified:
@@ -34,7 +34,7 @@ apex_version: "1.0.0"
 
 # COGNITIVE-DECISION Agent Decision Engine: Autonomous Optimal Choice & IFR
 
-In the APEX-OS framework, the COGNITIVE-DECISION (Black & White Ideas v45.0) architecture is not merely a generator of creative ideas—it serves as the **Decision-Making Engine** for AI agents, subagents, and LLM reasoning loops.
+In the APEX-OS framework, the COGNITIVE-DECISION (Deterministic Ideation v45.0) architecture is not merely a generator of creative ideas—it serves as the **Decision-Making Engine** for AI agents, subagents, and LLM reasoning loops.
 
 When an AI agent faces architectural dilemmas, tool selection choices, refactoring paths, or debugging strategies, COGNITIVE-DECISION provides a deterministic heuristic to discover the **Ideal Final Result (IFR)**: the simplest, cheapest, and most antifragile path.
 
@@ -46,7 +46,7 @@ When an AI agent faces architectural dilemmas, tool selection choices, refactori
 flowchart TD
     A["Input Dilemma / Objective / Decision Fork"] --> B["1. Diagnosis & JTBD (Root Cause, Not Symptom)"]
     B --> C["2. Via Negativa Filter (Eliminate Redundant Tools/Dependencies)"]
-    C --> D["3. TRIZ Contradiction (Fidelity/Depth vs Tokens/Latency/Risk)"]
+    C --> D["3. Structured Contradiction (Fidelity/Depth vs Tokens/Latency/Risk)"]
     D --> E["4. Ideal Final Result / IFR Formulation (Target Solves Itself at Zero Cost)"]
     E --> F["5. Multi-Criteria Evaluation across 6 Fire Filters"]
     F --> G{"Verdict?"}
@@ -69,7 +69,7 @@ flowchart TD
   2. *Can existing native capabilities of the Python Standard Library or filesystem contracts solve this directly?*
   3. *Can the root failure condition be eliminated entirely by pruning an obsolete architectural layer?*
 
-### Stage 3: Resolving TRIZ Technical Contradictions for AI
+### Stage 3: Resolving Technical Contradictions for AI
 - Every complex agent decision embodies a fundamental trade-off:
   - **Parameter A:** Depth of analysis, verification rigor, reliability, safety.
   - **Parameter B:** Context token consumption, execution latency, session disruption risk.

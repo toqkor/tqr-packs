@@ -1,8 +1,8 @@
 ---
 type: Reference
 title: "Runbook — QFD, Kano VoC & Taguchi Robust Design (DOE) Execution"
-description: "Step-by-step operational runbook for Kano VoC classification, Akao House of Quality math, TRIZ AFD contradiction resolution, and Taguchi L4/L8/L9 Parameter Design with confirmation run."
-tags: [quality, runbook, qfd, kano, taguchi, doe, robust-design, triz]
+description: "Step-by-step operational runbook for Kano VoC classification, Akao House of Quality math, Inversion-Based AFA contradiction resolution, and Taguchi L4/L8/L9 Parameter Design with confirmation run."
+tags: [quality, runbook, qfd, kano, taguchi, doe, robust-design, failure-inversion-afa]
 status: stable
 generated: { by: "agent:qm-standards-gaps", at: "2026-12-15T08:35:00Z" }
 verified: []
@@ -24,7 +24,7 @@ New product/service architecture (DMADV/DFSS), chronic field sensitivity to unco
    - List prioritized *WHATs* with customer weight $w_i \in [1..5]$, Improvement Ratio $IR_i$, and Sales Point $SP_i$ ($w_i^* = w_i \cdot IR_i \cdot SP_i$).
    - Translate into measurable *HOWs* (Engineering Characteristics with units & direction of improvement).
    - Score relationships $r_{ij} \in \{0, 1, 3, 9\}$; compute Technical Importance $T_j = \sum_i w_i^* r_{ij}$ and relative $\%T_j$.
-3. **Inspect HoQ Roof & Run TRIZ AFD:** For every strong negative correlation (`--`) on the HoQ roof, formulate a **TRIZ Technical Contradiction** (do not blindly compromise). Run **Anticipatory Failure Determination (AFD)**: ask *"how can we guarantee this design fails?"*, enumerate hidden failure modes, and inject Poka-Yoke/TRIZ countermeasures before prototyping.
+3. **Inspect HoQ Roof & Run Inversion-Based AFA:** For every strong negative correlation (`--`) on the HoQ roof, formulate a **Technical Contradiction** (do not blindly compromise). Run **Inversion-Based Anticipatory Failure Analysis (AFA)**: ask *"how can we guarantee this design fails?"*, enumerate hidden failure modes, and inject Poka-Yoke and structured contradiction-resolution countermeasures before prototyping.
 4. **Define P-Diagram & Quadratic Loss Target:** For the top CTQ *HOW*, list Signal ($M$), Control Factors ($A, B, C, \dots$), uncontrollable Noise Factors ($N_1, N_2$), target $m$, tolerance $\Delta_0$, failure cost $A_0$, and loss constant $k = A_0 / \Delta_0^2$. Verify MSA (`%GRR <= 10%`, `ndc >= 5`) via `tqr quality msa` before running trials.
 5. **Select Orthogonal Array & Compound Noise:**
    - Choose **$L_4(2^3)$** (3 two-level factors), **$L_8(2^7)$** (up to 7 two-level factors), or **$L_9(3^4)$** (up to 4 three-level factors for curvature).

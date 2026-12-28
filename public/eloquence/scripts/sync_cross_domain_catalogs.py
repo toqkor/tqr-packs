@@ -56,7 +56,7 @@ DOMAIN_SPECS: tuple[DomainCatalogSpec, ...] = (
         ),
         tags=("tqr", "ideation", "eloquence", "dramaturgy", "storytelling", "dual-ledger", "okf"),
         standard_ref="../ccm/standards/dramaturgy_conflict_and_narrative_worldbuilding.md",
-        scope_note="McKee story architecture, Chubbuck conflict steps, Snyder beats, and ideation_core/TRIZ synthesis.",
+        scope_note="McKee story architecture, Chubbuck conflict steps, Snyder beats, and ideation_core trade-off synthesis.",
     ),
     DomainCatalogSpec(
         domain="decision_making",

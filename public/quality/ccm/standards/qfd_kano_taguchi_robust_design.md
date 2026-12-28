@@ -1,8 +1,8 @@
 ---
 type: Standard
-title: "QFD, Kano Model, Taguchi Robust Design & TRIZ AFD Standard"
-description: "L3 standard for Kano 5-category VoC + decay law, Akao 4-phase QFD & House of Quality math, Taguchi System-Parameter-Tolerance Design, Quadratic Loss, S/N ratios, Orthogonal Arrays (L4/L8/L9), and TRIZ AFD."
-tags: [tqr, quality, standard, qfd, kano, taguchi, robust-design, doe, triz]
+title: "QFD, Kano Model, Taguchi Robust Design & Inversion-Based AFA Standard"
+description: "L3 standard for Kano 5-category VoC + decay law, Akao 4-phase QFD & House of Quality math, Taguchi System-Parameter-Tolerance Design, Quadratic Loss, S/N ratios, Orthogonal Arrays (L4/L8/L9), and Inversion-Based Anticipatory Failure Analysis (AFA)."
+tags: [tqr, quality, standard, qfd, kano, taguchi, robust-design, doe, failure-inversion-afa]
 status: stable
 generated: { by: "agent:qm-standards-gaps", at: "2026-12-15T08:15:00Z" }
 verified: []
@@ -11,7 +11,7 @@ ccm_layer: standards
 tqr_version: "2027.01.03"
 ---
 
-# QFD, Kano Model, Taguchi Robust Design & TRIZ AFD
+# QFD, Kano Model, Taguchi Robust Design & Inversion-Based AFA
 
 **Spine:** Design quality in upstream (offline quality engineering) so products remain insensitive to uncontrollable noise, rather than fighting defects downstream by inspection or tight tolerances.
 
@@ -42,7 +42,7 @@ Quality Function Deployment (Yoji Akao) translates VoC into shop-floor/CI contro
 - Relationship weights $r_{ij} \in \{0, 1\text{ (weak)}, 3\text{ (moderate)}, 9\text{ (strong)}\}$ between customer need $i$ (importance $w_i \in [1..5]$) and engineering characteristic $j$.
 - **Improvement Ratio:** $IR_i = \text{Target Rating}_i / \text{Current Rating}_i$; **Adjusted Weight:** $w_i^* = w_i \cdot IR_i \cdot SP_i$ (sales point $SP_i \in \{1.0, 1.2, 1.5\}$).
 - **Technical Importance Rating:** $T_j = \sum_i w_i^* \cdot r_{ij}$ and relative weight $\%T_j = 100 \cdot T_j / \sum_k T_k$.
-- **Correlation Roof:** Marks positive (`+`/`++`) synergies and negative (`-`/`--`) trade-offs between *HOWs*. Every `--` cell is an explicit **TRIZ Technical Contradiction** — solve via TRIZ rather than accepting compromise.
+- **Correlation Roof:** Marks positive (`+`/`++`) synergies and negative (`-`/`--`) trade-offs between *HOWs*. Every `--` cell is an explicit **Technical Contradiction** — solve via structured contradiction resolution rather than accepting compromise.
 
 ## 3. Taguchi Offline Quality Engineering (3-Stage Design)
 
@@ -70,15 +70,15 @@ Traditional goalpost thinking treats any value inside $[LSL, USL]$ as zero loss.
 - **$L_9(3^4)$:** 9 runs, up to 4 three-level factors (captures nonlinear curvature without $3^4=81$ runs).
 - **Crossed Array Protocol:** Inner array (control factors) × outer array (compounded extreme noise levels $N_1, N_2$). Select factor levels maximizing mean $\eta$ (Step 1: reduce variance), then shift mean $\bar{y}$ onto target $m$ using an adjustment factor (Step 2). **Mandatory Confirmation Run:** predicted $\hat{\eta}_{\text{opt}}$ must match observed confirmation $\eta$ within confidence bounds before locking specs.
 
-## 4. TRIZ Anticipatory Failure Determination (AFD)
+## 4. Inversion-Based Anticipatory Failure Analysis (AFA)
 
-Unlike standard FMEA (which asks *"what could fail?"* and misses coupled rare modes), **TRIZ AFD** inverts the question:
+Unlike standard FMEA (which asks *"what could fail?"* and misses coupled rare modes), **Inversion-Based AFA** inverts the question:
 1. Formulate the **Inverted Problem:** *"How can we deliberately guarantee this product/service fails catastrophically using only existing system resources?"*
 2. Exhaust hidden failure mechanisms (energy, material, timing, software race conditions) and verify via experiments or simulation.
-3. Re-invert to eliminate root mechanisms via TRIZ 40 Inventive Principles, separation principles, and Poka-Yoke.
+3. Re-invert to eliminate root mechanisms via structured contradiction-resolution principles, constraint separation principles, and Poka-Yoke.
 
 ## 5. Tooling & Gates
 
 - Compute Loss Function, S/N ratios, and orthogonal main-effect tables via `qualitas taguchi` / `tqr quality taguchi`.
 - Execution guide: [`../../runbooks/qfd-kano-and-taguchi-doe-runbook.md`](../../runbooks/qfd-kano-and-taguchi-doe-runbook.md) · Skill: [`../../skills/robust-design-qfd-taguchi/SKILL.md`](../../skills/robust-design-qfd-taguchi/SKILL.md).
-- Cross-domain TRIZ / IFR synthesis: [`../../../ideation/ccm/README.md`](../../../ideation/ccm/README.md).
+- Cross-domain trade-off synthesis / IFR synthesis: [`../../../ideation/ccm/README.md`](../../../ideation/ccm/README.md).

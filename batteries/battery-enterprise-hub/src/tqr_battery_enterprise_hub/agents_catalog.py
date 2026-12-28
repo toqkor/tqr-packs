@@ -803,9 +803,9 @@ ENTERPRISE_AGENTS: tuple[dict[str, Any], ...] = (
         "balanced",
         False,
         ("battery-enterprise-hub", "grill-with-docs", "system-design-blueprint"),
-        "Synthesizes multi-lens concept prototypes, TRIZ contradiction resolutions, and lean MVPs.",
+        "Synthesizes multi-lens concept prototypes, structured contradiction resolutions, and lean MVPs.",
         "Turn ambiguous requirements into concrete, testable low-cost prototypes and architecture sketches.",
-        "Concept dossiers, TRIZ synthesis matrices, and minimal interactive prototypes.",
+        "Concept dossiers, trade-off synthesis matrices, and minimal interactive prototypes.",
     ),
     # --- 12. Enterprise Guilds & Technical Enablement (3) ---
     _corp_spec(

@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "CCM — Quality Domain Router (QMS, Standardization, Robust Design, CoQ, IT Delivery)"
-description: "L1 Cascade Context Mapping router for domain:quality: ISO 2015-2024+ & Edition Guard, QFD/Kano/Taguchi/TRIZ, CoQ PAF & EFQM/Baldrige, VIM/GUM/MSA/HACCP/GxP, TPS/Six Sigma, Lean, DevOps/SRE."
+description: "L1 Cascade Context Mapping router for domain:quality: ISO 2015-2024+ & Edition Guard, QFD/Kano/Taguchi/AFA, CoQ PAF & EFQM/Baldrige, VIM/GUM/MSA/HACCP/GxP, TPS/Six Sigma, Lean, DevOps/SRE."
 tags: [tqr, ccm, domain, quality, qms, iso, tps, six-sigma, devops, agile, taguchi, coq, efqm, haccp]
 status: stable
 generated: { by: "agent:qm-standards-gaps", at: "2026-12-15T08:20:00Z" }
@@ -23,7 +23,7 @@ tqr_version: "2027.01.07"
 | :--- | :--- | :---: | :--- |
 | **Agent Methodology** | [`../methodologies/agent_instructions_quality.md`](../methodologies/agent_instructions_quality.md) | L2 | 8-section agent contract, `StandardEditionGuard`, triage, gates, CLI/FTS5. |
 | **Edition Guard & HLS 2024** | [`standards/standard_edition_precedence_and_migration.md`](standards/standard_edition_precedence_and_migration.md) | L3 | Active 2015–2024+ ISO/DSTU baseline, Climate Amd 1, pre-2015 migration crosswalk. |
-| **QFD / Kano / Taguchi / AFD** | [`standards/qfd_kano_taguchi_robust_design.md`](standards/qfd_kano_taguchi_robust_design.md) | L3 | Kano decay, Akao 4-phase QFD HoQ, Taguchi Loss & S/N, L4/L8/L9 DOE, TRIZ AFD. |
+| **QFD / Kano / Taguchi / AFA** | [`standards/qfd_kano_taguchi_robust_design.md`](standards/qfd_kano_taguchi_robust_design.md) | L3 | Kano decay, Akao 4-phase QFD HoQ, Taguchi Loss & S/N, L4/L8/L9 DOE, Inversion-Based AFA. |
 | **CoQ PAF & Excellence** | [`standards/cost_of_quality_and_excellence_models.md`](standards/cost_of_quality_and_excellence_models.md) | L3 | Campanella PAF/COPQ iceberg, ISO 10014:2021, EFQM 2020/2025 RADAR, Baldrige, Hoshin. |
 | **Metrology / HACCP / GxP** | [`standards/metrology_gum_haccp_and_gxp_compliance.md`](standards/metrology_gum_haccp_and_gxp_compliance.md) | L3 | VIM/GUM $u_c$/$U$, ISO 10012 & MSA %GRR/ndc, Codex HACCP/ISO 22000:2018, GxP ALCOA+. |
 | **Unified Architecture** | [`../standards/overview.md`](../standards/overview.md) | L3 | Industrial QMS + Standardization + Robust Design/CoQ + IT delivery map. |
@@ -48,7 +48,7 @@ tqr_version: "2027.01.07"
 | Linked Domain | Target Router | Integration Boundary |
 | :--- | :--- | :--- |
 | **`enterprise`** | [`../../enterprise/ccm/README.md`](../../enterprise/ccm/README.md) | CoQ PAF/COPQ P&L impact, ISO 10014:2021 ROI, EFQM/Baldrige, Hoshin Kanri, TQM. |
-| **`ideation`** | [`../../ideation/ccm/README.md`](../../ideation/ccm/README.md) | Taguchi Robust Design, QFD HoQ roof → TRIZ contradictions, Kano delighters, AFD, Poka-Yoke. |
+| **`ideation`** | [`../../ideation/ccm/README.md`](../../ideation/ccm/README.md) | Taguchi Robust Design, QFD HoQ roof → structured contradictions, Kano delighters, AFA, Poka-Yoke. |
 | **`decision_making`** | [`../../decision_making/ccm/README.md`](../../decision_making/ccm/README.md) | Deming 4 Funnel Rules / variation, SPC/FMEA/HACCP risk trees, GUM uncertainty, Door-Type triage, MCDA. |
 | **`coding`** | [`../../coding/ccm/README.md`](../../coding/ccm/README.md) | Testing pyramid, CI gates, TDD, refactoring, ISO/IEC 25010:2023. |
 | **`software_factory`** | [`../../software_factory/ccm/README.md`](../../software_factory/ccm/README.md) | Conveyor, Docker/WSL delivery, release pipelines. |

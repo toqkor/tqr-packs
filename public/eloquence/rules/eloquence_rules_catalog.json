@@ -1340,7 +1340,7 @@
       "axiom": "Never accept a forced binary choice when a hybrid, phased, or orthogonal third path exists.",
       "theoretical_sources": [
         "Povarnin (CAT-06)",
-        "ideation_core TRIZ Contradiction Resolution"
+        "ideation_core Structured Contradiction Resolution"
       ],
       "anti_pattern": "Framing architecture choices as 'Rewrite everything from scratch or do nothing.'",
       "practical_application": "Include at least three options (or explain why only two are feasible) in ADRs.",

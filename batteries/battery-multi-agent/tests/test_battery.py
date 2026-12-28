@@ -174,7 +174,7 @@ def test_50_specialist_agents_skill_chains_and_rules() -> None:
     assert len(set(agent_ids)) == 54
     for expected_id in (
         "apex-champion",
-        "triz-inventor",
+        "contradiction-inventor",
         "code-skeptic",
         "dialectical-arbiter",
         "eloquence-rhetor",

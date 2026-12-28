@@ -16,7 +16,7 @@ stale_after: "2027-06-25"
 2. **StandardEditionGuard (Pre-Flight):** Never cite pre-2015/pre-2018 repealed clauses (e.g., ISO 9001:2008, ISO 19011:2003, OHSAS 18001, ISO 22000:2005, ISO/TS 16949) as active normative requirements. Enforce [`../../ccm/standards/standard_edition_precedence_and_migration.md`](../../ccm/standards/standard_edition_precedence_and_migration.md) and **Annex SL 2024 Climate Action Amendment 1** (cl. 4.1/4.2); verify editions via `tqr enterprise quality-library --check-edition "<standard>"`.
 3. **Classify & Route:**
    - **ISO QMS / Certification / Food & Pharma Compliance:** ISO 9001:2015+Amd 1:2024, ISO 19011:2018, ISO 45001:2018, HACCP / ISO 22000:2018 / GxP ALCOA+ -> `/iso-certification-auditor`.
-   - **Robust Design, VoC & Metrology:** Kano, QFD House of Quality, Taguchi Loss/S/N/OA, TRIZ AFD, VIM/GUM uncertainty & AIAG MSA `%GRR`/`ndc` -> `/robust-design-qfd-taguchi`.
+   - **Robust Design, VoC & Metrology:** Kano, QFD House of Quality, Taguchi Loss/S/N/OA, Inversion-Based AFA, VIM/GUM uncertainty & AIAG MSA `%GRR`/`ndc` -> `/robust-design-qfd-taguchi`.
    - **Quality Economics & Excellence:** Campanella PAF CoQ/COPQ, ISO 10014:2021, Deming 4 Funnel Rules anti-tampering, EFQM 2020/2025 RADAR, Malcolm Baldrige -> `/quality-economics-and-excellence`.
    - **Lean Production, Office Kaizen & Lean IT:** VSM, Takt, OEE, SMED, Office Kaizen, Kingman, CD3/WSJF -> `/lean-quality-coach`.
    - **IT Delivery Flow:** Phoenix Three Ways, DORA, SRE, Scrum/Kanban/XP, CMMI -> `/flow-delivery-coach`.

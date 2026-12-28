@@ -16,7 +16,7 @@ tqr_version: "2027.01.03"
 ## Core End-to-End Pipelines
 
 - [`inbound_executive_storytelling_funnel.md`](./inbound_executive_storytelling_funnel.md) — Unified 4-surface inbound pull funnel connecting 29 LinkedIn micro-stories, 38 Medium deep-dives (19 single-topic flagships), `contributor.github.io`, and `github.com/contributor`.
-- [`parliamentary_ideation_story_crucible_workflow.md`](./parliamentary_ideation_story_crucible_workflow.md) — 5-stage multi-domain workflow uniting `domain:ideation` (*Agudeza*, McKee/Snyder/TRIZ), `tqr-enterprise` Westminster blind parliamentary debate, deterministic 9-engine + `decision_making` voting (`qloom`/`quipu`), and 1:1 prose-visual sync.
+- [`parliamentary_ideation_story_crucible_workflow.md`](./parliamentary_ideation_story_crucible_workflow.md) — 5-stage multi-domain workflow uniting `domain:ideation` (*Agudeza*, McKee/Snyder/trade-off synthesis), `tqr-enterprise` Westminster blind parliamentary debate, deterministic 9-engine + `decision_making` voting (`qloom`/`quipu`), and 1:1 prose-visual sync.
 - [`longform_storytelling_and_speech_pipeline.md`](./longform_storytelling_and_speech_pipeline.md) — 6-stage pipeline from 7-axis calibration and McKee/Duarte/Dicks dramaturgy through Voice-DNA drafting, deterministic linting, *Ars Memoriae* rehearsal, and multi-surface campaign transcoding.
 - [`forensic_argument_and_text_expertise_workflow.md`](./forensic_argument_and_text_expertise_workflow.md) — 6-stage forensic linguistic and argument-audit pipeline (*Status Causae*, Baranov fact/opinion/presupposition triage, Povarnin + Walton schemes, `rostra` cross-examination, ISO 24495-2:2025 brief synthesis, and `ONE_WAY_DOOR -> WAITING_HUMAN`).
 

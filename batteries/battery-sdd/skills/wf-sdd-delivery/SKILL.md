@@ -98,5 +98,5 @@ Bound Track-3 domain prototypes (`#1..#63`) for this workflow:
 | 50 | `sq3r-sapir-gardenpath-syntax` | `spec_clarity` | `sq3r-sapir-gardenpath-syntax lint spec.md --json` |
 | 51 | `kintsugi-chaos-neznaiko-resilience` | `postmortem_verify` | `kintsugi-chaos-neznaiko-resilience lint-shell script.sh --json` |
 | 52 | `quantum-hypothesis-state-bisector` | `debug_bisect` | `quantum-hypothesis-state-bisector bisect trace.json --json` |
-| 56 | `triz-contradiction-metis-crucible` | `architecture_contradiction` | `triz-contradiction-metis-crucible solve --improving 9 --worsening 27 --json` |
+| 56 | `tradeoff-crucible` | `architecture_contradiction` | `tradeoff-crucible solve --improving 9 --worsening 27 --json` |
 | 59 | `veteran-api-mdd-archeology` | `mdd_bijection` | `veteran-api-mdd-archeology verify-bijection . --json` |

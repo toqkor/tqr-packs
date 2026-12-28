@@ -28,7 +28,7 @@ tqr_version: "2026.12.11"
 | **5** | **Causal & Strategic Coupling** | **Parametric** (nature fixed) · **Causal** ($\mathrm{do}(X)$ intervention) · **Game-Theoretic** (Nash/Stackelberg/FDT) | Correlated LLM agents require `FDT` over naive `CDT`; counterfactuals require `causal-do`. |
 | **6** | **Logical & Epistemic Modality** | **Classical (`T/F`)** · **Paraconsistent (`Belnap 4-Valued`)** · **Belief-Updating (`AGM/DEL`)** · **Temporal (`LTL/CTL`)** · **Deontic (`CTD`)** · **Linear (FinOps)** | Conflicting agent telemetry → Belnap `BOTH`; ordered safety policies → `LTL`; SLA fallbacks → `CTD`. |
 | **7** | **Normative & Social Topology** | **Individual** · **Dyad (BATNA/ZOPA)** · **Committee (RAPID/DACI)** · **Parliamentary (Factions + Veto)** · **Moral Parliament** | High-conflict/multi-stakeholder → Parliamentary blind pre-commit + `Dividere Sententiam`. |
-| **8** | **Dilemma & Synthesis Mode** | **Trade-off Optimization (`MCDA`)** vs. **Invention Bypass (`Catuṣkoṭi` / `TRIZ` / `Agudeza`)** | Reject Gray Compromise (`Q.10`/`Q.11`); if options score `< 8.0/10`, synthesize orthogonal 3rd path. |
+| **8** | **Dilemma & Synthesis Mode** | **Trade-off Optimization (`MCDA`)** vs. **Invention Bypass (`Catuṣkoṭi` / `Contradiction Matrix` / `Agudeza`)** | Reject Gray Compromise (`Q.10`/`Q.11`); if options score `< 8.0/10`, synthesize orthogonal 3rd path. |
 | **9** | **Horizon & Cadence** | **Runtime/OODA** (ms–hrs) · **48h MVE / 12-Wk** · **Quarterly OKR** · **Multi-Year Strategic** · **5-Yr *Lustrum*** | Match feedback latency to cadence; run periodic *Censura* roster/debt purges. |
 | **10** | **Verification & Compliance** | **Heuristic (`B0`)** · **Solver-Verified (`Z3`/`Lean 4`)** · **Conformal ($\mathbb{E}[\mathcal{L}] \le \alpha$)** · **EU AI Act Art. 12/14/15** | High-stakes AI decisions require machine-checkable receipts + Art. 14 human oversight. |
 
@@ -44,7 +44,7 @@ tqr_version: "2026.12.11"
 | **Ergodic / Kelly / CVaR** | Maximize $\mathbb{E}[\Delta \ln x]$; cap tail loss | Zero-ruin survival guarantee | Parameter estimation error | Non-ergodic / `ONE_WAY_DOOR` |
 | **Conformal Risk Control (`CRC`)** | Finite-sample quantile calibration | $\mathbb{E}[\mathcal{L}] \le \alpha$ distribution-free | Exchangeability violation | `L2–L3` / Any |
 | **LATS / MCTS / Active Inference (`EFE`)** | Tree search + PRM + epistemic/pragmatic value | Balances explore vs. exploit | Compute overthinking / cost | `Complex` / `TWO_WAY_DOOR` |
-| **ideation_core Invention Bypass (`TRIZ + IFR`)** | Separation in time/space/condition; $I \to \infty$ | Escapes false binary compromise | Over-engineering (`FF-1` check) | Wicked Dilemmas / Both |
+| **ideation_core Invention Bypass (`Contradiction Matrix + IFR`)** | Separation in time/space/condition; $I \to \infty$ | Escapes false binary compromise | Over-engineering (`FF-1` check) | Wicked Dilemmas / Both |
 | **Dialectical Tribunal (`rostra` / `ABA`)** | Dung AF + `In Utramque Partem` + fallacy shield | Byzantine/eristic resilience | Correlated LLM groupthink | `Complex` / `ONE_WAY_DOOR` |
 | **Parliamentary & Moral Parliament** | Faction debate + Veto + Credence-weighted MEC | Normative & coalition legitimacy | Deadlock without *Dividere* | Multi-stakeholder / `ONE_WAY` |
 | **Neuro-Symbolic (`LLM -> Z3/Lean 4`)** | NL → formal spec → solver/kernel proof | Soundness (zero deductive hallucination) | Autoformalization translation gap | Invariant-critical / Both |
@@ -76,7 +76,7 @@ tqr_version: "2026.12.11"
 18. **Belnap's 4-Valued Paraconsistent Logic (`FDE`)** — Isolating contradictions (`BOTH`) and gaps (`NEITHER`) without explosion.
 19. **`AGM` Belief Revision & `DEL`** — Minimal-loss belief base updating and higher-order multi-agent knowledge.
 20. **Girard's Linear Logic** — Resource-bounded reasoning where budgets/tokens cannot be freely cloned or discarded.
-21. **Altshuller's `TRIZ` & Ideal Final Result (`IFR`)** — Systematic contradiction resolution ($I \to \infty$) without compromise.
+21. **Structured Contradiction Resolution & Ideal Final Result (`IFR`)** — Systematic contradiction resolution ($I \to \infty$) without compromise.
 22. **Two-Way vs. One-Way Door & Real Options** — Reversibility-gated autonomy and staged capital commitment.
 23. **Voss Tactical Empathy, `BATNA` & `ZOPA`** — No-oriented autonomy preservation, walk-away floors, and Black Swan discovery.
 
@@ -101,7 +101,7 @@ tqr_version: "2026.12.11"
 | **4** | **Knightian `L4` Market Entry Choice** | Savage `Minimax Regret` + Hurwicz $\alpha$ | `tqr-decide regret --json` | Selects the option minimizing maximum worst-case regret across uncalibrated futures. |
 | **5** | **Conflicting Security Audit Claims** | Dung `AF` + `ASPIC+` + Belnap `BOTH` quarantine | `tqr-decide argue --json` | Computes grounded extension, quarantines defeated/contradictory claims, blocks premature merge. |
 | **6** | **Cache Rollout Uplift Attribution** | Pearl `do(X)` backdoor adjustment + Shapley | `tqr-decide causal --json` | Separates true causal lift $P(Y \mid \mathrm{do}(X))$ from traffic-spike confounding. |
-| **7** | **Full ideation_core 5-Stage Invention Crucible** | `JTBD` + `Via Negativa` + `TRIZ` + `IFR` + `11 Fire Filters` | `tqr-decide crucible --json` | Rejects gray compromise; outputs high-ideality synthesis passing `FF-1..FF-11`. |
+| **7** | **Full ideation_core 5-Stage Invention Crucible** | `JTBD` + `Via Negativa` + `Contradiction Matrix` + `IFR` + `11 Fire Filters` | `tqr-decide crucible --json` | Rejects gray compromise; outputs high-ideality synthesis passing `FF-1..FF-11`. |
 | **8** | **Uncertain Classifier Auto-Abstention** | Split Conformal Prediction ($1 - \alpha \ge 0.90$) | `tqr-decide conformal --probs 0.9,0.1 --alpha 0.1 --threshold 2.0 --json` | Abstains (`WAITING_HUMAN`) whenever prediction set size $> 1$ or nonconformity exceeds $\hat{q}$. |
 | **9** | **Leveraged Treasury / Compute Sizing** | Ole Peters Ergodicity + Fractional Kelly | `tqr-decide ergodic --outcomes 0.5,-0.4 --json` | Flags negative time-average growth under over-leverage; caps stake at half-Kelly. |
 | **10** | **Multi-Faction Platform Governance Act** | Westminster 4-Stage + `Dividere Sententiam` + Veto | `tqr-decide parliament --topic "API Breaking Change Policy" --preset engineering --door ONE_WAY_DOOR --veto --emit-bridges --json` | Runs Gov/Opp/Crossbench debate, Upper-House veto check, and emits bridge artifacts. |

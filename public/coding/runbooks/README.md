@@ -110,7 +110,7 @@ This registry catalogs all 60 operational runbooks within the TQR engineering do
 | ID | Title & Procedure | Focus Area & Key Standards | File Link |
 | :--- | :--- | :--- | :--- |
 | **RB-COG-01** | APEX-OS Cognitive Architecture | Four Pillars (The Spine), Cascade protocol, core axioms | `apex-os-architecture.md` |
-| **RB-COG-02** | 5-Stage Autonomous Decision Engine | JTBD diagnosis, Via Negativa, TRIZ, IFR, 6 Fire Filters | `autonomous-decision-engine.md` |
+| **RB-COG-02** | 5-Stage Autonomous Decision Engine | JTBD diagnosis, Via Negativa, Contradiction Resolution, IFR, 6 Fire Filters | `autonomous-decision-engine.md` |
 | **RB-COG-03** | Hierarchical Task Networks & LATS | Contract goal decomposition, Language Agent Tree Search | `htn-planning-and-lats.md` |
 | **RB-COG-04** | Tiered Memory & Context Dynamics | Core/Recall/Archival tiers, prompt cache, tombstone GC | `memory-hierarchy-and-compaction.md` |
 | **RB-COG-05** | Saga Journal & Ephemeral Shadow Workspaces | Event-sourced WAL, copy-on-write staging, replay | `saga-journal-and-resilience.md` |

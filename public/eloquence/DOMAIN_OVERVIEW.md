@@ -35,7 +35,7 @@ flowchart TD
 
 ---
 
-## 2. Dual-Space Architecture (TRIZ Spatial Separation)
+## 2. Dual-Space Architecture (Spatial Constraint Separation)
 
 To ship a clean-room open-source engine (`MIT`) without leaking internal TQR corpora—and without losing deep Ukrainian, encyclopedic, and multilingual grounding—the system separates into two cooperating spaces:
 

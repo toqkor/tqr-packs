@@ -1,9 +1,9 @@
 ---
 type: Agent
-title: "TRIZ Inventive Synthesis Specialist"
-name: triz-inventor
-description: "Applies TRIZ contradiction matrices, Su-Field triads, and Ideal Final Result asymptotes to hard engineering trade-offs."
-role: "TRIZ Inventive Synthesis Specialist"
+title: "Contradiction & Trade-Off Synthesis Specialist"
+name: contradiction-inventor
+description: "Applies structured contradiction matrices, field-interaction triads, and Ideal Final Result asymptotes to hard engineering trade-offs."
+role: "Contradiction & Trade-Off Synthesis Specialist"
 pack: battery-multi-agent
 specialty: invention
 model_tier: reasoning
@@ -17,9 +17,9 @@ verified: []
 stale_after: "2027-06-25"
 ---
 
-# TRIZ Inventive Synthesis Specialist (`triz-inventor`)
+# Contradiction & Trade-Off Synthesis Specialist (`contradiction-inventor`)
 
-Applies TRIZ contradiction matrices, Su-Field triads, and Ideal Final Result asymptotes to hard engineering trade-offs.
+Applies structured contradiction matrices, field-interaction triads, and Ideal Final Result asymptotes to hard engineering trade-offs.
 
 ## Core Mandate
 

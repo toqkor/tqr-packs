@@ -31,7 +31,7 @@ Decision systems fail in two ways: catastrophic ruin *and* terminal paralysis. E
 
 ### Clause 2 — Mandatory Invention Bypass over Gray Compromise (`A03`)
 - **Mandate:** Prohibit diluted weighted-sum compromises whenever top candidates exhibit trade-off tension or $\pm 15\%$ MCDA rank-reversal.
-- **Mechanism:** Before accepting a sub-optimal VIKOR/TOPSIS compromise, `tqr-decide` MUST invoke **ideation_core Diamond / TRIZ Contradiction Resolution** (`>= 3` orthogonal concepts, `Q.1–Q.20` anti-pattern gate, Zwicky morphological synthesis) to invent a Pareto-dominating bypass.
+- **Mechanism:** Before accepting a sub-optimal VIKOR/TOPSIS compromise, `tqr-decide` MUST invoke **ideation_core Diamond / Structured Contradiction Resolution** (`>= 3` orthogonal concepts, `Q.1–Q.20` anti-pattern gate, Zwicky morphological synthesis) to invent a Pareto-dominating bypass.
 
 ### Clause 3 — Compute-Optimal Test-Time Search & Active Inference (`A10`, Pillar 1 & 2)
 - **Mandate:** Replace naive single-pass Chain-of-Thought on `Complex` / `L3–L4` tasks with bounded **LATS / MCTS + Generative PRM (`GenPRM`)** and **Active Inference Expected Free Energy ($G(\pi)$)** unifying epistemic information gain and pragmatic goal utility.
@@ -61,7 +61,7 @@ Decision systems fail in two ways: catastrophic ruin *and* terminal paralysis. E
 | Claim ID | Rule Type | Canonical Claim (`[Premise] -> [Inference] -> [Claim]`) | Grounding |
 | :--- | :---: | :--- | :--- |
 | **`GOV-C1`** | Defeasible ($\Rightarrow$) | `TWO_WAY_DOOR` + `Det >= 85%` verifiable gates $\Rightarrow$ $K_{\text{manual}} = 0$ maximizes OODA tempo (`A13`) and Ideality (`A04`) without increasing ruin. | `A02`, `A04`, `A13`, `#8` Pillar 1 & 5 |
-| **`GOV-C2`** | Strict ($\to$) | MCDA rank-reversal ($\pm 15\%$) or constraint trade-off $\to$ invoke `A03` Invention Bypass (ideation_core Diamond/TRIZ) before accepting any compromise. | `A03`, `mcda_bwm_and_fire_filters_crucible.md` |
+| **`GOV-C2`** | Strict ($\to$) | MCDA rank-reversal ($\pm 15\%$) or constraint trade-off $\to$ invoke `A03` Invention Bypass (ideation_core Diamond / structured contradiction resolution) before accepting any compromise. | `A03`, `mcda_bwm_and_fire_filters_crucible.md` |
 | **`GOV-C3`** | Defeasible ($\Rightarrow$) | `Complex`/`L3–L4` uncertainty $\Rightarrow$ bounded `LATS/MCTS + GenPRM + EFE` with PRM early-stop outperforms both naive CoT and unbounded TTC. | `A10`, `#8` Pillar 1 & 2 |
 | **`GOV-C4`** | Strict ($\to$) | `taxis` Bernstein partitioning ($W_i \cap W_j = \emptyset$) + RLVR/`Z3` deterministic checks $\to$ safe parallel autonomous execution. | `#8` Pillar 1, 5, 6 |
 

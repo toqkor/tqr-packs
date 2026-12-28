@@ -2,7 +2,7 @@
 type: Skill
 name: robust-design-qfd-taguchi
 title: "Robust Design Qfd Taguchi"
-description: "Execute Kano Voice-of-Customer triage, Akao QFD 4-phase House of Quality translation, Taguchi Quadratic Loss & Signal-to-Noise (S/N) robust parameter design (Orthogonal Arrays L4/L8/L9), TRIZ Anticipatory Failure Determination (AFD), and AIAG MSA %GRR/ndc measurement-system gatin"
+description: "Execute Kano Voice-of-Customer triage, Akao QFD 4-phase House of Quality translation, Taguchi Quadratic Loss & Signal-to-Noise (S/N) robust parameter design (Orthogonal Arrays L4/L8/L9), Inversion-Based Anticipatory Failure Analysis (AFA), and AIAG MSA %GRR/ndc measurement-system gating."
 status: draft
 tags: [tqr, skill, quality]
 generated: { by: "agent:tqr-pack-curator", at: "2026-12-25T22:30:00Z" }
@@ -18,7 +18,7 @@ Executable L2 quality-engineering skill for translating Voice of Customer (VoC) 
 
 ```yaml
 routing:
-  when: [qfd-house-of-quality, kano-voc-triage, taguchi-robust-design, orthogonal-array-doe, msa-gage-rr-gate, triz-afd]
+  when: [qfd-house-of-quality, kano-voc-triage, taguchi-robust-design, orthogonal-array-doe, msa-gage-rr-gate, failure-inversion-afa]
   reads:
     - domains/quality/ccm/README.md
     - domains/quality/ccm/standards/qfd_kano_taguchi_robust_design.md
@@ -55,7 +55,7 @@ Classify every customer requirement using paired functional/dysfunctional questi
 ### Stage B — Akao QFD 4-Phase Cascade & House of Quality (HoQ)
 Cascade customer `WHATs` across 4 linked matrices: **Product Planning (HoQ)** -> **Part/Module Deployment** -> **Process Planning** -> **Production/Control Plan**.
 - Score `WHAT x HOW` relationships on the `9 / 3 / 1` (strong / moderate / weak) scale to compute absolute & relative technical importance weights.
-- Inspect the **Correlation Roof** (`++ / + / - / --`) to locate negative technical trade-offs (`-` / `--`). Every severe roof conflict MUST be escalated to **TRIZ Contradiction Resolution** (`domain:domain`) or **Taguchi Parameter Design** rather than sub-optimal compromise.
+- Inspect the **Correlation Roof** (`++ / + / - / --`) to locate negative technical trade-offs (`-` / `--`). Every severe roof conflict MUST be escalated to **Structured Contradiction Resolution** (`domain:domain`) or **Taguchi Parameter Design** rather than sub-optimal compromise.
 
 ### Stage C — Taguchi 3-Stage Offline Quality & Orthogonal Arrays
 Execute **System Design** -> **Parameter Design** -> **Tolerance Design** (tighten tolerances *only* after parameter design fails to meet target loss).
@@ -67,7 +67,7 @@ Execute **System Design** -> **Parameter Design** -> **Tolerance Design** (tight
 3. **Crossed Array Design:** Pair control factors in an inner **Orthogonal Array** (`L4(2^3)`, `L8(2^7)`, `L9(3^4)`, `L12`, `L18`) against uncontrollable noise factors in an outer array.
 4. **Two-Step Optimization:** (1) Maximize S/N ratio to minimize sensitivity to noise; (2) tune an adjustment factor (high mean effect, low S/N effect) to move $\mu$ onto target $m$. Confirm with an independent confirmation run.
 
-### Stage D — TRIZ Anticipatory Failure Determination (AFD)
+### Stage D — Inversion-Based Anticipatory Failure Analysis (AFA)
 Invert the HoQ & Parameter Design: ask *"How can we deliberately guarantee this design fails under field noise?"* Map induced failure mechanisms back into **AIAG-VDA FMEA Action Priority (`H / M / L`)** and **Poka-Yoke** error-proofing before design freeze.
 
 ## 3. Deterministic CLI Commands & Corpus Retrieval
@@ -93,6 +93,6 @@ qualitas taguchi --mode smaller --values 0.12,0.15,0.11,0.14 --json
 
 - [ ] **StandardEditionGuard:** Active editions verified; zero superseded clauses cited as normative.
 - [ ] **MSA Cleared:** `%GRR < 10%` (or documented conditional `<= 30%`) and `ndc >= 5` computed via `qualitas msa`.
-- [ ] **HoQ Roof Resolved:** Negative `HOW x HOW` correlations mapped to TRIZ/Parameter Design without silent trade-offs.
+- [ ] **HoQ Roof Resolved:** Negative `HOW x HOW` correlations mapped to Structured Contradiction Resolution / Parameter Design without silent trade-offs.
 - [ ] **Two-Step Taguchi Confirmation:** Optimal factor levels validated with confirmation run (`Verify ->`) and loss reduction `$ / unit` quantified.
 - [ ] **Independence & Door Type:** `author != verifier`; design freeze, safety tolerance widening, or production tooling release are `ONE_WAY_DOOR -> WAITING_HUMAN`.

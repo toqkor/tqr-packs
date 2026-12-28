@@ -102,7 +102,7 @@ Every architectural upgrade in `eloquence v3.2.0` and `eloquence-engine v2.1.0` 
 
 ### Layer 3: Engineering Trade-off & Design Choice
 
-- **TRIZ Spatial Separation vs. Monolithic Repo:** We rejected a single monolithic package (which leaks internal TQR corpora) and rejected a pure-Python rewrite (which sacrifices `86.65 µs` C-ABI latency). Instead, Space 1 (`eloquence-engine v2.1.0`, MIT) houses the clean-room Rust core, 10 MCP tools, ASD-STE100 mode, and 7-Law FSM; Space 2 (`domains/eloquence/ v3.2.0`) plugs in the `165,033`-entry FTS5 worldview, `47` Izbornyk works, and `BasedAssociativeRecall` orbitally.
+- **Spatial Constraint Separation vs. Monolithic Repo:** We rejected a single monolithic package (which leaks internal TQR corpora) and rejected a pure-Python rewrite (which sacrifices `86.65 µs` C-ABI latency). Instead, Space 1 (`eloquence-engine v2.1.0`, MIT) houses the clean-room Rust core, 10 MCP tools, ASD-STE100 mode, and 7-Law FSM; Space 2 (`domains/eloquence/ v3.2.0`) plugs in the `165,033`-entry FTS5 worldview, `47` Izbornyk works, and `BasedAssociativeRecall` orbitally.
 - **Additive SemVer `N.x` Compatibility:** Existing `v3.0`/`v3.1` callers (`build_memory_palace`, `audit_imagery`, `audit_human_prose`) retain identical signatures; `query_locus_by_cue`, `ste` profile support, and 7-Law FSM telemetry are additive opt-in surfaces, deferring any breaking schema removals to `v4.0.0`.
 - **Via Negativa:** Eliminated `%20` space-encoded paths (`HAR-K01`), hardcoded top-level Ukrainian JSON keys, and proprietary framework trademarks from public engine rules.
 
@@ -149,5 +149,5 @@ Do **not** apply `eloquence v3.2.0` or `eloquence-engine v2.1.0` rhetorical rewr
 - [`README.md`](README.md) — `domain:eloquence` L1 architecture entry point.
 - [`master_taxonomy_and_routing_matrix.md`](master_taxonomy_and_routing_matrix.md) — 7-axis taxonomy and 16 canonical surface slugs.
 - [`human_presentation_and_formatting_laws.md`](human_presentation_and_formatting_laws.md) — Axis 7 framing and ergonomics laws.
-- [`final_dual_role_review_and_ideation_core_decisions.md`](final_dual_role_review_and_ideation_core_decisions.md) — ideation_core v46.0 arbitration and TRIZ spatial separation.
+- [`final_dual_role_review_and_ideation_core_decisions.md`](final_dual_role_review_and_ideation_core_decisions.md) — ideation_core v46.0 arbitration and spatial constraint separation.
 - [`../../../okf/standards/proposal-rationale.md`](../../../okf/standards/proposal-rationale.md) — 5-Layer First-Principles Proposal Rationale Standard.

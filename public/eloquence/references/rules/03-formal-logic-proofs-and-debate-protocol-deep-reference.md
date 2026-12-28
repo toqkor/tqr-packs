@@ -156,7 +156,7 @@ tqr_version: "2026.11.29"
 * **Target Surfaces:** `rfc_adr_memo`, `executive_brief`, `email`
 * **Intents:** `persuade_decide`, `negotiate_align` | **Languages:** `en`, `uk`, `multilingual`
 * **Aksioma:** Never accept a forced binary choice when a hybrid, phased, or orthogonal third path exists.
-* **Pershodzherela:** Povarnin (CAT-06); ideation_core TRIZ Contradiction Resolution.
+* **Pershodzherela:** Povarnin (CAT-06); ideation_core Structured Contradiction Resolution.
 * **Antypatern:** Framing architecture choices as 'Rewrite everything from scratch or do nothing.'
 * **Praktychne zastosuvannya:** Include at least three options (or explain why only two are feasible) in ADRs.
 * **Koly NE zastosovuvaty:** Genuine boolean circuit states.
@@ -180,4 +180,4 @@ tqr_version: "2026.11.29"
 * Arthur Schopenhauer, *The Art of Controversy* (`CAT-06`).
 * Irving M. Copi, *Introduction to Logic* (`CAT-06`).
 * Quintilian, *Institutio Oratoria* (Book V.13).
-* ideation_core TRIZ Contradiction Resolution Framework.
+* ideation_core Structured Contradiction Resolution Framework.

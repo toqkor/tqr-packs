@@ -159,7 +159,7 @@ For `medium-03` (Seq 10), the cover shifts to a light architectural drafting-vel
 | 32 | `post-22` | Glass terrarium pruned with brass shears, dead leaves composted | Mark-and-sweep graph: `#F5B041` reachable roots vs. `#5D6675` swept orphan nodes |
 | 33 | `post-23` | Bioluminescent cell membrane recognizing a foreign spore | Self/non-self boundary ring deflecting `#E05A47` anomaly spike without `#5D6675` blacklist |
 
-### Act IX — Cognitive Ergonomics, TRIZ & Fat-Tail Calendars (`2027-01-25` to `2027-01-30`)
+### Act IX — Cognitive Ergonomics, Trade-Off Synthesis & Fat-Tail Calendars (`2027-01-25` to `2027-01-30`)
 *Theme: Human attention htop, habits as Terraform drift, 1946 patent matrices, and fat-tail scheduling.*
 
 | Seq | ID | Left Physical Metaphor | Right Geometric Engineering Invariant |

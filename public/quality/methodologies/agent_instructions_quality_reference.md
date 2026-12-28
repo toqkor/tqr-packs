@@ -50,7 +50,7 @@ x-tqr-domain: quality
 1. **PDCA/PDSA (Shewhart-Deming):** plan a change, test small, study results, act. Every improvement is a falsifiable experiment.
 2. **Common vs. special cause (Deming 4 Funnel Rules):** check control charts before reacting; tampering with stable common-cause variation increases variance.
 3. **Metrology first (VIM/GUM/MSA):** validate `%GRR <= 10%`, `ndc >= 5`, and SI-traceable uncertainty before trusting any Cpk or pass/fail conformity claim.
-4. **Offline Robust Design (Kano + QFD + Taguchi + TRIZ AFD):** design sensitivity to noise out upstream using Quadratic Loss & S/N optimization rather than tightening tolerances downstream.
+4. **Offline Robust Design (Kano + QFD + Taguchi + Inversion-Based AFA):** design sensitivity to noise out upstream using Quadratic Loss & S/N optimization rather than tightening tolerances downstream.
 5. **Financial translation (Campanella PAF/COPQ & ISO 10014:2021):** express defects as % of revenue and prevention leverage (1-10-100 rule) signed off with Finance.
 6. **Jidoka, Andon & BIQ:** stop on abnormality; push detection to station L1; poka-yoke and shift-left over end-of-line inspection.
 7. **Flow & Theory of Constraints:** Little's Law, Kingman $\rho \le 0.85$, WIP limits; optimize the system constraint, not local silos.

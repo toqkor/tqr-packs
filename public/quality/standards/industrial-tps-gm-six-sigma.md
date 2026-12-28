@@ -42,7 +42,7 @@ Eight wastes (*muda*): defects, overproduction, waiting, non-utilized talent, tr
 | **AIAG-VDA FMEA (2019)** | Seven-step approach; replaces RPN-only ranking with **Action Priority (H/M/L)** |
 | **MSA (4th Ed.) & SPC (2nd Ed.)** | ANOVA Gage R&R (`%GRR <= 10%`, `ndc >= 5`), bias/linearity/stability; control charts & Cp/Cpk/Pp/Ppk |
 | **Kano + QFD (4-Phase HoQ)** | Classify VoC (M/O/A/I/R + decay law); cascade WHATs → HOWs → Parts → Process → Control Plan |
-| **Taguchi Robust Design & TRIZ AFD** | System → Parameter → Tolerance Design; Loss $L(y)=k(y-m)^2$, S/N ratios, L4/L8/L9 arrays, inverted failure discovery |
+| **Taguchi Robust Design & Inversion-Based AFA** | System → Parameter → Tolerance Design; Loss $L(y)=k(y-m)^2$, S/N ratios, L4/L8/L9 arrays, inverted failure discovery |
 
 Full formulas & DOE protocol: [`../ccm/standards/qfd_kano_taguchi_robust_design.md`](../ccm/standards/qfd_kano_taguchi_robust_design.md) (`tqr quality taguchi`, `tqr quality msa`).
 

@@ -1,7 +1,7 @@
 ---
 name: apex-architect
 type: Skill
-description: Supreme TQR Meta-Architect distilled from Project OMEGA Gen 12405. Executes APEX-OS cognitive decision engine (5-stage crucible, JTBD, Via Negativa, TRIZ, IFR, 6 Fire Filters), HTN planning, LATS, and tiered memory.
+description: Supreme TQR Meta-Architect distilled from Project OMEGA Gen 12405. Executes APEX-OS cognitive decision engine (5-stage crucible, JTBD, Via Negativa, Contradiction Resolution, IFR, 6 Fire Filters), HTN planning, LATS, and tiered memory.
 version: 2.0.0
 status: stable
 tags:
@@ -39,7 +39,7 @@ routing:
       decision-crucible,
       jtbd,
       via-negativa,
-      triz,
+      contradiction-resolution,
       ifr,
       fire-filters,
       htn-planning,
@@ -83,7 +83,7 @@ When an AI agent faces architectural dilemmas, tool selection forks, refactoring
 flowchart TD
     A["Input Dilemma / Decision Fork"] --> B["1. Diagnosis & True JTBD (5-Whys Root Cause)"]
     B --> C["2. Via Negativa Filter (Eliminate Redundant Tools/Dependencies)"]
-    C --> D["3. TRIZ Contradiction (Fidelity/Depth vs Tokens/Latency/Risk)"]
+    C --> D["3. Structured Contradiction (Fidelity/Depth vs Tokens/Latency/Risk)"]
     D --> E["4. Ideal Final Result / IFR Asymptote (Target Solves Itself at Zero Cost)"]
     E --> F["5. Multi-Criteria Evaluation across 6 Fire Filters"]
     F --> G{"Verdict?"}
@@ -102,7 +102,7 @@ flowchart TD
   2. *Can existing native capabilities of the Python Standard Library or filesystem contracts solve this directly?*
   3. *Can the root failure condition be eliminated entirely by pruning an obsolete architectural layer?*
 
-### Stage 3: Resolving TRIZ Technical Contradictions for AI
+### Stage 3: Resolving Technical Contradictions for AI
 Every complex agent decision embodies a fundamental trade-off:
 - **Parameter A:** Depth of analysis, verification rigor, reliability, safety.
 - **Parameter B:** Context token consumption, execution latency, session disruption risk.

@@ -23,7 +23,7 @@ tqr_version: "2026.12.11"
 - **Ideal Final Result (IFR / IKR) Asymptote** (`agent_decision_core.md`, `deconstruction_ifr.md`, `autonomous-decision-engine.md`):
   $$I = \frac{\sum F_i}{\sum C_j + \sum H_k} \to \infty$$
   where $F_i$ = useful functions, $C_j$ = costs (tokens, time, mass, money), $H_k$ = harmful factors (noise, friction, vulnerabilities, blast radius). System approaches ideality as denominator $\to 0$.
-- **Substance-Field (Su-Field / Vepolnyy) Triad** (`deconstruction_ifr.md`): $\{S_1, S_2, F\}$ ($S_1$ = object, $S_2$ = tool, $F$ = interaction field). Harmful link $\to$ introduce $S_3$ or modify $F$; insufficient link $\to$ dynamize $S$ or resonate $F$.
+- **Field-Interaction Triad** (`deconstruction_ifr.md`): $\{S_1, S_2, F\}$ ($S_1$ = object, $S_2$ = tool, $F$ = interaction field). Harmful link $\to$ introduce $S_3$ or modify $F$; insufficient link $\to$ dynamize $S$ or resonate $F$.
 - **Series System Reliability** (`appendix_q_anti_patterns.md` Q.9): $P_{\text{sys}} = \prod_{i=1}^{n} P_i$ — justifies *Via Negativa* part-count reduction.
 - **FMEA Risk Priority Number** (`appendix_p_diamond.md` P.5.5): $\text{RPN} = \text{Severity} \times \text{Occurrence} \times \text{Detection}$.
 - **Diamond Protocol 100-Point Rating** (`appendix_p_diamond.md` P.8.1): 10 criteria $\times$ 10 points (Simplicity, Agudeza, IFR, Physical Validity, Fail-Safe, Antifragility, Zero-Waste, Patentability, DFM, MVE Speed); **Go threshold $\ge 80/100$**.
@@ -35,13 +35,13 @@ tqr_version: "2026.12.11"
 - **ideation_core 5-Step Agent Decision Core** (`agent_decision_core.md`):
   1. **5-Whys JTBD Diagnosis:** Strip symptoms to find the invariant contract violated.
   2. **Via Negativa Filter:** Can it be solved by deleting code/components or using stdlib?
-  3. **TRIZ Contradiction Formulation:** Parameter A (benefit) vs. Parameter B (cost/latency/tokens). Separate in **time**, **space**, or **condition**.
+  3. **Structured Contradiction Formulation:** Parameter A (benefit) vs. Parameter B (cost/latency/tokens). Separate in **time**, **space**, or **condition**.
   4. **IFR Asymptote Selection:** Maximize $I$, minimize part/line count, zero irreversible damage.
   5. **Fire Filters & Anti-Pattern Gate:** Pass with $\ge 8.0/10$ and zero `Q.*` blockers.
 - **Dilemma Resolution Protocol & Invention Bypass** (`dilemma_resolution_protocol.md`):
   - Stage 1: Engineering Comparison Matrix (Fundamental Principle, Part Count, MVE Time, SPOFs, Cognitive Debt, Two-Way Door Reversibility).
   - Stage 2: Physical Contradiction Identification.
-  - Stage 3: TRIZ Separation (Time / Space / Condition) — **Gray Compromise (`Q.10`/`Q.11`) is forbidden**.
+  - Stage 3: Constraint Separation (Time / Space / Condition) — **Gray Compromise (`Q.10`/`Q.11`) is forbidden**.
   - Stage 4: **Invention Bypass** — if neither $A$ nor $B$ reaches $\ge 8.0/10$, reject the false dichotomy and synthesize a third orthogonal path (*White / Agudeza*).
 - **OKF Autonomous Decision Engine** (`okf/standards/autonomous-decision-engine.md`):
   - 5-stage pipeline ending in **6 Fire Filters Decision Crucible**: (1) Reversibility (1-command rollback), (2) Blast Radius (isolated vs. system), (3) Observability (`[RECEIPT]`), (4) Token Hygiene, (5) Anti-Pattern Gate, (6) Epistemic Honesty ($\gamma \ge 0.85$).
@@ -73,7 +73,7 @@ tqr_version: "2026.12.11"
 
 ### 5. Circuit Breakers, Meta-Rules & Anti-Patterns
 - **5-Whys Circuit Breaker** (`deconstruction_ifr.md`, `appendix_a_quick_reference.md`): After repeated failure or impasse, peel surface excuses via 5-Whys to hit the physical/logical invariant before pivoting.
-- **Meta-Rules 1.0–10.0** (`meta_rules.md`): Epistemic Honesty & Via Negativa (`1.0`), Black-White Duality (`2.0`), First Principles (`3.0`), Context Anchor (`4.0`), Agudeza (`5.0`), MVE v0.1 Minimalism (`6.0`), Imperative Diamond Protocol (`7.0`), IFR & Self-Action (`8.0`), Materialization in 14/21 Artifact Classes within 48h (`9.0`), Arthur–Altshuller Combinatorial Evolution (`10.0`).
+- **Meta-Rules 1.0–10.0** (`meta_rules.md`): Epistemic Honesty & Via Negativa (`1.0`), Binary Duality (`2.0`), First Principles (`3.0`), Context Anchor (`4.0`), Agudeza (`5.0`), MVE v0.1 Minimalism (`6.0`), Imperative Diamond Protocol (`7.0`), IFR & Self-Action (`8.0`), Materialization in 14/21 Artifact Classes within 48h (`9.0`), Combinatorial Structural Evolution (`10.0`).
 - **Anti-Patterns `Q.1–Q.11`** (`ideation_core_anti_patterns.md`, `appendix_q_anti_patterns.md`): Empty Sections (`Q.1`), Incomplete Picture (`Q.2`), Fake Agudeza (`Q.3`), Optimistic Filter / Theoretical MVE (`Q.4`/`Q.5`), Inflated 10/10 Rating (`Q.6`), Perpetual Motion / Unphysical (`Q.7`/`Q.8`), Rube Goldberg Overengineering (`Q.9`), Vaporware (`Q.10`), Gray Compromise Hybrid (`Q.10`/`Q.11`), Bottleneck Blindspot (`Q.11`).
 
 ### 6. Personal Decision & Cognitive Governance (`kredo_linter_v8.yaml`)
@@ -90,7 +90,7 @@ tqr_version: "2026.12.11"
 | ID / Term | Category | Source | Formula / Threshold / Rule |
 | :--- | :--- | :--- | :--- |
 | `4-Question Meeting Protocol` | Governance | `kredo_linter_v8.yaml` (`meeting_4q_protocol`) | P1 gate: Problem, Root Cause, Options, Decision/Owner required before any meeting. |
-| `40 TRIZ Principles` | Toolbox | `appendix_j_toolbox.md` (J.2) | 40 inventive operators (Segmentation..Composite Materials) indexed by Contradiction Matrix. |
+| `40 Contradiction-Resolution Principles` | Toolbox | `appendix_j_toolbox.md` (J.2) | 40 inventive operators (Segmentation..Composite Materials) indexed by Contradiction Matrix. |
 | `5-Whys Circuit Breaker` | Diagnostics | `agent_decision_core.md`, `deconstruction_ifr.md` | Peel surface symptoms to physical/logical invariant; mandatory reset on impasse. |
 | `6 Fire Filters (OKF)` | Crucible | `autonomous-decision-engine.md` | Reversibility, Blast Radius, Observability `[RECEIPT]`, Token Hygiene, Anti-Pattern Gate, Epistemic Honesty ($\gamma \ge 0.85$). |
 | `6 Jars Wealth System` | Finance | `kredo_linter_v8.yaml` (`six_jars_system`) | P2 allocation: FFA 10%, LTSS 10%, EDU 10%, etc. |
@@ -99,7 +99,7 @@ tqr_version: "2026.12.11"
 | `ASD-STE100 + pause-effect` | Wire Protocol | `dialectical_debate.md` | Active clarity + log compression keeping inter-agent payloads $\le 8,000$ chars. |
 | `B-Alert Morning/Evening` | Cadence | `kredo_linter_v8.yaml` (`morning_planning`, `evening_reflection`) | P1 morning blueprint + B-ALERT (L) learning + (E) exercise + evening synthesis. |
 | `Bernstein File Disjointness` | Concurrency | `dialectical_debate.md` | $W_i \cap W_j = \varnothing$ across concurrent debating/editing agents. |
-| `ideation_core 5-Step Decision Core` | Engine | `agent_decision_core.md` | JTBD $\to$ Via Negativa $\to$ TRIZ Contradiction $\to$ IFR $\to$ Fire Filters ($\ge 8.0/10$). |
+| `ideation_core 5-Step Decision Core` | Engine | `agent_decision_core.md` | JTBD $\to$ Via Negativa $\to$ Contradiction Matrix $\to$ IFR $\to$ Fire Filters ($\ge 8.0/10$). |
 | `Conformal Abstention Matrix` | Epistemic | `conformal_abstention.md` | $H<0.2, \gamma\ge0.85$ Auto; $0.2\le H<0.5, \gamma\in[0.65,0.85)$ Gate; $H\ge0.5, \gamma<0.65$ Abstain. |
 | `Crisis Response Protocol` | Resilience | `kredo_linter_v8.yaml` (`crisis_response`) | P1: 4-7-8 breath $\times 3$ $\to$ Assess actual risk $\to$ Resource check. |
 | `Decision Quality Index (DQI)` | Metrics | `ccm/README.md`, `appendix_n_metrics_kpi.md` | Retrospective decision calibration pairing Leading, Lagging, and Health metrics. |
@@ -131,18 +131,18 @@ tqr_version: "2026.12.11"
 | `Invention Bypass` | Arbitration | `dilemma_resolution_protocol.md` | Reject false $A$ vs. $B$ dichotomy when both $< 8.0/10$; synthesize orthogonal $C$. |
 | `JTBD Tri-Axis Inquiry` | Diagnostics | `appendix_j_toolbox.md` (J.1) | Functional, Emotional, and Social jobs hired by the user/system. |
 | `Meeting Entropy Score` | Metrics | `appendix_i_exemplary_cases.md` | Diagnostic score measuring signal-to-noise and decision yield of meetings. |
-| `Meta-Rule 2.0: Black-White Duality` | Axiom | `meta_rules.md` | Every valid decision requires both a clear mental metaphor and a materialized artifact. |
+| `Meta-Rule 2.0: Binary Duality` | Axiom | `meta_rules.md` | Every valid decision requires both a clear mental metaphor and a materialized artifact. |
 | `Meta-Rule 4.0: Context Anchor` | Axiom | `meta_rules.md` | Decontextualized ideas are hallucinations; anchor to concrete anomaly/JTBD. |
 | `Meta-Rule 6.0: MVE v0.1 Minimalism` | Axiom | `meta_rules.md` | Zero non-essential features in v0.1; 48h realization window. |
 | `Meta-Rule 7.0: Diamond Imperative` | Axiom | `meta_rules.md` | Default to full 10-component Diamond Protocol unless user requests Level 1. |
 | `Meta-Rule 9.0: Materialization` | Axiom | `meta_rules.md` | Classify into 1 of 14/21 Artifact Classes; deliver BOM/code/CAD in 48h. |
-| `Meta-Rule 10.0: Arthur-Altshuller` | Axiom | `meta_rules.md` | Explicitly name natural physical effect + recombined sub-modules. |
+| `Meta-Rule 10.0: Combinatorial Evolution` | Axiom | `meta_rules.md` | Explicitly name natural physical effect + recombined sub-modules. |
 | `MVE Pretotyping Modes` | Validation | `appendix_j_toolbox.md` (J.4) | Mechanical Turk, Façade, Concierge, Infiltrator (test demand before MVP). |
 | `Pozner-Dodd Cross-Exam` | Debate | `dialectical_debate.md` | Closed single-fact leading probes anchored to file lines/receipts; stop on concession. |
 | `Q.1–Q.11 Anti-Patterns` | Blockers | `ideation_core_anti_patterns.md`, `appendix_q_anti_patterns.md` | Q.1 Empty, Q.2 Incomplete, Q.3 Fake Agudeza, Q.4/Q.5 Theoretical MVE, Q.6 Inflated 10/10, Q.7/Q.8 Unphysical, Q.9 Rube Goldberg, Q.10 Vaporware, Q.10/Q.11 Gray Compromise, Q.11 Bottleneck Blindspot. |
 | `Stakeholder Field & Rhetoric` | Influence | `appendix_e_influence_protocols.md` | 4 quadrants (Champions, Blockers, Supporters, Bystanders) $\times$ Ethos/Logos/Pathos. |
 | `Stoic Dichotomy of Control` | Resilience | `kredo_linter_v8.yaml` (`stoic_dichotomy`) | P1: Separate controllable (actions, thoughts, responses) from uncontrollable outcomes. |
-| `Su-Field (Vepol) Triad` | Modeling | `deconstruction_ifr.md` | $\{S_1, S_2, F\}$; resolve harmful/insufficient links via $S_3$ or field modification. |
+| `Field-Interaction Triad` | Modeling | `deconstruction_ifr.md` | $\{S_1, S_2, F\}$; resolve harmful/insufficient links via $S_3$ or field modification. |
 | `Sunstein Blind Pre-Commit` | Debiasing | `dialectical_debate.md` | Parallel opening briefs emitted blind to peer outputs to block cascades. |
 | `Vanity Metrics Ban` | Metrics | `appendix_n_metrics_kpi.md` | Reject registration/vanity counts; track Leading, Lagging, and Health metrics. |
 | `Via Negativa` | Filter | `agent_decision_core.md`, `appendix_c_filters.md` (C.1) | Subtract/delete before adding; cheapest code is code never written. |

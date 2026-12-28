@@ -75,7 +75,7 @@ APEX-OS eliminates non-deterministic agent wandering, cascading context degradat
 
 ```mermaid
 flowchart TD
-    Task["High-Level Task / Dilemma"] --> Dec["1. APEX-OS Decision Crucible<br/>(JTBD -> Via Negativa -> TRIZ -> IFR -> 6 Fire Filters)"]
+    Task["High-Level Task / Dilemma"] --> Dec["1. APEX-OS Decision Crucible<br/>(JTBD -> Via Negativa -> Contradiction Separation -> IFR -> 6 Fire Filters)"]
     Dec --> Debate["2. Dialectical Deliberation Gate<br/>(Thesis vs Antithesis -> Pareto Synthesis)"]
     Debate --> HTN["3. HTN Contract Planner<br/>(Recursive decomposition into primitive actions)"]
     HTN --> LATS["4. LATS Tree Search & Rollback<br/>(Monte Carlo exploration of action paths)"]
@@ -89,7 +89,7 @@ flowchart TD
 When faced with ambiguous forks, architectural trade-offs, or tool selection:
 - **JTBD Diagnosis:** Uncover root causality via 5 Whys.
 - **Via Negativa:** Strip redundant dependencies; leverage the Python Standard Library first.
-- **TRIZ Contradiction:** Separate parameters in Time, Space, or Scale.
+- **Constraint Separation:** Separate conflicting parameters in Time, Space, Condition, or Scale.
 - **IFR Asymptote:** Maximize Useful Function over Cost + Harm ($I \to \infty$).
 - **6 Fire Filters:** Simplicity, First Principles, Antifragility, Scalability, Elegance, Resilience ($\ge 8.0/10$).
 

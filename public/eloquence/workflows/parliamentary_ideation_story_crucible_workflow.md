@@ -23,7 +23,7 @@ tqr_version: "2027.01.07"
 
 ```mermaid
 flowchart TD
-    S1["1. Skelety seriyi (pause-effect) + Stsenariyi S1–S3 (Agudeza · McKee · Snyder · TRIZ)"]
+    S1["1. Skelety seriyi (pause-effect) + Stsenariyi S1–S3 (Agudeza · McKee · Snyder · Trade-Off Synthesis)"]
     S2["2. Slipi Vestminsterski debaty (tqr-enterprise: Gov / Opp / Cross / Speaker)"]
     S3["3. 9-rushiyne holosuvannya (taxis · roster · rostra · rationale · decide · qloom · quipu)"]
     S4["4. Paralelne onovlennya tekstiv i 1:1 synkhronizatsiya ilyustratsiy (W_i ∩ W_j = ∅)"]
@@ -40,7 +40,7 @@ flowchart TD
 2. Zastosuyte standarty `domain:ideation`:
    - **McKee:** povorot tsinnisnoho zaryadu (`- → +` abo `+ → -`), *Gap Rule* (ochikuvannya proty realnoho sprotyvu systemy) i *Controlling Idea*.
    - **Gracián (*Agudeza*):** 4 tekhniky — *Correspondencia*, *Paradoja*, *Ponderación*, *Proporción*.
-   - **Snyder:** dzerkalnyy *Final Image* (inversiya vstupnoho obrazu) ta **TRIZ**-rozdilennya superechnosti zamist siroho kompromisu.
+   - **Snyder:** dzerkalnyy *Final Image* (inversiya vstupnoho obrazu) ta strukturne rozdilennya superechnosti zamist siroho kompromisu.
 3. Sformuyte 3 konkuruyuchi stsenariyi (`S1` lehka pravka, `S2` prozayichna parabola *Agudeza*, `S3` inversiya McKee + synkhronna zmina obkladynky/skhem).
 
 ### Etap 2 — Slipe pershe chytannya ta perekhresni POIs (Vestminsterska palata)

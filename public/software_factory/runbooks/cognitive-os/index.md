@@ -1,7 +1,7 @@
 # Cognitive-Os
 
 * [Runbook: APEX-OS Cognitive Architecture](apex-os-architecture.md) - The Four Pillars (The Spine), Cascade execution protocol, and core axioms.
-* [Runbook: 5-Stage Autonomous Decision Engine](autonomous-decision-engine.md) - JTBD diagnosis, Via Negativa filter, TRIZ contradictions, IFR asymptote, Self-Discover, Dialectical, Conformal, Agentless.
+* [Runbook: 5-Stage Autonomous Decision Engine](autonomous-decision-engine.md) - JTBD diagnosis, Via Negativa filter, structured contradiction resolution, IFR asymptote, Self-Discover, Dialectical, Conformal, Agentless.
 * [Runbook: Cascade Context Mapping (CCM) Standard](cascade-context-mapping-playbook.md) - Progressive disclosure routing, router hierarchies, anti-patterns, and migration.
 * [Runbook: Hierarchical Task Networks & LATS](htn-planning-and-lats.md) - Contract-driven goal decomposition, Language Agent Tree Search, and rollbacks.
 * [Runbook: Machine Receipts Protocol & ACI Ergonomics](machine-receipts-and-aci.md) - Closable receipts ([RECEIPT]), attested computations, core operational skills, and zero-leakage certificate.

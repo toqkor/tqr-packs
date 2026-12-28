@@ -50,7 +50,7 @@ Compute all indices deterministically with `qualitas` (`tqr quality ...`); never
    - Flag `CoQ > 15%` of revenue, `COPQ > 70%` of CoQ, or `Prevention < 10%` of CoQ; back capital_allocation with ISO 10014:2021 ROI.
    - EFQM 2020/2025 (RADAR) & Malcolm Baldrige (ADLI/LeTCI, 1,000 pts) scores require `>= 3` trend periods and objective records.
 4. **Robust Design (Kano, QFD & Taguchi):**
-   - Never trade away Kano Must-Be requirements; resolve negative HoQ roof correlations via TRIZ or Taguchi Parameter Design (`qualitas taguchi` for $L(y)=k(y-m)^2$ and S/N ratios across L4/L8/L9 arrays) before tightening tolerances.
+   - Never trade away Kano Must-Be requirements; resolve negative HoQ roof correlations via structured contradiction resolution or Taguchi Parameter Design (`qualitas taguchi` for $L(y)=k(y-m)^2$ and S/N ratios across L4/L8/L9 arrays) before tightening tolerances.
 5. **Food Safety (HACCP / ISO 22000:2018) & Pharma (GxP / GMP):**
    - Separate PRPs, OPRPs, and CCPs with validated critical limits, monitoring, and corrective actions.
    - Enforce **ALCOA+** data integrity (Attributable, Legible, Contemporaneous, Original, Accurate + Complete, Consistent, Enduring, Available) and ICH Q9/Q10 risk controls.

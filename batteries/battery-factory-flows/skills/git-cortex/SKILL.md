@@ -31,7 +31,7 @@ tqr cortex status --json
 tqr cortex sync-tqr --json
 tqr-hook build-index
 ```
-Ingests all canonical wings, cross-wing Palace tunnel definitions, and local read-only vaults, rebuilds `cortex_cache.sqlite3` with 64-bit SimHash (`enable_qvec=True`), and seals an Operad `.bwiop.json` + QUIPU/2.0 capsule.
+Ingests all canonical wings, cross-wing Palace tunnel definitions, and local read-only vaults, rebuilds `cortex_cache.sqlite3` with 64-bit SimHash (`enable_qvec=True`), and seals an Operad `.opcap.json` + QUIPU/2.0 capsule.
 
 ### 3. Recall, Remember, Focus & Creative Tunnels
 ```bash

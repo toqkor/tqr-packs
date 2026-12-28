@@ -392,7 +392,7 @@ RULES_144: tuple[dict[str, Any], ...] = (
        "Warm interpersonal empathy.", "counterexample_check", "medium"),
     _r(36, "RB-03", "expose_false_dilemma", "Vykryttya khybnoyi dylemy (tertium datur)", "Expose False Dilemmas by Naming Viable Third Options",
        "Never accept a forced binary choice when a hybrid, phased, or orthogonal third path exists.",
-       ["Povarnin (CAT-06)", "ideation_core TRIZ Contradiction Resolution"],
+       ["Povarnin (CAT-06)", "ideation_core Structured Contradiction Resolution"],
        "Framing architecture choices as 'Rewrite everything from scratch or do nothing.'",
        "Include at least three options (or explain why only two are feasible) in ADRs.",
        ["rfc_adr_memo", "executive_brief", "email"], ["persuade_decide", "negotiate_align"], ["en", "uk", "multilingual"],
