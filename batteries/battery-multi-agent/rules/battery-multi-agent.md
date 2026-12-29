@@ -18,3 +18,4 @@ stale_after: "2027-06-25"
 3. **Enforce `author != verifier` Strictly:** Block self-approval by rejecting matching `author` and `verifier` identifiers (case-insensitive) in both direct checks and YAML summaries.
 4. **Emit Structured YAML Handoff Summaries:** Close every delegated slice with `task_id`, `author`, `verifier`, `status` (`pass|fail|blocked|pending`), and `files_changed`.
 5. **Respect the 8000-Character Asset Ceiling:** Keep coordination briefs and host rules compact so every emitted hook stays at or below `8000` characters.
+6. **Retain Sleeping Authors Until Holdout Sign-Off:** In `/swarm` sessions, keep completed artifact authors in `waiting` state (zero token cost) rather than calling `kill` before the independent `READ_ONLY` verifier posts `PASS`; premature termination orphans `[FAIL]` rework handoffs and triggers `[stall]` escalations.

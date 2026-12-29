@@ -18,3 +18,4 @@ stale_after: "2027-06-25"
 3. **Require Explicit ContextCodec Headers:** Begin every symbolic specification with `@ContextCodec version=<x.y>` and write valid `P:Q:B(D,M)->E` quadruplets.
 4. **Prove Wave Acyclicity Before Parallel Dispatch:** Run Kahn topological sorting on every multi-step task graph to reject cycles and unknown dependencies.
 5. **Enforce Bernstein Disjointness:** Confirm zero `write_write`, `write_read`, or `read_write` path prefix overlaps among tasks sharing an execution wave.
+6. **Re-Seal and Cross-Sync After Triad Edits:** Whenever a `.qloom` or `.quipu` artifact is modified, recompute and update its trailing `=~ knot=... sha256=...` seal, re-verify to `0` findings before sign-off, and grep-sync any referenced knot IDs across linked Markdown documents.
