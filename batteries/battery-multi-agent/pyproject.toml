@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-multi-agent"
-version = "2.5.0"
+version = "2.5.1"
 description = "Bernstein-disjoint subagent orchestration and author!=verifier gates"
 readme = "README.md"
 license = "MIT"

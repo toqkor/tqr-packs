@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-eloquence"
-version = "2.3.0"
+version = "2.3.1"
 description = "Public harness-pack/v1 domain pack providing Diataxis classification, Williams cohesion, 21-category anti-AI-slop linting, ASD-STE100 scoring, and QUIPU receipts."
 readme = "README.md"
 license = "MIT"

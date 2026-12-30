@@ -2,7 +2,7 @@
 
 All notable changes to `tqr-packs` are documented in this file.
 
-## [2.5.0] - 2026-12-28
+## [2.5.1] - 2026-12-30
 
 ### Added
 

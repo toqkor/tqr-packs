@@ -1,8 +1,8 @@
 # TQR Packs
 
-This public packs monorepo ships 12 starter batteries and 11 domain packs for TQR (`v2.5.0`).
+This public packs monorepo ships 12 starter batteries and 11 domain packs for TQR (`v2.5.1`).
 
-Every pack implements the `harness-pack/v1.1` contract with zero private tokens. The `v2.5.0` packs catalog ships Outcome Job Catalog, Handoff-Tax, Code Context Graph, Ontology Context Pack, and Eval Pipeline batteries.
+Every pack implements the `harness-pack/v1.1` contract with zero private tokens. The `v2.5.1` packs catalog ships Outcome Job Catalog, Handoff-Tax, Code Context Graph, Ontology Context Pack, and Eval Pipeline batteries.
 
 ## Batteries
 

@@ -87,7 +87,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-multi-agent"
 tier = "battery"
-version = "2.5.0"
+version = "2.5.1"
 relative_path = "batteries/battery-multi-agent"
 description = "Bernstein-disjoint subagent orchestration, Conway handoff-tax and role-boundary topology auditing, and author!=verifier gates."
 presets = ["full-generic"]
@@ -107,7 +107,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-quality-science"
 tier = "battery"
-version = "2.5.0"
+version = "2.5.1"
 relative_path = "batteries/battery-quality-science"
 description = "Empirical verification, SPC/FMEA/ISO quality primitives, and eval rubrics"
 presets = ["full-generic"]
@@ -187,7 +187,7 @@ private_quarantined = false
 [[plugins]]
 name = "eloquence"
 tier = "public"
-version = "2.3.0"
+version = "2.3.1"
 relative_path = "public/eloquence"
 description = "Diataxis register classifier, Williams cohesion and passive-voice detector, 21-category anti-AI-slop and em-dash linter, ASD-STE100 scorer, and QUIPU receipt emitter."
 presets = []

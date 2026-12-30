@@ -24,3 +24,4 @@ Unedited prose weakens trust in technical specifications. Instead, require passi
 3. **Zero AI Slop and Zero Em-Dashes:** Keep all 21 slop categories and `em_dashes` at `0`.
 4. **QUIPU Witness Receipt:** Record `quipu_receipt.knot_id` and `sha256` during `eloquence_doc_publication_flow`.
 5. **Hook Ceiling:** Keep every host asset at or below `8000` characters.
+6. **Verbatim Citation Title Integrity:** Never alter published paper, book, or statute titles to evade passive-voice checks. Wrap verbatim cited titles in inline code backticks so bibliographic metadata stays exact.

@@ -19,3 +19,4 @@ Prohibit unverified completion claims and require reproducible command output, t
 2. **Record Exact Metric Counts:** Report concrete pass/fail tallies, file counts, and verified invariants rather than vague assurances.
 3. **Separate Author and Verifier Roles:** Require independent verification against specifications and holdout checks on release-critical deliverables.
 4. **Trigger 5-Whys Breaker After Three Failures:** Stop blind retries after 3 consecutive failures, diagnose root cause, and pivot cleanly.
+5. **Verify Every Written File Synchronously Before Turn Exit:** After creating or editing any JSON, Python, or Markdown file (including orchestration plans and report artifacts), run a synchronous zero-exit validation command (`json.tool`, `py_compile`, or `tqr gate0 --json`) in the foreground before ending the turn.

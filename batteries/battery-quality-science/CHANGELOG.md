@@ -2,6 +2,12 @@
 
 This changelog records human-facing releases for `battery-quality-science` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.5.1] - 2026-12-30
+
+### Added
+
+* **Synchronous Turn-Exit File Validation (`rules/skeptic-protocol-and-evidence.md`):** Added Rule 5 requiring foreground zero-exit verification (`json.tool`, `py_compile`, or `tqr gate0 --json`) after writing files before turn exit.
+
 ## [2.5.0] - 2026-12-28
 
 ### Changed

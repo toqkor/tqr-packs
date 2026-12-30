@@ -2,6 +2,12 @@
 
 This changelog records human-facing releases for `battery-multi-agent` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.5.1] - 2026-12-30
+
+### Added
+
+* **Swarm Handoff & Reply Hygiene (`rules/battery-multi-agent.md`):** Added Rule 7 enforcing shared temporary cross-worker handoff directories, pre-`kill` output rescue, and clean user-reply turns without `swarm_wait`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

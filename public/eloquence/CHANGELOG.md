@@ -4,6 +4,12 @@ This log records human-facing milestones for `tqr-domain-eloquence` (`eloquence`
 
 Each release summarizes new analyzers, CLI commands, and schema contracts so maintainers track changes cleanly.
 
+## [2.3.1] - 2026-12-30
+
+### Added
+
+* **Verbatim Citation Title Integrity (`rules/eloquence-governance.md`):** Added Invariant 6 protecting published paper, book, and statute titles inside inline code backticks so bibliographic metadata stays exact.
+
 ## [2.3.0] - 2026-12-26
 
 ### Added
