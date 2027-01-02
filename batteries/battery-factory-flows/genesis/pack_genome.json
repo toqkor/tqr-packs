@@ -99,6 +99,7 @@
         "WorkflowLoopSpec",
         "WorkflowSpec",
         "WorkflowStageSpec",
+        "__version__",
         "advance_molecule",
         "build_factory_line_descriptor",
         "burn_wisp",
@@ -2477,14 +2478,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Domain-agnostic Open Factory Spec validator, line builder, and MEOW/QLOOM harness_pack_conveyor flow.",
     "entry_module": "tqr_battery_factory_flows.plugin:FactoryFlowsBatteryPlugin",
-    "manifest_sha256": "3fa61aa46ba8155dc5e010a09f47e60e044b1df07892c00d45a2eeb6c9274a0e",
+    "manifest_sha256": "ee97b7a4b533cb9727789e120b2a309bacac1be20dd13971544ead97ce6e9857",
     "max_hook_chars": 8000,
     "name": "battery-factory-flows",
     "plugin_class": "FactoryFlowsBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -2495,7 +2496,7 @@
     },
     "name": "tqr-battery-factory-flows",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

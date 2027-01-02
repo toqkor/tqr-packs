@@ -24,7 +24,7 @@ else:
 
 BATTERY_NAME = "battery-genesis-sdk"
 PACK_NAME = BATTERY_NAME
-BATTERY_VERSION = "2.4.0"
+BATTERY_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 CANONICAL_PROTOCOLS: frozenset[str] = frozenset({"harness-pack/v1", "harness-pack/v1.1"})
 MAX_HOOK_CHARS = 8000

@@ -764,14 +764,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Diataxis register classifier, Williams cohesion and passive-voice detector, 21-category anti-AI-slop and em-dash linter, ASD-STE100 scorer, and QUIPU receipt emitter.",
     "entry_module": "tqr_domain_eloquence.plugin:EloquencePackPlugin",
-    "manifest_sha256": "dc93c23c3cf30a9c105e5f2f663a2e77041ad9e92b3df8a7ec042034e1243fa3",
+    "manifest_sha256": "c4e56f883bc51ebd229b2b4efa651111b0249497ec671ff535ccaca776d4fd08",
     "max_hook_chars": 8000,
     "name": "eloquence",
     "plugin_class": "EloquencePackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.3.1"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -782,7 +782,7 @@
     },
     "name": "tqr-domain-eloquence",
     "requires_python": ">=3.11",
-    "version": "2.3.1"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

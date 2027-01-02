@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-mcp-server"
-version = "2.5.0"
+version = "2.6.0"
 description = "Starter battery providing JSON-RPC 2.0 MCP toolpack diagnostics, tool-schema validation, and namespace collision checks."
 readme = "README.md"
 license = "MIT"

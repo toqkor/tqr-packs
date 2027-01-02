@@ -2,6 +2,16 @@
 
 This changelog records human-facing releases for `battery-sdd` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Added
+
+* **Umbrella SSoT, Dual-Parser StateFuzz & Stop-Hook Latch Rules (`rules/plan-fuzz-state-machine.md`):** Added Rules 5-7 covering umbrella SSoT verification before sizing, dual-parser bracketed-list YAML FSM gating (`fsm-engine` + `skill-chain fuzz`), and fast sandbox Stop-hook write-latch clearance.
+
+### Changed
+
+* **v2.6.0 Release Alignment:** Bumped pack metadata, plugin `PACK_VERSION`, and README badge to `2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

@@ -2,6 +2,13 @@
 
 This file records human-facing releases for `battery-factory-flows` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+- Expanded `skills/oss-portfolio-upgrader/SKILL.md` with hybrid Python + Safe Rust acceleration, IPC worker-loop, benchmark parity, and defense-in-depth hardening gates.
+- Synchronized pack version, package `__version__`, compiled `genome/`, and publish allowlist/receipt with `tqr-core v2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

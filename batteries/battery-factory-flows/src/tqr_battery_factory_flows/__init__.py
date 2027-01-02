@@ -77,6 +77,8 @@ from tqr_battery_factory_flows.plugin import (
     validate_ofs_manifest,
 )
 
+__version__ = "2.6.0"
+
 __all__ = [
     "BATTERY_NAME",
     "BATTERY_VERSION",
@@ -121,6 +123,7 @@ __all__ = [
     "WorkflowLoopSpec",
     "WorkflowSpec",
     "WorkflowStageSpec",
+    "__version__",
     "advance_molecule",
     "build_factory_line_descriptor",
     "burn_wisp",

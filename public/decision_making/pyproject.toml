@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-decision-making"
-version = "2.3.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack providing deterministic Dung grounded argumentation, TOPSIS/VIKOR MCDA scoring, and door-reversibility classification."
 readme = "README.md"
 license = "MIT"

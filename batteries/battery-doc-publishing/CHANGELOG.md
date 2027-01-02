@@ -2,6 +2,12 @@
 
 This file records human-facing releases for `battery-doc-publishing` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+- Synchronized pack version, package `__version__`, compiled `genome/`, and publish allowlist/receipt with `tqr-core v2.6.0`.
+
 ## [2.0.0] - 2026-12-24
 
 Initial clean-genesis release of the Tier-2 `battery-doc-publishing` starter battery.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-os-dashboard"
-version = "2.5.0"
+version = "2.6.0"
 description = "Starter battery providing white-labeled OS telemetry widget descriptors, Workbench view registration, and FastAPI status routes."
 readme = "README.md"
 license = "MIT"

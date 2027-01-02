@@ -255,14 +255,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "QUIPU 2.1 cryptographic receipts, QLOOM 2.0 Bernstein weave checks, and Pluggable ContextCodec Gateway",
     "entry_module": "tqr_battery_triad_protocols.plugin:BatteryTriadProtocolsPlugin",
-    "manifest_sha256": "f5197701149f04addde012553245e2230f72bda9c95a03638fbb2c4d59702c2b",
+    "manifest_sha256": "030837034c22b80d5eb4676309f46fe2386b160d92fa4d1ff77765441a3d3eb8",
     "max_hook_chars": 8000,
     "name": "battery-triad-protocols",
     "plugin_class": "BatteryTriadProtocolsPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -273,7 +273,7 @@
     },
     "name": "tqr-battery-triad-protocols",
     "requires_python": ">=3.11",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

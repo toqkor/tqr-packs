@@ -6,7 +6,7 @@ schema_version = "1.0"
 protocol = "harness-pack/v1.1"
 tier = "public"
 batteries_count = 12
-public_packs_count = 11
+public_packs_count = 10
 
 [presets]
 minimal = ["battery-gate0-security", "battery-sdd"]
@@ -17,7 +17,7 @@ full_generic = ["battery-coding-tdd", "battery-doc-publishing", "battery-enterpr
 [[plugins]]
 name = "battery-coding-tdd"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-coding-tdd"
 description = "Plan-gated Classic TDD, AST quality checks, and defensive Python/Rust craft"
 presets = ["recommended", "full-generic"]
@@ -27,7 +27,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-doc-publishing"
 tier = "battery"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "batteries/battery-doc-publishing"
 description = "Diataxis register classifier, dialectical ADR rubric checker, ASD-STE100 technical prose linter, and publication workflow."
 presets = ["full-generic"]
@@ -37,7 +37,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-enterprise-hub"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-enterprise-hub"
 description = "Outcome-First Agent Job Catalog and SIPOC Playbooks, optional enterprise board governance Workbench view, FastAPI boards/councils/jobs/playbooks routes, and MCP status."
 presets = ["full-generic"]
@@ -47,7 +47,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-factory-flows"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-factory-flows"
 description = "Domain-agnostic Open Factory Spec validator, line builder, and MEOW/QLOOM harness_pack_conveyor flow."
 presets = ["full-generic"]
@@ -57,7 +57,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-gate0-security"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-gate0-security"
 description = "Gate-0 pre-flight invariants, <=8000-char hook guard, and secret hygiene"
 presets = ["minimal", "recommended", "full-generic"]
@@ -67,7 +67,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-genesis-sdk"
 tier = "battery"
-version = "2.4.0"
+version = "2.6.0"
 relative_path = "batteries/battery-genesis-sdk"
 description = "HarnessPack harness-pack/v1.1 manifest scaffolder (including quarantined private batteries) and clean-room conformance pre-check helper."
 presets = ["full-generic"]
@@ -77,7 +77,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-mcp-server"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-mcp-server"
 description = "JSON-RPC 2.0 MCP toolpack diagnostics, tool-schema validator, and namespace collision checker."
 presets = ["recommended", "full-generic"]
@@ -87,7 +87,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-multi-agent"
 tier = "battery"
-version = "2.5.1"
+version = "2.6.0"
 relative_path = "batteries/battery-multi-agent"
 description = "Bernstein-disjoint subagent orchestration, Conway handoff-tax and role-boundary topology auditing, and author!=verifier gates."
 presets = ["full-generic"]
@@ -97,7 +97,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-os-dashboard"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-os-dashboard"
 description = "White-labeled OS telemetry widget descriptors, Workbench view adapter, and FastAPI status router."
 presets = ["full-generic"]
@@ -107,7 +107,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-quality-science"
 tier = "battery"
-version = "2.5.1"
+version = "2.6.0"
 relative_path = "batteries/battery-quality-science"
 description = "Empirical verification, SPC/FMEA/ISO quality primitives, and eval rubrics"
 presets = ["full-generic"]
@@ -117,7 +117,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-sdd"
 tier = "battery"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "batteries/battery-sdd"
 description = "Spec-Driven Development templates, ISO-29148 EARS criteria, and 5-layer rationale"
 presets = ["minimal", "recommended", "full-generic"]
@@ -127,7 +127,7 @@ private_quarantined = false
 [[plugins]]
 name = "battery-triad-protocols"
 tier = "battery"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "batteries/battery-triad-protocols"
 description = "QUIPU 2.1 cryptographic receipts, QLOOM 2.0 Bernstein weave checks, and Pluggable ContextCodec Gateway"
 presets = ["recommended", "full-generic"]
@@ -137,7 +137,7 @@ private_quarantined = false
 [[plugins]]
 name = "artifacts"
 tier = "public"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "public/artifacts"
 description = "SDD epic trackers, spec/plan/walkthrough evidence bundle validator, and SHA-256 artifact ledger indexer."
 presets = []
@@ -147,7 +147,7 @@ private_quarantined = false
 [[plugins]]
 name = "coding"
 tier = "public"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "public/coding"
 description = "Python and Rust AST complexity and CRAP risk analyzer, clean-code CS lexicon CLI, and refactoring safety checker."
 presets = []
@@ -157,7 +157,7 @@ private_quarantined = false
 [[plugins]]
 name = "commands"
 tier = "public"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "public/commands"
 description = "Curated deterministic CLI and MCP command atlas, prefix-matchable command checker, and 17-pattern Gate-0 shell quarantine rules."
 presets = []
@@ -167,7 +167,7 @@ private_quarantined = false
 [[plugins]]
 name = "decision_making"
 tier = "public"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "public/decision_making"
 description = "Deterministic Dung grounded argumentation solver, TOPSIS/VIKOR MCDA matrix scorer, and ONE_WAY_DOOR vs TWO_WAY_DOOR reversibility classifier for harness-pack/v1."
 presets = []
@@ -175,19 +175,9 @@ allow_public_release = true
 private_quarantined = false
 
 [[plugins]]
-name = "directives"
-tier = "public"
-version = "2.5.0"
-relative_path = "public/directives"
-description = "Typed single-word uppercase control directives, wire framing parser, and compact agent-script phrasebook."
-presets = []
-allow_public_release = true
-private_quarantined = false
-
-[[plugins]]
 name = "eloquence"
 tier = "public"
-version = "2.3.1"
+version = "2.6.0"
 relative_path = "public/eloquence"
 description = "Diataxis register classifier, Williams cohesion and passive-voice detector, 21-category anti-AI-slop and em-dash linter, ASD-STE100 scorer, and QUIPU receipt emitter."
 presets = []
@@ -197,7 +187,7 @@ private_quarantined = false
 [[plugins]]
 name = "evals_governance"
 tier = "public"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "public/evals_governance"
 description = "Sealed holdout eval SHA-256 integrity verifier, canary drift monitor, and Goodhart proxy-gaming plus AI risk-tier rubric evaluator enforcing author != verifier."
 presets = []
@@ -207,7 +197,7 @@ private_quarantined = false
 [[plugins]]
 name = "linguistics"
 tier = "public"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "public/linguistics"
 description = "English Controlled Natural Language (CNL/ASD-STE100) checker, deterministic orthography and typography rule engine, and Markov terminology-drift detector."
 presets = []
@@ -217,7 +207,7 @@ private_quarantined = false
 [[plugins]]
 name = "quality"
 tier = "public"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "public/quality"
 description = "Public quality engineering pack delivering deterministic SPC, FMEA Action Priority, AIAG MSA, CoQ PAF, Kingman flow metrics, and ISO 9001:2015+Amd 1:2024 edition guards."
 presets = []
@@ -227,7 +217,7 @@ private_quarantined = false
 [[plugins]]
 name = "science"
 tier = "public"
-version = "2.3.0"
+version = "2.6.0"
 relative_path = "public/science"
 description = "Public scientific rigor pack delivering Popperian SCI-R001 refutation checks, VanderWeele E-values, active edition freshness guards, and TOST abstention classification."
 presets = []
@@ -237,7 +227,7 @@ private_quarantined = false
 [[plugins]]
 name = "software_factory"
 tier = "public"
-version = "2.5.0"
+version = "2.6.0"
 relative_path = "public/software_factory"
 description = "Public domain-agnostic Software Factory pack providing a 7-stage ofs/v1 conveyor, fail-closed 4-surface egress gate, Forge staging validator, Orbit drift analyzer, Portfolio scorer, Prototype router, and Elastic Pod DAG coordinator."
 presets = []

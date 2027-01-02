@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-factory-flows"
-version = "2.5.0"
+version = "2.6.0"
 description = "Starter battery providing domain-agnostic Open Factory Spec validation, line builders, and the harness_pack_conveyor MEOW/QLOOM workflow."
 readme = "README.md"
 license = "MIT"

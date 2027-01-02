@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-sdd"
-version = "2.5.0"
+version = "2.6.0"
 description = "Spec-Driven Development templates, ISO-29148 EARS criteria, and 5-layer rationale"
 readme = "README.md"
 license = "MIT"

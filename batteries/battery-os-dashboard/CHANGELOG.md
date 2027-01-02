@@ -2,6 +2,16 @@
 
 This file records human-facing release milestones for `battery-os-dashboard` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Added
+
+* **Frontend Privacy, Overflow & CSP WebMCP Rules (`rules/modern-frontend-and-xss-hygiene.md`):** Added Rules 5-7 covering zero local-filesystem coupling for client-only privacy tools, mobile/desktop (`1280px`) zero-overflow with `<pre>` containment and visual settle, and CSP-safe declarative WebMCP with same-origin telemetry and recursive CI audits.
+
+### Changed
+
+* **v2.6.0 Release Alignment:** Bumped pack metadata, plugin `BATTERY_VERSION`, and README badge to `2.6.0` while preserving `conveyor_version = "2.3.0"`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Changed

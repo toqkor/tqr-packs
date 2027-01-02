@@ -4,6 +4,13 @@ This log tracks human-facing releases for `tqr-domain-decision-making` (`decisio
 
 Every release groups notable edits under standard sections so operators review functional impact quickly without reading raw commit diffs.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+* Synchronized pack version, `genesis/` blueprints, `PUBLISH_ALLOWLIST.toml`, and `PUBLISH_RECEIPT.json` with `tqr-core v2.6.0`.
+* Aligned `harness-pack/v1.1` compatibility with the v2.6.0 mode-scoped task brief and session-scope release.
+
 ## [2.0.0] - 2026-12-24
 
 Initial clean-genesis public release under `harness-pack/v1`.

@@ -24,7 +24,7 @@ else:
 
 BATTERY_NAME = "battery-doc-publishing"
 PACK_NAME = BATTERY_NAME
-BATTERY_VERSION = "2.3.0"
+BATTERY_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 MAX_HOOK_CHARS = 8000
 WORKFLOW_ID = "battery_doc_publication_flow"

@@ -1042,14 +1042,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Python and Rust AST complexity and CRAP risk analyzer, clean-code CS lexicon CLI, and refactoring safety checker.",
     "entry_module": "tqr_domain_coding.plugin:CodingPackPlugin",
-    "manifest_sha256": "04887a34b94451a802a649c455e1843b9c1037d899bcb36448416f1eb01614d8",
+    "manifest_sha256": "a70b5c55f54f56ceeb9e333cb7441e6951b08da7dec41b627c631614a1ce081a",
     "max_hook_chars": 8000,
     "name": "coding",
     "plugin_class": "CodingPackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -1060,7 +1060,7 @@
     },
     "name": "tqr-domain-coding",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

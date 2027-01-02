@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-gate0-security"
-version = "2.5.0"
+version = "2.6.0"
 description = "Gate-0 pre-flight invariants, <=8000-char hook guard, and secret hygiene"
 readme = "README.md"
 license = "MIT"

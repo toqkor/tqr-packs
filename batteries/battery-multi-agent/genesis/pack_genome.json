@@ -2018,14 +2018,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Bernstein-disjoint subagent orchestration and author!=verifier gates",
     "entry_module": "tqr_battery_multi_agent.plugin:BatteryMultiAgentPlugin",
-    "manifest_sha256": "684070f196f1978221d23665fa0063d0187eacd205bad3a1784ccbc3357b0287",
+    "manifest_sha256": "b66a85864f21b41d38f1ea8118e041191483b3850880f784af8846b4739e43a5",
     "max_hook_chars": 8000,
     "name": "battery-multi-agent",
     "plugin_class": "BatteryMultiAgentPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.1"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -2036,7 +2036,7 @@
     },
     "name": "tqr-battery-multi-agent",
     "requires_python": ">=3.11",
-    "version": "2.5.1"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

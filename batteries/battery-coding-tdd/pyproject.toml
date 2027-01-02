@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-coding-tdd"
-version = "2.5.0"
+version = "2.6.0"
 description = "Plan-gated Classic TDD, AST quality checks, and defensive Python/Rust craft"
 readme = "README.md"
 license = "MIT"

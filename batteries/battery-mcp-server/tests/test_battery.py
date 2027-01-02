@@ -170,7 +170,7 @@ def test_v250_mcp_filesystem_projection_and_extensions() -> None:
         validate_mcp_extensions,
     )
 
-    assert BATTERY_VERSION == "2.5.0"
+    assert BATTERY_VERSION == "2.6.0"
     assert len(CORE_RESERVED_TOOLS) == 20
     assert "rg_search" in CORE_RESERVED_TOOLS
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-evals-governance"
-version = "2.5.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack providing sealed holdout SHA-256 verification, canary z-score drift checks, and Goodhart/AI risk-tier governance."
 readme = "README.md"
 license = "MIT"

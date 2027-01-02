@@ -2,6 +2,17 @@
 
 This changelog records human-facing releases for `battery-multi-agent` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Added
+
+* **Sandbox vs Coordinator Rollup Split (`rules/battery-multi-agent.md`):** Expanded Rule 7 to isolate cross-worker scratch, tombstoned names, and scripts under `/tmp/<task>/`, and added Rule 8 splitting sandbox worker stdlib checks from coordinator host-MCP rollup.
+* **Dual-Parser YAML FSM Contract (`skills/skill-chaining/SKILL.md`):** Added Rule 4 and normalized `states`/`terminals` to bracketed flow lists so `fsm-engine` and `skill-chain fuzz` parse and verify identically.
+
+### Changed
+
+* **v2.6.0 Release Alignment:** Bumped pack metadata, plugin `PACK_VERSION`, and README badge to `2.6.0`.
+
 ## [2.5.1] - 2026-12-30
 
 ### Added

@@ -1,6 +1,6 @@
 pack_protocol = "harness-pack/v1.1"
 name = "battery-enterprise-hub"
-version = "2.5.0"
+version = "2.6.0"
 tier = "battery"
 core_api_range = ">=2.0.0,<3.0.0"
 entry_module = "tqr_battery_enterprise_hub.plugin:EnterpriseHubBatteryPlugin"

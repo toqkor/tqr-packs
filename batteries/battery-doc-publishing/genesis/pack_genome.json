@@ -69,6 +69,7 @@
         "DIATAXIS_REGISTERS",
         "WORKFLOW_ID",
         "DocPublishingBatteryPlugin",
+        "__version__",
         "check_adr_rubric",
         "classify_diataxis_register",
         "evaluate_doc_publication",
@@ -253,14 +254,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Diataxis register classifier, dialectical ADR rubric checker, ASD-STE100 technical prose linter, and publication workflow.",
     "entry_module": "tqr_battery_doc_publishing.plugin:DocPublishingBatteryPlugin",
-    "manifest_sha256": "965099263088b1844658c8e6153f42c67fd0b40a3536966da6448e72519d48ec",
+    "manifest_sha256": "0945f0d9a6419aa09eb4c3ee0c1839fa0c748a74c7d93e6258d5e85bd65b8b7a",
     "max_hook_chars": 8000,
     "name": "battery-doc-publishing",
     "plugin_class": "DocPublishingBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -271,7 +272,7 @@
     },
     "name": "tqr-battery-doc-publishing",
     "requires_python": ">=3.11",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

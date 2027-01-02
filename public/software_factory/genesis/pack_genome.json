@@ -2547,14 +2547,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Public domain-agnostic Software Factory pack providing a 7-stage ofs/v1 conveyor, fail-closed 4-surface egress gate, Forge staging validator, Orbit drift analyzer, Portfolio scorer, Prototype router, and Elastic Pod DAG coordinator.",
     "entry_module": "tqr_domain_software_factory.plugin:SoftwareFactoryPackPlugin",
-    "manifest_sha256": "2609a27bd809f678ff6fb9dc0d4695a7a17659c4e17b09bfcc3e5a8c99f0d4fa",
+    "manifest_sha256": "71e97524961374c8e2f63f20c5ea326d605acf31e3e2bbd0ae1e2cf72e277534",
     "max_hook_chars": 8000,
     "name": "software_factory",
     "plugin_class": "SoftwareFactoryPackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -2565,7 +2565,7 @@
     },
     "name": "tqr-domain-software-factory",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

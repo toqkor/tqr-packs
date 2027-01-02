@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-science"
-version = "2.3.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack for Popperian falsifiability guards, VanderWeele causal E-values, scientific edition freshness checks, and TOST abstention classification."
 readme = "README.md"
 license = "MIT"

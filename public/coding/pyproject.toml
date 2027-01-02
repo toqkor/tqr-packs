@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-coding"
-version = "2.5.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack for Python and Rust AST complexity, CRAP risk scoring, clean-code CS lexicon CLI, and refactoring safety checks."
 readme = "README.md"
 license = "MIT"

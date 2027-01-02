@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-quality-science"
-version = "2.5.1"
+version = "2.6.0"
 description = "Empirical verification, SPC/FMEA/ISO quality primitives, and eval rubrics"
 readme = "README.md"
 license = "MIT"

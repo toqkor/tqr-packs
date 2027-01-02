@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-commands"
-version = "2.5.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack providing a curated CLI/MCP command atlas, prefix-matchable command checker, and 17-pattern Gate-0 shell quarantine rules."
 readme = "README.md"
 license = "MIT"

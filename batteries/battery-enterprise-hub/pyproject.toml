@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-enterprise-hub"
-version = "2.5.0"
+version = "2.6.0"
 description = "Starter battery providing an optional enterprise board governance Workbench view, FastAPI endpoints, council sign-off checks, and MCP status."
 readme = "README.md"
 license = "MIT"

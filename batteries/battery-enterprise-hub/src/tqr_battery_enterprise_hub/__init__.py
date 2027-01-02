@@ -63,6 +63,8 @@ from tqr_battery_enterprise_hub.plugin import (
     validate_council_signoff,
 )
 
+__version__ = "2.6.0"
+
 __all__ = [
     "BATTERY_NAME",
     "BATTERY_VERSION",
@@ -98,6 +100,7 @@ __all__ = [
     "ScaleMode",
     "SipocContract",
     "SquadPodSpec",
+    "__version__",
     "audit_job_catalog",
     "audit_job_catalog_inefficiencies",
     "build_enterprise_hub_status",

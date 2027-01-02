@@ -4,6 +4,16 @@ This log records human-facing milestones for `tqr-domain-eloquence` (`eloquence`
 
 Each release summarizes new analyzers, CLI commands, and schema contracts so maintainers track changes cleanly.
 
+## [2.6.0] - 2027-01-02
+
+### Added
+
+* **Smartphone-First Social Announcement Posters (`skills/eloquence-persuasive-copy/SKILL.md`):** Added 4:3 (`1200x900` @2x) mobile legibility rules (`>= 22px` font floor, `<= 38` words, `>= 4.5:1` contrast, `>= 48px` margins, `375px` preview).
+
+### Changed
+
+* Synchronized pack version, `genesis/` blueprints, `PUBLISH_ALLOWLIST.toml`, and `PUBLISH_RECEIPT.json` with `tqr-core v2.6.0`.
+
 ## [2.3.1] - 2026-12-30
 
 ### Added

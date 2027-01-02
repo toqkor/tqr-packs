@@ -41,7 +41,7 @@ def test_pack_manifest_and_schema() -> None:
     manifest_path = PACK_ROOT / "pack.toml"
     info = load_pack_manifest(manifest_path)
     assert info.name == "quality"
-    assert info.version == "2.3.0"
+    assert info.version == "2.6.0"
     assert info.protocol == "harness-pack/v1.1"
     assert info.tier == "public"
     assert info.private_quarantined is False

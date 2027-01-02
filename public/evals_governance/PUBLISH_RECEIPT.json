@@ -14,11 +14,11 @@
   "pack_protocol": "harness-pack/v1.1",
   "passed": true,
   "private_quarantined": false,
-  "repo": "evals_governance",
+  "repo": "tqr-domain-evals-governance",
   "rostra_verdict": "PASS",
   "schema_version": "1.0",
   "tier": "public",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "zero_cyrillic": true,
   "zero_secrets": true
 }

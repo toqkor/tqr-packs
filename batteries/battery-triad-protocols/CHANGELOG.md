@@ -2,6 +2,12 @@
 
 This changelog records human-facing releases for `battery-triad-protocols` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+* **v2.6.0 Release Alignment:** Bumped pack metadata, plugin `PACK_VERSION`, and README badge to `2.6.0`.
+
 ## [2.0.0] - 2026-12-24
 
 Initial clean-genesis release of the `battery-triad-protocols` (`tqr-battery-triad-protocols`) starter battery.

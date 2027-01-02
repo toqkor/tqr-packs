@@ -1126,14 +1126,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Empirical verification, SPC/FMEA/ISO quality primitives, and eval rubrics",
     "entry_module": "tqr_battery_quality_science.plugin:BatteryQualitySciencePlugin",
-    "manifest_sha256": "5bc94b37f2770c42fade35478949ab3e8b1cc1981d292900594636f34e269012",
+    "manifest_sha256": "79313d53137d64b964a719f2b0548b60aed9d2f4d71b71d0678c62e2c584caea",
     "max_hook_chars": 8000,
     "name": "battery-quality-science",
     "plugin_class": "BatteryQualitySciencePlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.1"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -1144,7 +1144,7 @@
     },
     "name": "tqr-battery-quality-science",
     "requires_python": ">=3.11",
-    "version": "2.5.1"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

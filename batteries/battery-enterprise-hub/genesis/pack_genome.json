@@ -83,6 +83,7 @@
         "ScaleMode",
         "SipocContract",
         "SquadPodSpec",
+        "__version__",
         "audit_job_catalog",
         "audit_job_catalog_inefficiencies",
         "build_enterprise_hub_status",
@@ -1616,14 +1617,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Optional enterprise board governance Workbench view, FastAPI boards/councils/inbox routes, and MCP status.",
     "entry_module": "tqr_battery_enterprise_hub.plugin:EnterpriseHubBatteryPlugin",
-    "manifest_sha256": "817f7d5603111721be5f1e76ef68c1164079eb16d64f067a9b29d6fae02cbf56",
+    "manifest_sha256": "a1af47c2ea0afc2e4ad9f12001ecf4658d46190027895cf13f23b6882717ca89",
     "max_hook_chars": 8000,
     "name": "battery-enterprise-hub",
     "plugin_class": "EnterpriseHubBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -1634,7 +1635,7 @@
     },
     "name": "tqr-battery-enterprise-hub",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

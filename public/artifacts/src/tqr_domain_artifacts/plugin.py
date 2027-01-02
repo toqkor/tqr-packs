@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, TypeVar, cast
 
 PACK_NAME = "artifacts"
-PACK_VERSION = "2.3.0"
+PACK_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 MAX_HOOK_CHARS = 8000
 _IMPL_ATTR = "_harness_pack_v1_impl"

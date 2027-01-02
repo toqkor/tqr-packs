@@ -711,14 +711,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "White-labeled OS telemetry widget descriptors, Workbench view adapter, and FastAPI status router.",
     "entry_module": "tqr_battery_os_dashboard.plugin:OsDashboardBatteryPlugin",
-    "manifest_sha256": "026b0c8676ed4a5aa414994276c4f03f93c7a1d58d5a244bf2fdfdf7b341c964",
+    "manifest_sha256": "57690a05a15de5f2f29842774a74871edaa500b17f1e000c014145d029ddfaf2",
     "max_hook_chars": 8000,
     "name": "battery-os-dashboard",
     "plugin_class": "OsDashboardBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -729,7 +729,7 @@
     },
     "name": "tqr-battery-os-dashboard",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

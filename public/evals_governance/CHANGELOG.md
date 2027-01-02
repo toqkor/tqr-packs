@@ -4,6 +4,13 @@ This log records human-facing milestones for `tqr-domain-evals-governance` (`eva
 
 Structured release sections let auditors trace every integrity and risk-tier contract cleanly across versions.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+* Synchronized pack version, `genesis/` blueprints, `PUBLISH_ALLOWLIST.toml`, and `PUBLISH_RECEIPT.json` with `tqr-core v2.6.0`.
+* Aligned `harness-pack/v1.1` compatibility with the v2.6.0 mode-scoped task brief and session-scope release.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

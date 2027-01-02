@@ -44,7 +44,7 @@ else:
 
 
 PACK_NAME = "battery-sdd"
-PACK_VERSION = "2.5.0"
+PACK_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 MAX_HOOK_CHARS = 8000
 FACTORY_STAGES: tuple[str, ...] = (

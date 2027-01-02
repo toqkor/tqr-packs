@@ -316,14 +316,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "JSON-RPC 2.0 MCP toolpack diagnostics, tool-schema validator, and namespace collision checker.",
     "entry_module": "tqr_battery_mcp_server.plugin:McpServerBatteryPlugin",
-    "manifest_sha256": "4c4558eafdea50861059445e8d54ccbe08c10649b424adc6e5d4fc4900af4e47",
+    "manifest_sha256": "4841130f6cb033f191e9d7b3a67bdc77ada77c5368c377afc174251d0cd379e8",
     "max_hook_chars": 8000,
     "name": "battery-mcp-server",
     "plugin_class": "McpServerBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -334,7 +334,7 @@
     },
     "name": "tqr-battery-mcp-server",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

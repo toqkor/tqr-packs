@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-quality"
-version = "2.3.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack for deterministic SPC, AIAG-VDA FMEA, MSA, CoQ PAF, Kingman flow metrics, and ISO 9001:2015+Amd 1:2024 edition governance."
 readme = "README.md"
 license = "MIT"

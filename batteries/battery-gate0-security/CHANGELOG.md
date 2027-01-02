@@ -2,6 +2,13 @@
 
 This changelog records human-facing releases for `battery-gate0-security` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+- Expanded `rules/supply-chain-and-lockfile-integrity.md` with out-of-tree native Rust binary quarantine and strict private-pack isolation for open-core safeguarding.
+- Synchronized pack version, package `__version__`, compiled `genome/`, and publish allowlist/receipt with `tqr-core v2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

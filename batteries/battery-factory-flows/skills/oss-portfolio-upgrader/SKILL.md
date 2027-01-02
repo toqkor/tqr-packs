@@ -56,6 +56,12 @@ Standardize, verify, and publish multi-repository Python and Pure Safe Rust port
 - **DFR (Defect Fix Ratio):** Rolling ratio of `fixes / total released items` paired with open issue backlog trend.
 - **Worker Diff Honesty (`git diff`):** Compare worker-reported modified files against `git status --porcelain` / `git diff --name-only`; reject and retry on omissions or phantom claims.
 
+## 🦀 Hybrid Python + Safe Rust Acceleration, Benchmarks & Hardening
+
+- **Rust Bottleneck & IPC Pattern:** Compile release binaries with `[profile.release]` (`opt-level = 3`, `lto = "thin"`, `codegen-units = 1`). Add a `--worker-loop` persistent JSON-line daemon (`scrubbed env`, `close_fds=True`, bounded stdout cap, mtime/size auto-restart) and stream large files directly in Rust via `archive_path` / `log_path` rather than hex-encoding payloads over stdio.
+- **Quantitative Benchmark Gate:** Maintain `benchmarks/bench_rust_vs_python.py` (`--quick` in CI, `--json` for `docs/BENCHMARKS.md`) using deterministic `hashlib.shake_128` payloads (Ruff `S311`-clean) and asserting 100% Rust == `--no-rust` output/receipt parity on every workload.
+- **Defense-in-Depth Hardening:** Enforce pre/post-open `S_ISREG` / `is_file()` checks against POSIX FIFO/device hangs, reject caller-supplied internal arena paths, cap archive member counts and Zstd/DEFLATE frame windows before allocation, keep hard security gates dominant over user allowlists, support optional root-directory confinement on MCP path arguments, enable Ruff `"S"` rules in `pyproject.toml`, and enforce `-D clippy::unwrap_used -D clippy::expect_used` on production Rust binaries.
+
 ## 🛠️ CLI, SDK & MCP Interfaces
 
 ```bash

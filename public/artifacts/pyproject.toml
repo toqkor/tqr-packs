@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-artifacts"
-version = "2.3.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack for SDD epic trackers, spec/plan/walkthrough metadata validation, and SHA-256 artifact ledger indexing."
 readme = "README.md"
 license = "MIT"

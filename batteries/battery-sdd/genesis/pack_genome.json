@@ -2491,14 +2491,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Spec-Driven Development templates, ISO-29148 EARS criteria, and 5-layer rationale",
     "entry_module": "tqr_battery_sdd.plugin:BatterySddPlugin",
-    "manifest_sha256": "edaca59f807e4e96ffd520637ed5bf7aed58e54b1dadce67bbdee75dfb9285d6",
+    "manifest_sha256": "646c1fbac7cc1a37f8ab0e31791c5952eaa79c591a5372cd59dab07652d9688a",
     "max_hook_chars": 8000,
     "name": "battery-sdd",
     "plugin_class": "BatterySddPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -2509,7 +2509,7 @@
     },
     "name": "tqr-battery-sdd",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

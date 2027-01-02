@@ -49,6 +49,7 @@
         "FORBIDDEN_MODULE_PREFIXES",
         "VALID_TIERS",
         "GenesisSdkBatteryPlugin",
+        "__version__",
         "check_manifest_conformance",
         "scaffold_pack_preview"
       ],
@@ -200,14 +201,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "HarnessPack harness-pack/v1.1 manifest scaffolder (including quarantined private batteries) and clean-room conformance pre-check helper.",
     "entry_module": "tqr_battery_genesis_sdk.plugin:GenesisSdkBatteryPlugin",
-    "manifest_sha256": "8ddda994540ba1d813d30e1055e543d066a5b6dff378317c1c65ebaa6040c837",
+    "manifest_sha256": "d668a6753216766114203b61b738186bd3e51773bbf034e4c89b00cfa0565c62",
     "max_hook_chars": 8000,
     "name": "battery-genesis-sdk",
     "plugin_class": "GenesisSdkBatteryPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.4.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -218,7 +219,7 @@
     },
     "name": "tqr-battery-genesis-sdk",
     "requires_python": ">=3.11",
-    "version": "2.4.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

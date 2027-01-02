@@ -2,6 +2,13 @@
 
 This file records human-facing release milestones for `tqr-domain-commands`.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+* Documented prefix-matchable mode-scoped task brief invocations (`tqr-agy -m <mode>`, `tqr prompt -m <mode>`) in `README.md`.
+* Synchronized pack version, `genesis/` blueprints, `PUBLISH_ALLOWLIST.toml`, and `PUBLISH_RECEIPT.json` with `tqr-core v2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

@@ -1,6 +1,6 @@
 # tqr-domain-commands
 
-[![Version: 2.5.0](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
+[![Version: 2.6.0](https://img.shields.io/badge/version-2.6.0-blue.svg)](CHANGELOG.md)
 [![Protocol: harness-pack/v1.1](https://img.shields.io/badge/protocol-harness--pack%2Fv1.1-10b981.svg)](pack.toml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -23,7 +23,18 @@ pytest -q tests/test_pack.py
 
 # 3. Verify dynamic discovery from tqr-core
 tqr pack list --json
+
+# 4. Run prefix-matchable mode-scoped task briefs (no subshell or env wrappers)
+tqr-agy -m plan "Audit auth boundary before editing"
+tqr prompt -m implement "Add regression test for token expiry"
 ```
+
+### Mode-Scoped Launcher Shapes
+
+Keep launcher calls prefix-matchable so command approval policies match the binary and subcommand cleanly:
+
+* `tqr-agy -m <mode>` (`plan`, `implement`, `research`, `review`, `release`, `auto`) starts a scoped Antigravity session with bounded posture directives and per-session `TQR_SESSION_SCOPE`.
+* `tqr prompt -m <mode>` compiles the mode-scoped task brief deterministically without mutating repository files.
 
 ### Minimal Python Example
 

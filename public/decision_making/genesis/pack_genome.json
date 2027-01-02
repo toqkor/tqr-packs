@@ -480,14 +480,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Deterministic Dung grounded argumentation solver, TOPSIS/VIKOR MCDA matrix scorer, and ONE_WAY_DOOR vs TWO_WAY_DOOR reversibility classifier for harness-pack/v1.",
     "entry_module": "tqr_domain_decision_making.plugin:DecisionMakingPackPlugin",
-    "manifest_sha256": "e14512fd3383017048c7504994f488328dbe95d93cf37085b7a72b236fbac121",
+    "manifest_sha256": "39788413deec616f67cca282ee5bcff429edf7e2f52626414e4723222602ff89",
     "max_hook_chars": 8000,
     "name": "decision_making",
     "plugin_class": "DecisionMakingPackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -498,7 +498,7 @@
     },
     "name": "tqr-domain-decision-making",
     "requires_python": ">=3.11",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

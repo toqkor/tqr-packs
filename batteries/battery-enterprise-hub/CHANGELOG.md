@@ -2,6 +2,12 @@
 
 This file records human-facing releases for `battery-enterprise-hub` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Changed
+
+- Synchronized pack version, package `__version__`, compiled `genome/`, and publish allowlist/receipt with `tqr-core v2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

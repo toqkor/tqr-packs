@@ -2,6 +2,16 @@
 
 This file tracks human-facing releases for `battery-mcp-server` starting from the clean-genesis `2.0.0` baseline.
 
+## [2.6.0] - 2027-01-02
+
+### Added
+
+* **Scoped Session Compatibility Documentation (`README.md`):** Documented `TQR_SESSION_SCOPE` (`<ENV_PREFIX>_SESSION_SCOPE`) fail-open JSON session scoping for MCP toolpack and resource exposure.
+
+### Changed
+
+* **v2.6.0 Release Alignment:** Bumped pack metadata, plugin `BATTERY_VERSION`, and version tests to `2.6.0`.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

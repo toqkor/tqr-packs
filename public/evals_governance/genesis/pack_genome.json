@@ -602,14 +602,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Sealed holdout eval SHA-256 integrity verifier, canary drift monitor, and Goodhart proxy-gaming plus AI risk-tier rubric evaluator enforcing author != verifier.",
     "entry_module": "tqr_domain_evals_governance.plugin:EvalsGovernancePackPlugin",
-    "manifest_sha256": "4dd85f423a0898358585f7bd1ac52840c95df7b413c93fddce608d78d60fffb6",
+    "manifest_sha256": "db9f233030fa311ac661a8145ed83dcd886f94c48e71e0ac3b4c24bd460e9ce6",
     "max_hook_chars": 8000,
     "name": "evals_governance",
     "plugin_class": "EvalsGovernancePackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -620,7 +620,7 @@
     },
     "name": "tqr-domain-evals-governance",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

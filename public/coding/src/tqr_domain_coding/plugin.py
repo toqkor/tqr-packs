@@ -28,7 +28,7 @@ from tqr_domain_coding.symlease import (
 _DEFAULT_SYMLEASE = SymLeaseCoordinator(":memory:")
 
 PACK_NAME = "coding"
-PACK_VERSION = "2.5.0"
+PACK_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 MAX_HOOK_CHARS = 8000
 _IMPL_ATTR = "_harness_pack_v1_impl"

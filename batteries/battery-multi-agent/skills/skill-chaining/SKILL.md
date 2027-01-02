@@ -63,25 +63,16 @@ flowchart LR
 1. **Full Any-to-Any Connected Mesh:** Every skill connects via `COMPLEMENTS`, `PACK_SIBLING`, `PIPES_TO`, `CRITIQUES`, `BRIDGES_DOMAIN`, and `POLISHES_OUTPUT` edges (`connected_components == 1`, `isolated_count == 0`). Use `path <src> <dst>` to discover multi-hop bridges between any two skills.
 2. **Mandatory Terminal Eloquence & `rostra-debate` Cadence (`skill-chaining-eloquence-gate.md`):** Whenever the final output is public or sent to humans (`--public`, `--human-facing`, `documentation`/`release`/`communication`/`publishing` intents, or public/human cues), an Eloquence/Communication skill **MUST** sit in `chain[-2:]`, frequently preceded immediately by `rostra-debate` (`... -> rostra-debate -> eloquence-*`).
 3. **7-Invariant StateFuzz & Two-Tier `MUTATION_GATE`:** Every compiled chain runs 200+ seeded FSM walks and enforces `Generator != Critic`, $L_c \le L_d$, and explicit `--mutate` gating for mutating skills.
+4. **Dual-Parser YAML FSM Contract (`fsm-engine` + `skill-chain fuzz`):** Format FSM `yaml` blocks with bracketed flow lists `states: [...]` (`2..32` states) and `terminals: [...]` (zero outgoing edges) plus `- { from: <src>, to: <dst> }` transition rows so both `statefuzz` (`simple_yaml_parse`) and `skill-chain fuzz` parse and verify them identically.
 
 ---
 
 ## 2. StateFuzz FSM Specification
 
 ```yaml
-states:
-  - discover_s
-  - plan_s
-  - execute_s
-  - critique_s
-  - verify_s
-  - mutation_gate_s
-  - synthesize_s
-  - halt_s
+states: [discover_s, plan_s, execute_s, critique_s, verify_s, mutation_gate_s, synthesize_s, halt_s]
 start: discover_s
-terminals:
-  - synthesize_s
-  - halt_s
+terminals: [synthesize_s, halt_s]
 transitions:
   - { from: discover_s, to: plan_s }
   - { from: discover_s, to: halt_s }

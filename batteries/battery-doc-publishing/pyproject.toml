@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-doc-publishing"
-version = "2.3.0"
+version = "2.6.0"
 description = "Starter battery providing Diataxis classification, dialectical ADR rubric checks, ASD-STE100 prose linting, and publication flow registration."
 readme = "README.md"
 license = "MIT"

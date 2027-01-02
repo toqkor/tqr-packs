@@ -520,14 +520,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Public quality engineering pack delivering deterministic SPC, FMEA Action Priority, AIAG MSA, CoQ PAF, Kingman flow metrics, and ISO 9001:2015+Amd 1:2024 edition guards.",
     "entry_module": "tqr_domain_quality.plugin:QualityPackPlugin",
-    "manifest_sha256": "441541110345be65a9c25cdc57322903c517420bded97723c9fc16d6d7ebb71f",
+    "manifest_sha256": "12f86119ceebc4933b1c36e582c067ee5daab1aa434845a830550b86681fdcce",
     "max_hook_chars": 8000,
     "name": "quality",
     "plugin_class": "QualityPackPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "public",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -538,7 +538,7 @@
     },
     "name": "tqr-domain-quality",
     "requires_python": ">=3.11",
-    "version": "2.3.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

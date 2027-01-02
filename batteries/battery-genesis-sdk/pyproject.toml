@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-genesis-sdk"
-version = "2.4.0"
+version = "2.6.0"
 description = "Starter battery providing HarnessPack harness-pack/v1 manifest scaffolding and conformance pre-checks."
 readme = "README.md"
 license = "MIT"

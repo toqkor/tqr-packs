@@ -5,7 +5,7 @@ metadata:
   mode: fleet
   archetype: harness-pack-public
   description: >-
-    Public fleet production line governing 11 federated domain packs and 12
+    Public fleet production line governing 10 federated domain packs and 12
     zero-domain starter batteries under harness-pack/v1.1 with mandatory
     deterministic gates, Rostra adjudication, Eloquence audit, and 4-surface
     egress clearance before public release.
@@ -27,7 +27,6 @@ metadata:
     - coding
     - commands
     - decision_making
-    - directives
     - eloquence
     - evals_governance
     - linguistics

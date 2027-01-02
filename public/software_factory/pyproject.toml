@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-software-factory"
-version = "2.5.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack providing a domain-agnostic 7-stage ofs/v1 conveyor, fail-closed 4-surface egress gate, Forge staging validator, Orbit drift analyzer, Portfolio scorer, Prototype router, and Elastic Pod DAG coordinator."
 readme = "README.md"
 license = "MIT"

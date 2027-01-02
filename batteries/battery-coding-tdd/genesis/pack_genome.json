@@ -72,6 +72,7 @@
         "DEFAULT_MAX_CYCLOMATIC",
         "DEFAULT_MAX_FUNCTION_LINES",
         "BatteryCodingTddPlugin",
+        "__version__",
         "analyze_python_ast_metrics",
         "audit_minimal_diff_and_ui_slop",
         "check_rust_defensive_rules",
@@ -249,14 +250,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Plan-gated Classic TDD, AST quality checks, and defensive Python/Rust craft",
     "entry_module": "tqr_battery_coding_tdd.plugin:BatteryCodingTddPlugin",
-    "manifest_sha256": "5824f32bc5a1ade03afe3b8a9d785cfb20141b55828885c0c7ee3e85a64858d6",
+    "manifest_sha256": "8a2dc9f10678c63feeda44904702d61ec70cf4a414d456b632681e96573b33f2",
     "max_hook_chars": 8000,
     "name": "battery-coding-tdd",
     "plugin_class": "BatteryCodingTddPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -267,7 +268,7 @@
     },
     "name": "tqr-battery-coding-tdd",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

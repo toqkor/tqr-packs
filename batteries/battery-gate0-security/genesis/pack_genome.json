@@ -103,6 +103,7 @@
         "MAX_HOOK_CHARS",
         "REQUIRED_SECURITY_MD_SECTIONS",
         "BatteryGate0SecurityPlugin",
+        "__version__",
         "audit_python_ast",
         "audit_text_and_ast",
         "check_hook_budget",
@@ -938,14 +939,14 @@
     "core_api_range": ">=2.0.0,<3.0.0",
     "description": "Gate-0 pre-flight invariants, <=8000-char hook guard, and secret hygiene",
     "entry_module": "tqr_battery_gate0_security.plugin:BatteryGate0SecurityPlugin",
-    "manifest_sha256": "e7281b1196b40c6f3452445bf6eed31cf27deacecb119f3305b6339bd7f7f097",
+    "manifest_sha256": "0e88956f28983f35c87c317da5612f0ce057b82331a0647e8f429f5e88520628",
     "max_hook_chars": 8000,
     "name": "battery-gate0-security",
     "plugin_class": "BatteryGate0SecurityPlugin",
     "private_quarantined": false,
     "protocol": "harness-pack/v1.1",
     "tier": "battery",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "pyproject": {
     "dependencies": [],
@@ -956,7 +957,7 @@
     },
     "name": "tqr-battery-gate0-security",
     "requires_python": ">=3.11",
-    "version": "2.5.0"
+    "version": "2.6.0"
   },
   "schema_version": "2.3.0"
 }

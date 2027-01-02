@@ -10,10 +10,13 @@ from tqr_battery_coding_tdd.plugin import (
     validate_tdd_ledger,
 )
 
+__version__ = "2.6.0"
+
 __all__ = [
     "DEFAULT_MAX_CYCLOMATIC",
     "DEFAULT_MAX_FUNCTION_LINES",
     "BatteryCodingTddPlugin",
+    "__version__",
     "analyze_python_ast_metrics",
     "audit_minimal_diff_and_ui_slop",
     "check_rust_defensive_rules",

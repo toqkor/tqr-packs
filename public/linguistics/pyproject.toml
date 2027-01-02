@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-domain-linguistics"
-version = "2.3.0"
+version = "2.6.0"
 description = "Public harness-pack/v1 domain pack providing CNL/ASD-STE100 checking, deterministic English orthography and typography rules, and Markov terminology-drift detection."
 readme = "README.md"
 license = "MIT"

@@ -27,7 +27,7 @@ from tqr_battery_factory_flows import (
 
 
 def test_battery_version_is_250() -> None:
-    assert BATTERY_VERSION == "2.5.0"
+    assert BATTERY_VERSION == "2.6.0"
 
 
 def test_compile_formula_v2_graph_waves_and_fsm() -> None:

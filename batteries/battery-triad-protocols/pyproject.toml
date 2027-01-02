@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tqr-battery-triad-protocols"
-version = "2.3.0"
+version = "2.6.0"
 description = "QUIPU 2.1 cryptographic receipts, QLOOM 2.0 Bernstein weave checks, and Pluggable ContextCodec Gateway"
 readme = "README.md"
 license = "MIT"

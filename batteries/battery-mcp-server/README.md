@@ -1,6 +1,6 @@
 # battery-mcp-server
 
-[![Version: 2.5.0](https://img.shields.io/badge/version-2.5.0-blue.svg)](CHANGELOG.md)
+[![Version: 2.6.0](https://img.shields.io/badge/version-2.6.0-blue.svg)](CHANGELOG.md)
 [![Protocol: harness-pack/v1](https://img.shields.io/badge/protocol-harness--pack%2Fv1.1-10b981.svg)](pack.toml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -37,6 +37,7 @@ Operators enable this battery inside `~/.config/<slug>/config.toml` under `[batt
 | `batteries.enabled` | `list[str]` | `["battery-mcp-server"]` | Activates MCP toolpack diagnostics at startup |
 | `pack.max_hook_chars` | `int` | `8000` | Enforces the Gate-0 hook payload ceiling |
 | `server.port` | `int` | `8010` | Serves `/mcp` on `<bind_host>:8010` alongside stdio |
+| `TQR_SESSION_SCOPE` | env path (`.json`) | unset | Optional compact per-session JSON (`<= 262144` bytes) scoping exposed MCP tools and resources (`<ENV_PREFIX>_SESSION_SCOPE` takes precedence; fail-open) |
 
 ### HarnessPackSpec Contract Summary
 

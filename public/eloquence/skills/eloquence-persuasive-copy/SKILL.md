@@ -61,6 +61,10 @@ Engineers evidence-led landing pages, executive decks, and SCQA proposals by pai
    - Lead with the governing answer before supporting branches (`ELQ-R076`) and frame complex proposals with SCQA (`ELQ-R077`).
    - Write slide headlines as full-sentence assertions (`<= 12–15` words, `ELQ-R073`), replace bullet walls with visual evidence (`ELQ-R074`), and keep one core claim per slide at `>= 24pt` (`ELQ-R081`).
    - Frame results as `Evidence -> Mechanism -> Human Takeaway` (`ELQ-R078`), use Markdown tables for `>= 3` parallel trade-offs (`ELQ-R079`), use directed diagrams for state flows (`ELQ-R082`), and ban decorative emoji bullets (`ELQ-R084`).
+3. **Smartphone-First Social Announcement Posters (4:3 `1200x900` @2x):**
+   - Enforce a hard mobile legibility floor: `minComputedFontSize >= 22px` across every visible text node (`0` micro-badges, drafting rulers, side bullet boxes, or fine-print footnotes).
+   - Cap visible copy at `<= 38` words across 3 pillars only: idea title, visual Before->After demonstration (avoiding pushy direct ads or cliches such as `"on the fly"`), and author + entry URL.
+   - Use crisp non-beige luminous palettes (`>= 4.5:1` WCAG AA contrast), `>= 48px` outer margins, `>= 48px` clearance around any seasonal/symbolic vector accents, and visually inspect a downsampled `375px`-wide smartphone-feed preview before delivery.
 
 ## TQR Execution (CLI, SDK & MCP)
 

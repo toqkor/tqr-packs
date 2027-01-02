@@ -260,9 +260,9 @@ def test_governance_store_jobs_and_playbooks_crud() -> None:
 
 
 def test_fastapi_mcp_and_okf_assets_v240() -> None:
-    assert BATTERY_VERSION == "2.5.0"
+    assert BATTERY_VERSION == "2.6.0"
     status = build_enterprise_hub_status()
-    assert status["version"] == "2.5.0"
+    assert status["version"] == "2.6.0"
     assert status["jobs_catalog_count"] == 6
     assert status["playbooks_count"] == 5
 

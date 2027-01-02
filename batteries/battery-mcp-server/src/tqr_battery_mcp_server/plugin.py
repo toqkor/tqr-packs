@@ -26,7 +26,7 @@ else:
 
 BATTERY_NAME = "battery-mcp-server"
 PACK_NAME = BATTERY_NAME
-BATTERY_VERSION = "2.5.0"
+BATTERY_VERSION = "2.6.0"
 PACK_PROTOCOL = "harness-pack/v1.1"
 MAX_HOOK_CHARS = 8000
 FACTORY_STAGES: tuple[str, ...] = (

@@ -7,7 +7,7 @@ zero-domain `tqr-genesis` core genome remains permanently domain-free.
 ## Pack Manifest Contract
 
 - **Name:** `commands`
-- **Version:** `2.5.0`
+- **Version:** `2.6.0`
 - **Tier:** `public`
 - **Wire Protocol:** `harness-pack/v1.1`
 - **Core API Range:** `>=2.0.0,<3.0.0`

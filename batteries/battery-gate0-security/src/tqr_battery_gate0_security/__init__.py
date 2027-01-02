@@ -16,10 +16,13 @@ from tqr_battery_gate0_security.threat_and_execpolicy import (
     verify_live_deny_path_contract,
 )
 
+__version__ = "2.6.0"
+
 __all__ = [
     "MAX_HOOK_CHARS",
     "REQUIRED_SECURITY_MD_SECTIONS",
     "BatteryGate0SecurityPlugin",
+    "__version__",
     "audit_python_ast",
     "audit_text_and_ast",
     "check_hook_budget",
